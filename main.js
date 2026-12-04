@@ -485,6 +485,28 @@ if(PAGE==='unlock'){
 }
 
 /* ========== LEDGER ========== */
+
+function firstSentence(raw){
+  const t=String(raw||'').replace(/\s+/g,' ').trim();
+  if(!t)return '';
+  const title=/\b(?:Mr|Mrs|Ms|Miss|Dr|Prof|Rev|Hon|St|Sr|Jr|vs|etc|vol|ch|no|pp|viz|cf|approx|ed|eds|trans|fig|dept|est)\.$/i;
+  for(let i=0;i<t.length;i++){
+    const ch=t[i];
+    if(ch!=='.'&&ch!=='!'&&ch!=='?')continue;
+    const rest=t.slice(i+1);
+    if(!rest)return t;
+    if(!/^\s/.test(rest))continue;
+    const next=rest.trimStart()[0];
+    if(!next||!/[A-Z“"‘']/.test(next))continue;
+    const before=t.slice(0,i);
+    if(/(?:^|[\s("'“‘])[A-Z]$/.test(before))continue;
+    if(/\b[A-Z]\.[A-Z]$/.test(before))continue;
+    if(title.test(before+'.'))continue;
+    if(i+1<20)continue;
+    return t.slice(0,i+1);
+  }
+  return t;
+}
 if(PAGE==='ledger'){
   const RN=['I','II','III','IV','V','VI','VII','VIII','IX','X'];
   const rows=C.realms.map((r,i)=>{const pi=PLATES.findIndex(p=>p.realm===r.id),art=pi>=0?PLATES[pi].art:'atlas-base';
@@ -499,7 +521,7 @@ if(PAGE==='ledger'){
     plate.sizes=set.sizes;plate.srcset=set.srcset;plate.src=set.src;plate.alt=ALT[x.art]||'';
     folio.textContent=x.pi>=0?'Plate '+RN[x.pi]+' · '+x.r.name:x.r.name+', mapped';
     nm.textContent=x.r.name;hd.textContent=x.r.headline;
-    const raw=x.r.basis||'',cut=raw.split(/(?<=\.)\s/)[0]||raw,text=cut.length<220?cut:raw.slice(0,200).replace(/\s+\S*$/,'');clearTimeout(writeTimer);
+    const text=firstSentence(x.r.basis||'');clearTimeout(writeTimer);
     if(reduce){ink.innerHTML=esc(text)+'<span class="rule"></span>';ink.classList.add('done');cur=i;return}
     ink.classList.remove('done');ink.textContent='';
     let n=0;(function ty(){n+=2;ink.textContent=text.slice(0,n);if(n<text.length)writeTimer=setTimeout(ty,16+Math.random()*22);else{ink.innerHTML=esc(text)+'<span class="rule"></span>';requestAnimationFrame(()=>ink.classList.add('done'))}})();
