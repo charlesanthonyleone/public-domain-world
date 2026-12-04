@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Public Domain World: the books, at last, can touch</title>
+<meta name="description" content="A concept for an MMORPG in which the great public-domain universes are stitched into one traversable earth, and the engine is unlocked so players can forge worlds of their own. No game exists yet.">
+<meta name="theme-color" content="#0c0b0a">
+<meta property="og:title" content="Public Domain World">
+<meta property="og:description" content="The books, at last, can touch. A concept for an MMORPG built from the public domain, with the engine unlocked.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="art/hero-stitched-world-wide.webp">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/Cinzel.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/Cormorant.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="art/hero-stitched-world-wide.webp" media="(min-aspect-ratio: 1/1)">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="grain" aria-hidden="true"></canvas>
+
+<header class="bar" id="bar">
+  <a class="mark" href="#top" aria-label="Public Domain World">
+    <svg viewBox="0 0 40 28" aria-hidden="true"><path d="M2 4c6-2 12-2 18 2v18c-6-4-12-4-18-2z M38 4c-6-2-12-2-18 2v18c6-4 12-4 18-2z" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M20 7v3M20 12v3M20 17v3M20 22v2" stroke="currentColor" stroke-width="1.6"/></svg>
+    <span>Public Domain World</span>
+  </a>
+  <nav aria-label="Sections">
+    <a href="#idea">The idea</a>
+    <a href="#journey">The worlds</a>
+    <a href="#atlas">The atlas</a>
+    <a href="#journeys">Journeys</a>
+    <a href="#forge">The forge</a>
+    <a href="#unlock">Unlock Day</a>
+    <a href="#ledger">The ledger</a>
+  </nav>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-art"><picture>
+    <source media="(max-aspect-ratio: 1/1)" srcset="art/hero-stitched-world-tall.webp">
+    <img id="heroImg" src="art/hero-stitched-world-wide.webp" alt="" fetchpriority="high">
+  </picture></div>
+  <canvas class="fx" id="heroFx" aria-hidden="true"></canvas>
+  <div class="hero-scrim"></div>
+  <div class="hero-copy">
+    <p class="kicker" data-r>An MMORPG concept</p>
+    <h1 data-r><span class="wm">Public Domain World</span><span class="hl" id="heroHl"></span></h1>
+    <p class="hero-body" id="heroBody" data-r></p>
+    <p class="hero-cta" data-r><a class="link" href="#idea">Open the atlas <span aria-hidden="true">→</span></a></p>
+    <p class="honest" data-r>This is a concept. The game is not built, and no date is promised.</p>
+  </div>
+  <a class="scroll-cue" href="#idea" aria-label="Scroll"><i></i></a>
+</section>
+
+<!-- IDEA -->
+<section class="idea" id="idea">
+  <div class="idea-bg" aria-hidden="true"><img id="ideaImg" alt=""></div>
+  <div class="wrap idea-inner">
+    <p class="kicker" data-r>The premise</p>
+    <h2 class="big" id="pitchHl" data-r></h2>
+    <p class="lede" id="pitchBody" data-r></p>
+    <div class="turn" id="turn"></div>
+    <div class="trio" id="trio"></div>
+  </div>
+</section>
+
+<!-- JOURNEY -->
+<section class="journey-intro wrap" id="journey-intro">
+  <p class="kicker" data-r>The atlas, plate by plate</p>
+  <h2 class="big" data-r>Ten worlds. Scroll to cross.</h2>
+  <p class="lede" data-r>Each plate is drawn from what its book actually says, and each carries a few lines of the original text, with the chapter, so you can check us.</p>
+</section>
+
+<section class="journey" id="journey">
+  <div class="stage" id="stage">
+    <div class="scenes" id="scenes"></div>
+    <div class="arch-lip" id="archLip"></div>
+    <canvas class="veil" id="veil" aria-hidden="true"></canvas>
+    <div class="shade"></div>
+    <div class="plates" id="plates"></div>
+    <ol class="rail" id="rail" aria-label="Plates"></ol>
+    <div class="hint" id="hint">Keep scrolling <i></i></div>
+  </div>
+</section>
+
+<!-- SEAMS -->
+<section class="seams" id="seams">
+  <div class="bgimg" data-bg="camelot" aria-hidden="true"><img alt=""></div>
+  <div class="wrap">
+    <p class="kicker" data-r>How the worlds join</p>
+    <h2 class="big" id="seamsHl" data-r></h2>
+    <div class="seams-grid">
+      <div class="seams-text" id="seamsText"></div>
+      <figure class="cross" id="crossList" aria-label="How each world opens"></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ATLAS MAP -->
+<section class="atlas" id="atlas">
+  <div class="wrap">
+    <p class="kicker" data-r>An atlas, not a continent</p>
+    <h2 class="big" data-r>Sixteen lands, sewn at the edges.</h2>
+    <p class="lede" id="atlasBody" data-r></p>
+  </div>
+  <div class="map-shell">
+    <div class="map" id="map">
+      <canvas id="mapCv" width="1200" height="720"></canvas>
+      <canvas id="mapHi" width="1200" height="720"></canvas>
+      <div class="labels" id="mapLabels"></div>
+    </div>
+    <aside class="map-card" id="mapCard" aria-live="polite"></aside>
+  </div>
+</section>
+
+<!-- CAST -->
+<section class="cast" id="cast">
+  <div class="bgimg" data-bg="sherlock" aria-hidden="true"><img alt=""></div>
+  <div class="wrap">
+    <p class="kicker" data-r>The people of the books</p>
+    <h2 class="big" id="castHl" data-r></h2>
+    <p class="lede" id="castBody" data-r></p>
+    <div class="speaker" id="speaker" aria-live="polite">
+      <div class="who" id="spWho"></div>
+      <blockquote id="spLine"></blockquote>
+      <div class="src" id="spSrc"></div>
+      <div class="tabs" id="spTabs" role="tablist"></div>
+    </div>
+    <p class="fine" data-r>Every line above is the author’s own. In the game, an NPC would be seeded from text like this, and the Curator would keep what they say in the grain of their book.</p>
+  </div>
+</section>
+
+<!-- JOURNEYS -->
+<section class="journeys" id="journeys">
+  <div class="wrap">
+    <p class="kicker" data-r>Errands across the seams</p>
+    <h2 class="big" id="jrHl" data-r></h2>
+    <p class="lede" id="jrBody" data-r></p>
+    <ol class="routes" id="routes"></ol>
+  </div>
+</section>
+
+<!-- FORGE -->
+<section class="forge" id="forge">
+  <div class="bgimg" data-bg="wonderland" aria-hidden="true"><img alt=""></div>
+  <div class="wrap">
+    <p class="kicker" data-r>The hearth and the forge</p>
+    <h2 class="big" id="forgeHl" data-r></h2>
+    <div class="forge-grid">
+      <div class="forge-text" id="forgeText"></div>
+      <figure class="blueprint" id="blueprint" aria-label="Sketch of a player-built hearth with a gate in its garden wall">
+        <svg viewBox="0 0 900 560" id="bpSvg" role="img" aria-labelledby="bpT"><title id="bpT">An engraving-style sketch of a small house with a workshop, a garden and a standing gate</title>
+          <defs><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.6"/></filter></defs>
+          <g class="ink" filter="url(#rough)" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path pathLength="1" d="M40 430 C200 420 320 436 480 430 S760 424 870 432"/>
+            <path pathLength="1" d="M300 430 V250 H560 V430"/>
+            <path pathLength="1" d="M280 252 L430 140 L580 252"/>
+            <path pathLength="1" d="M500 200 V150 H530 V222"/>
+            <path pathLength="1" d="M408 430 V350 a22 22 0 0 1 44 0 V430"/>
+            <path pathLength="1" d="M330 300 h50 v50 h-50 z M330 325 h50 M355 300 v50"/>
+            <path pathLength="1" d="M480 300 h50 v50 h-50 z M480 325 h50 M505 300 v50"/>
+            <path pathLength="1" d="M418 205 a12 12 0 1 1 24 0 a12 12 0 1 1 -24 0"/>
+            <path pathLength="1" d="M560 330 H700 V430 M560 330 L630 296 L700 330"/>
+            <path pathLength="1" d="M590 430 v-34 h60 v34 M600 396 h40 M610 380 h20"/>
+            <path pathLength="1" d="M140 430 V300 M140 330 C100 310 90 270 120 240 C140 210 190 220 200 255 C230 260 230 310 190 320 C170 335 150 335 140 330"/>
+            <path pathLength="1" d="M70 430 c6-18 14-18 20 0 M90 430 c6-26 16-26 22 0 M215 430 c6-14 12-14 18 0"/>
+            <path pathLength="1" d="M740 430 V250 C740 190 840 190 840 250 V430 M752 430 V256 C752 205 828 205 828 256 V430"/>
+            <path pathLength="1" d="M770 430 v-30 M790 430 v-44 M810 430 v-30" stroke-dasharray="3 7"/>
+            <path pathLength="1" d="M300 480 C400 500 520 500 640 480" stroke-dasharray="2 8"/>
+          </g>
+          <g class="notes" fill="currentColor" font-family="Cormorant, serif" font-size="21">
+            <g class="n" style="--d:1"><path d="M430 140 L430 70" stroke="currentColor" stroke-width="1"/><text x="372" y="56">The Hearth</text><text x="332" y="80" class="s">your first room, small on purpose</text></g>
+            <g class="n" style="--d:2"><path d="M630 300 L690 220" stroke="currentColor" stroke-width="1"/><text x="636" y="206">The Workshop</text><text x="602" y="230" class="s">where assets are cut and dressed</text></g>
+            <g class="n" style="--d:3"><path d="M790 200 L800 150" stroke="currentColor" stroke-width="1"/><text x="716" y="132">A gate you have opened</text><text x="720" y="156" class="s">only to worlds you have walked</text></g>
+            <g class="n" style="--d:4"><path d="M130 250 L90 190" stroke="currentColor" stroke-width="1"/><text x="40" y="172">The Garden</text><text x="22" y="196" class="s">what grows remembers its source</text></g>
+            <g class="n" style="--d:5"><path d="M430 485 L430 520" stroke="currentColor" stroke-width="1"/><text x="338" y="544">A seam, to be planted in with leave</text></g>
+          </g>
+        </svg>
+      </figure>
+    </div>
+
+    <div class="curator" id="curator">
+      <div class="cur-text">
+        <p class="kicker" data-r>The Curator</p>
+        <h3 class="mid" id="curHl" data-r></h3>
+        <p class="lede" id="curBody" data-r></p>
+      </div>
+      <div class="console" id="console" aria-live="polite" aria-label="An example exchange with the Curator"></div>
+    </div>
+
+    <div class="shop">
+      <div id="toolsBlock"></div>
+      <div id="commBlock"></div>
+    </div>
+  </div>
+</section>
+
+<!-- UNLOCK DAY -->
+<section class="unlock" id="unlock">
+  <div class="bgimg" data-bg="oz" aria-hidden="true"><img alt=""></div>
+  <canvas class="fx" id="unlockFx" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <p class="kicker" data-r>Public Domain Day</p>
+    <h2 class="big" id="pdHl" data-r></h2>
+    <p class="lede" id="pdBodyTop" data-r></p>
+    <div class="clock" id="clock" role="timer" aria-label="Time until 1 January 2027">
+      <div><b id="cD">--</b><span>days</span></div>
+      <div><b id="cH">--</b><span>hours</span></div>
+      <div><b id="cM">--</b><span>minutes</span></div>
+      <div><b id="cS">--</b><span>seconds</span></div>
+    </div>
+    <p class="clock-note" id="clockNote"></p>
+    <ul class="opens" id="opens"></ul>
+    <p class="fine" id="pdFine"></p>
+  </div>
+</section>
+
+<!-- ROADMAP -->
+<section class="road" id="road">
+  <div class="wrap">
+    <p class="kicker" data-r>The order of the work</p>
+    <h2 class="big" id="rdHl" data-r></h2>
+    <p class="lede" id="rdBody" data-r></p>
+    <div class="road-grid">
+      <ol class="phases" id="phases"></ol>
+      <div class="road-art" id="roadArt" aria-hidden="true"></div>
+    </div>
+  </div>
+</section>
+
+<!-- LEDGER -->
+<section class="ledger" id="ledger">
+  <div class="wrap">
+    <p class="kicker" data-r>The ledger</p>
+    <h2 class="big" id="lgHl" data-r></h2>
+    <p class="lede" id="lgBody" data-r></p>
+    <div class="rows" id="rows"></div>
+    <div class="sources" id="sources"></div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-mark">Public Domain World</div>
+    <p id="footBody"></p>
+    <p class="fine">Realm plates were produced for this concept with AI image tools, from descriptions drawn from each book, in the manner of period book illustration. Quoted lines are from public-domain texts on Project Gutenberg. This page collects nothing from you.</p>
+  </div>
+</footer>
+
+<div class="sheet" id="sheet" hidden>
+  <div class="sheet-panel" role="dialog" aria-modal="true" aria-labelledby="shTitle">
+    <button class="sheet-x" id="shX" aria-label="Close">Close</button>
+    <div id="shBody"></div>
+  </div>
+</div>
+
+<noscript><p style="padding:40px;color:#e9dfc8">This concept page needs JavaScript to draw its worlds.</p></noscript>
+<script src="data.js"></script>
+<script src="fx.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
