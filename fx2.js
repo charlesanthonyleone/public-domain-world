@@ -6,22 +6,31 @@ const R=Math.random,TAU=Math.PI*2,base=PDWFX.make,X={};
 PDWFX.make=(k,W,H,o)=>X[k]?X[k](W,H,o||{}):base(k,W,H,o);
 const INK='#1f1912',RED='#93281f',PAPER='#eee5cf';
 const cache={};
+function hatchIn(x,draw,w,h,ang,gap,col,lw){const s=document.createElement('canvas');s.width=w;s.height=h;const y=s.getContext('2d');draw(y);y.globalCompositeOperation='source-in';
+  y.strokeStyle=col;y.lineWidth=lw;y.save();y.translate(w/2,h/2);y.rotate(ang);for(let i=-w;i<w;i+=gap){y.beginPath();y.moveTo(i,-h);y.lineTo(i,h);y.stroke()}y.restore();x.drawImage(s,0,0)}
 function card(face,suit,rank){const k=face+suit+rank;if(cache[k])return cache[k];
-  const s=document.createElement('canvas');s.width=120;s.height=168;const x=s.getContext('2d');
+  const W=132,H=184,s=document.createElement('canvas');s.width=W;s.height=H;const x=s.getContext('2d');
   const rr=(a,b,w,h,r)=>{x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath()};
-  rr(3,3,114,162,11);x.fillStyle=PAPER;x.fill();x.lineWidth=2.2;x.strokeStyle=INK;x.stroke();
-  x.save();rr(3,3,114,162,11);x.clip();
-  if(face){const red=suit==='♥'||suit==='♦';x.fillStyle=red?RED:INK;
-    x.font='600 26px Cinzel, Georgia, serif';x.textAlign='center';x.textBaseline='middle';
-    x.fillText(rank,20,24);x.font='22px Georgia, serif';x.fillText(suit,20,48);
-    x.save();x.translate(100,144);x.rotate(Math.PI);x.font='600 26px Cinzel, Georgia, serif';x.fillText(rank,0,0);x.font='22px Georgia, serif';x.fillText(suit,0,24);x.restore();
-    x.font='70px Georgia, serif';x.fillText(suit,60,88);
-    // a few engraver's hatch strokes under the pip
-    x.strokeStyle='rgba(31,25,18,.35)';x.lineWidth=.7;for(let i=0;i<9;i++){x.beginPath();x.moveTo(38+i*5,124);x.lineTo(46+i*5,116);x.stroke()}
-  }else{x.strokeStyle='rgba(147,40,31,.75)';x.lineWidth=1;
-    for(let i=-170;i<170;i+=7){x.beginPath();x.moveTo(i,0);x.lineTo(i+168,168);x.stroke();x.beginPath();x.moveTo(i+168,0);x.lineTo(i,168);x.stroke()}
-    x.fillStyle=PAPER;x.fillRect(46,70,28,28);x.strokeStyle=INK;x.lineWidth=1.4;x.strokeRect(46,70,28,28);x.strokeRect(12,12,96,144)}
-  x.restore();rr(3,3,114,162,11);x.lineWidth=2.2;x.strokeStyle=INK;x.stroke();return cache[k]=s}
+  // foxed rag paper, matte
+  rr(4,4,W-8,H-8,9);const g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,'#efe6cd');g.addColorStop(1,'#d9cba9');x.fillStyle=g;x.fill();
+  x.save();rr(4,4,W-8,H-8,9);x.clip();
+  for(let i=0;i<7;i++){x.fillStyle=`rgba(150,110,60,${.04+R()*.05})`;x.beginPath();x.arc(R()*W,R()*H,2+R()*9,0,TAU);x.fill()}
+  const red=suit==='♥'||suit==='♦',ink=red?'#8a2a1c':INK;
+  if(face){x.fillStyle=ink;x.textAlign='center';x.textBaseline='middle';
+    x.font='600 25px Cinzel, Georgia, serif';x.fillText(rank,21,25);x.font='20px Georgia, serif';x.fillText(suit,21,47);
+    x.save();x.translate(W-21,H-25);x.rotate(Math.PI);x.font='600 25px Cinzel, Georgia, serif';x.fillText(rank,0,0);x.font='20px Georgia, serif';x.fillText(suit,0,22);x.restore();
+    // the pip: an engraver's outline filled with hatching, not a flat glyph
+    const pip=y=>{y.font='86px Georgia, serif';y.textAlign='center';y.textBaseline='middle';y.fillStyle='#000';y.fillText(suit,W/2,H/2+4)};
+    hatchIn(x,pip,W,H,-.6,2.6,ink,1.1);x.font='86px Georgia, serif';x.lineWidth=1.3;x.strokeStyle=ink;x.strokeText(suit,W/2,H/2+4);
+    // engraved double rule and shade along one edge
+    x.strokeStyle='rgba(31,25,18,.55)';x.lineWidth=.8;rr(12,12,W-24,H-24,5);x.stroke();
+    x.strokeStyle='rgba(31,25,18,.22)';x.lineWidth=.6;for(let i=0;i<20;i++){x.beginPath();x.moveTo(6,10+i*8.5);x.lineTo(14,16+i*8.5);x.stroke()}}
+  else{ // back: an ink lattice with an oval device, as a wood-engraver would cut it
+    x.strokeStyle='rgba(31,25,18,.62)';x.lineWidth=.8;for(let i=-H;i<W+H;i+=7){x.beginPath();x.moveTo(i,0);x.lineTo(i-H*.7,H);x.stroke();x.beginPath();x.moveTo(i-H*.7,0);x.lineTo(i,H);x.stroke()}
+    x.fillStyle='#e6dabd';x.beginPath();x.ellipse(W/2,H/2,26,36,0,0,TAU);x.fill();x.strokeStyle=INK;x.lineWidth=1.4;x.stroke();x.beginPath();x.ellipse(W/2,H/2,20,30,0,0,TAU);x.lineWidth=.7;x.stroke();
+    x.font='italic 22px Georgia, serif';x.fillStyle=INK;x.textAlign='center';x.textBaseline='middle';x.fillText('W',W/2,H/2+1);
+    x.lineWidth=1.2;x.strokeRect(11,11,W-22,H-22)}
+  x.restore();rr(4,4,W-8,H-8,9);x.lineWidth=1.8;x.strokeStyle=INK;x.stroke();return cache[k]=s}
 const SUITS=['♥','♠','♦','♣'],RANKS=['A','K','Q','J','10','7','3','2'];
 X.cards=(W,H,o)=>{const n=Math.round((o.n||16)*Math.min(1.2,W/1300+.35));
   const mk=(init)=>{const z=.35+R()*.75,sz=Math.min(W,H)*(.045+.07*z);
@@ -31,26 +40,32 @@ X.cards=(W,H,o)=>{const n=Math.round((o.n||16)*Math.min(1.2,W/1300+.35));
   return{draw(c,dt,t){for(let i=0;i<p.length;i++){const q=p[i];q.y+=q.vy*dt;q.rot+=q.vr*dt;q.fl+=q.vf*dt;
       const x=q.x+Math.sin(t*.0007+q.ph)*q.sw;if(q.y>H+q.sz*2){Object.assign(q,mk(0))}
       const cf=Math.cos(q.fl),img=cf>=0?q.f:q.b,w=q.sz,h=q.sz*1.4;
-      c.save();c.globalAlpha=(.45+.5*q.z)*(o.a||1);c.translate(x,q.y);c.rotate(q.rot);c.transform(cf,Math.sin(q.fl)*.18,0,1,0,0);
+      c.save();c.globalAlpha=(.5+.45*q.z)*(o.a||1);c.translate(x,q.y);c.rotate(q.rot+Math.sin(t*.0021+q.ph)*.35);c.transform(cf,Math.sin(q.fl)*.18,Math.sin(t*.0017+q.ph)*.12,1,0,0);
       c.drawImage(img,-w/2,-h/2,w,h);
       // the far side of a turning card darkens like paper turned from the lamp
       if(Math.abs(cf)<.5){c.globalAlpha=(1-Math.abs(cf)*2)*.35;c.fillStyle='#000';c.fillRect(-w/2,-h/2,w,h)}
       c.restore()}c.globalAlpha=1}}};
-function watch(c,R0,t,q){c.save();c.translate(q.x,q.y);c.rotate(q.rot);c.scale(1,Math.max(.25,Math.abs(Math.cos(q.tilt))));
-  c.lineCap='round';
-  c.beginPath();c.arc(0,-R0*1.18,R0*.16,0,TAU);c.lineWidth=R0*.06;c.strokeStyle='#6b5228';c.stroke();
-  c.fillStyle='#7a5d2c';c.fillRect(-R0*.09,-R0*1.08,R0*.18,R0*.14);
-  c.beginPath();c.arc(0,0,R0,0,TAU);c.fillStyle='#8a6a34';c.fill();
-  c.beginPath();c.arc(0,0,R0*.86,0,TAU);c.fillStyle=PAPER;c.fill();c.lineWidth=Math.max(1,R0*.04);c.strokeStyle=INK;c.stroke();
-  c.beginPath();c.arc(0,0,R0,0,TAU);c.lineWidth=Math.max(1,R0*.035);c.stroke();
-  // hatching on the brass rim
-  c.strokeStyle='rgba(31,25,18,.45)';c.lineWidth=.8;for(let a=0;a<TAU;a+=.22){c.beginPath();c.moveTo(Math.cos(a)*R0*.88,Math.sin(a)*R0*.88);c.lineTo(Math.cos(a+.08)*R0*.98,Math.sin(a+.08)*R0*.98);c.stroke()}
-  c.strokeStyle=INK;for(let i=0;i<12;i++){const a=i*TAU/12,l=i%3?.08:.15;c.lineWidth=i%3?1:1.8;c.beginPath();c.moveTo(Math.cos(a)*R0*(.8-l),Math.sin(a)*R0*(.8-l));c.lineTo(Math.cos(a)*R0*.8,Math.sin(a)*R0*.8);c.stroke()}
-  if(R0>26){c.fillStyle=INK;c.font=`${Math.round(R0*.17)}px Georgia, serif`;c.textAlign='center';c.textBaseline='middle';['XII','III','VI','IX'].forEach((s,i)=>{const a=i*Math.PI/2-Math.PI/2;c.fillText(s,Math.cos(a)*R0*.55,Math.sin(a)*R0*.55)})}
-  const hm=q.h0+t*q.vh,mm=q.m0+t*q.vm;
-  c.lineWidth=Math.max(1.5,R0*.06);c.beginPath();c.moveTo(0,0);c.lineTo(Math.sin(hm)*R0*.42,-Math.cos(hm)*R0*.42);c.stroke();
-  c.lineWidth=Math.max(1,R0*.035);c.beginPath();c.moveTo(0,0);c.lineTo(Math.sin(mm)*R0*.66,-Math.cos(mm)*R0*.66);c.stroke();
-  c.strokeStyle=RED;c.lineWidth=1;const sm=q.s0+t*q.vs;c.beginPath();c.moveTo(0,0);c.lineTo(Math.sin(sm)*R0*.72,-Math.cos(sm)*R0*.72);c.stroke();
+function watch(c,R0,t,q){c.save();c.translate(q.x,q.y);
+  // the chain swings from the bow like a pendulum
+  const sw=Math.sin(t*1.3+q.h0)*.5;c.strokeStyle='rgba(31,25,18,.8)';c.lineWidth=Math.max(.8,R0*.03);
+  let px=0,py=-R0*1.3;for(let i=0;i<7;i++){const a=-Math.PI/2+sw*(i/7)+Math.sin(t*1.1+i*.6+q.m0)*.08;const nx=px+Math.cos(a)*R0*.22,ny=py+Math.sin(a)*R0*.22;c.beginPath();c.ellipse((px+nx)/2,(py+ny)/2,R0*.12,R0*.05,a,0,TAU);c.stroke();px=nx;py=ny}
+  c.rotate(q.rot+sw*.25);c.scale(1,Math.max(.3,Math.abs(Math.cos(q.tilt))));c.lineCap='round';
+  c.beginPath();c.arc(0,-R0*1.18,R0*.16,0,TAU);c.lineWidth=R0*.05;c.strokeStyle=INK;c.stroke();
+  c.fillStyle='#d8c9a6';c.fillRect(-R0*.09,-R0*1.08,R0*.18,R0*.14);c.strokeRect(-R0*.09,-R0*1.08,R0*.18,R0*.14);
+  // case: paper tone with a ring of engraver's hatching, no gloss
+  c.beginPath();c.arc(0,0,R0,0,TAU);c.fillStyle='#d9cba8';c.fill();
+  c.save();c.beginPath();c.arc(0,0,R0,0,TAU);c.arc(0,0,R0*.86,0,TAU,true);c.clip();c.strokeStyle='rgba(31,25,18,.6)';c.lineWidth=.8;
+  for(let i=-R0;i<R0;i+=2.4){c.beginPath();c.moveTo(i,-R0);c.lineTo(i+R0*.6,R0);c.stroke()}c.restore();
+  c.beginPath();c.arc(0,0,R0*.86,0,TAU);c.fillStyle='#f0e7cf';c.fill();c.lineWidth=Math.max(1,R0*.035);c.strokeStyle=INK;c.stroke();
+  c.beginPath();c.arc(0,0,R0,0,TAU);c.lineWidth=Math.max(1.2,R0*.04);c.stroke();
+  c.save();c.beginPath();c.arc(0,0,R0*.86,0,TAU);c.clip();c.strokeStyle='rgba(31,25,18,.16)';c.lineWidth=.7;for(let i=0;i<10;i++){c.beginPath();c.moveTo(R0*.2+i*3,-R0);c.lineTo(R0*.2+i*3+R0*.5,R0);c.stroke()}c.restore();
+  c.strokeStyle=INK;for(let i=0;i<12;i++){const a=i*TAU/12,l=i%3?.08:.15;c.lineWidth=i%3?.9:1.6;c.beginPath();c.moveTo(Math.cos(a)*R0*(.8-l),Math.sin(a)*R0*(.8-l));c.lineTo(Math.cos(a)*R0*.8,Math.sin(a)*R0*.8);c.stroke()}
+  if(R0>24){c.fillStyle=INK;c.font=`${Math.round(R0*.17)}px Georgia, serif`;c.textAlign='center';c.textBaseline='middle';['XII','III','VI','IX'].forEach((s,i)=>{const a=i*Math.PI/2-Math.PI/2;c.fillText(s,Math.cos(a)*R0*.56,Math.sin(a)*R0*.56)})}
+  // it ticks: the second hand jumps, the others creep, some run backwards
+  const hm=q.h0+t*q.vh,mm=q.m0+t*q.vm,sm=q.s0+Math.floor(t*Math.abs(q.vs)*1.6)/9.55*Math.sign(q.vs);
+  c.lineWidth=Math.max(1.4,R0*.055);c.beginPath();c.moveTo(0,0);c.lineTo(Math.sin(hm)*R0*.42,-Math.cos(hm)*R0*.42);c.stroke();
+  c.lineWidth=Math.max(1,R0*.032);c.beginPath();c.moveTo(0,0);c.lineTo(Math.sin(mm)*R0*.66,-Math.cos(mm)*R0*.66);c.stroke();
+  c.strokeStyle='#7a2a1c';c.lineWidth=.9;c.beginPath();c.moveTo(-Math.sin(sm)*R0*.12,Math.cos(sm)*R0*.12);c.lineTo(Math.sin(sm)*R0*.72,-Math.cos(sm)*R0*.72);c.stroke();
   c.beginPath();c.arc(0,0,R0*.05,0,TAU);c.fillStyle=INK;c.fill();c.restore()}
 X.clocks=(W,H,o)=>{const n=o.n||5;
   const mk=(init)=>{const z=.4+R()*.7,up=R()<.3;return{x:R()*W,y:init?R()*H:(up?H+90:-90),z,R0:Math.min(W,H)*(.028+.05*z),vy:(up?-1:1)*(10+R()*16)*z,vx:(R()-.5)*14,rot:(R()-.5)*.6,vr:(R()-.5)*.25,tilt:R()*TAU,vt:(R()-.5)*.6,
@@ -58,6 +73,18 @@ X.clocks=(W,H,o)=>{const n=o.n||5;
   const p=[...Array(n)].map(()=>mk(1));
   return{draw(c,dt,t){const ts=t/1000;for(const q of p){q.y+=q.vy*dt;q.x+=q.vx*dt+Math.sin(ts*.4+q.h0)*.3;q.rot+=q.vr*dt;q.tilt+=q.vt*dt;
       if(q.y>H+120||q.y<-140)Object.assign(q,mk(0));c.globalAlpha=(.55+.4*q.z)*(o.a||1);watch(c,q.R0,ts,q)}c.globalAlpha=1}}};
+X.grin=(W,H,o)=>{let st=0,ph=-4-R()*4,x=0,y=0,s=0;
+  return{draw(c,dt){ph+=dt;if(ph<0)return;if(st===0){st=1;x=W*(.3+R()*.4);y=H*(.38+R()*.2);s=Math.min(W,H)*(.09+R()*.05)}
+    const k=ph<3?ph/3:ph<7?1:ph<11?1-(ph-7)/4:0;if(ph>12){ph=-10-R()*12;st=0;return}
+    c.save();c.globalAlpha=k*.62*(o.a||1);c.translate(x,y);c.lineCap='round';c.strokeStyle=INK;
+    const up=t=>[-s+t*2*s,Math.sin(t*Math.PI)*s*.22],lo=t=>[-s*.92+t*1.84*s,Math.sin(t*Math.PI)*s*.62];
+    c.beginPath();for(let i=0;i<=24;i++){const p=up(i/24);i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1])}for(let i=24;i>=0;i--){const p=lo(i/24);c.lineTo(p[0],p[1])}c.closePath();
+    c.fillStyle='rgba(20,16,12,.85)';c.fill();c.lineWidth=Math.max(1.2,s*.03);c.stroke();
+    // teeth, then hatching down in the dark of the mouth
+    c.fillStyle='#ece3cb';for(let i=1;i<14;i++){const a=up(i/14),w=s*.115,h=s*(.14+.1*Math.sin(i/14*Math.PI));c.beginPath();c.moveTo(a[0]-w/2,a[1]);c.lineTo(a[0]+w/2,a[1]);c.lineTo(a[0]+w*.35,a[1]+h);c.lineTo(a[0]-w*.35,a[1]+h);c.closePath();c.fill();c.lineWidth=.8;c.stroke()}
+    for(let i=2;i<12;i++){const b=lo(i/13),w=s*.11,h=s*(.1+.06*Math.sin(i/13*Math.PI));c.beginPath();c.moveTo(b[0]-w/2,b[1]);c.lineTo(b[0]+w/2,b[1]);c.lineTo(b[0]+w*.35,b[1]-h);c.lineTo(b[0]-w*.35,b[1]-h);c.closePath();c.fill();c.lineWidth=.8;c.stroke()}
+    c.lineWidth=.7;c.strokeStyle='rgba(31,25,18,.5)';for(let i=-6;i<=6;i++){c.beginPath();c.moveTo(i*s*.14,-s*.28);c.lineTo(i*s*.14-s*.05,-s*.4);c.stroke()}
+    c.restore()}}};
 X.shooting=(W,H,o)=>{let next=2+R()*(o.every||7),s=null;
   return{draw(c,dt){next-=dt;if(next<=0&&!s){next=(o.every||7)*(.6+R());s={x:W*(.3+R()*.6),y:H*(.03+R()*.22),vx:-(380+R()*260),vy:90+R()*80,l:0}}
     if(s){s.l+=dt;s.x+=s.vx*dt;s.y+=s.vy*dt;const k=Math.sin(Math.min(1,s.l/.9)*Math.PI);

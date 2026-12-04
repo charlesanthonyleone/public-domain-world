@@ -76,7 +76,7 @@ const BATS=[];
 {const load=(names,done)=>{const ims=[];let left=names.length;names.forEach((nm,i)=>{const im=new Image();im.onload=()=>{ims[i]=im;if(!--left)done(ims.filter(Boolean))};im.onerror=()=>{if(!--left)done(ims.filter(Boolean))};im.src=BASE+'art/sprites/'+nm});};
   const warm=(AV.warm&&AV.warm.length>=2)?AV.warm:null;
   let booted=false;
-  const bootBats=()=>{if(booted)return;booted=true;if(warm)load(warm,ims=>{if(ims.length>=2){BATS.push(...ims);rebuildFx()}});
+  const bootBats=()=>{if(booted)return;booted=true;if(false&&warm)load(warm,ims=>{if(ims.length>=2){BATS.push(...ims);rebuildFx()}});
     else load(['bat-1.png','bat-2.png','bat-3.png'],ims=>{if(ims.length>=2){BATS.push(...ims);rebuildFx()}})};
   window.PDWbootBats=bootBats;
   if(document.querySelector('[data-fx="dracula"],[data-band="dracula"]')) bootBats()}
@@ -93,7 +93,7 @@ function moonFn(img,box){return()=>{const m=findMoon(img);if(!m)return null;cons
 /* weather per plate (natural motion only) */
 const FX={
  oz:[['dust',{n:80,c:'255,226,150',vx:12,vy:-4}],['petals',{n:26,c:'170,40,30'}],['fog',{n:5,c:'255,236,190',a:.08,y:[.55,.85]}],['flies',{n:14,c:'210,255,200',y:[.3,.75]}]],
- wonderland:[['cards',{n:15}],['clocks',{n:5}],['dust',{n:40,c:'235,225,255',vy:-6}],['fog',{n:4,c:'190,185,215',a:.08,y:[.65,1]}]],
+ wonderland:[['cards',{n:15}],['clocks',{n:6}],['grin',{}],['dust',{n:40,c:'235,225,255',vy:-6}],['fog',{n:4,c:'190,185,215',a:.08,y:[.65,1]}]],
  sherlock:[['fog',{n:12,c:'226,200,140',a:.17,y:[.25,1],speed:1.2}],['rain',{n:170,a:.17,c:'220,215,200',angle:.08,len:20,speed:1.05}],['dust',{n:30,c:'255,220,150',vy:-3,s:[1,2]}]],
  lovecraft:[['rain',{n:120,a:.16,c:'180,205,195',angle:.3,len:24,speed:1.1}],['fog',{n:9,c:'150,190,170',a:.15,y:[.45,1],speed:1.5}],['lightning',{every:7,a:.34,c:'200,235,215',x:[.05,.45],bolt:.6}]],
  dracula:[['rain',{n:220,a:.22,c:'200,205,220',angle:.3,len:28,speed:1.25}],['fog',{n:8,c:'165,160,175',a:.14,y:[.45,1],speed:1.4}],['bats',{n:3}],['leaves',{n:10,c:'rgba(40,36,34,.7)',vx:60}],['lightning',{every:8,a:.32,c:'255,240,235',x:[.1,.6],bolt:.6}]],
@@ -116,7 +116,7 @@ function buildBands(){bands.forEach(o=>{o.L=o.cv?layer(o.cv,fxDefs(o.art,o.img,o
 const AMB={journeys:[['fog',{n:5,c:'150,175,180',a:.07,y:[.1,1],speed:.6}],['dust',{n:26,c:'200,220,220',vy:-3,s:[.6,1.6]}]],
  seams:[['fog',{n:5,c:'190,180,160',a:.06,y:[.2,1],speed:.5}]],cast:[['fog',{n:6,c:'200,180,140',a:.07,y:[.3,1],speed:.7}],['dust',{n:22,c:'255,220,160',vy:-3,s:[.6,1.4]}]],
  ledger:[['dust',{n:30,c:'255,214,150',vy:-5,vx:3,s:[.6,1.5]}]],forge:[['embers',{n:20,vy:-14,vx:3}],['fog',{n:4,c:'200,180,150',a:.05,y:[.4,1]}]],
- idea:[['dust',{n:24,c:'255,226,170',vy:-4,s:[.6,1.6]}]],road:[['fog',{n:4,c:'190,180,160',a:.05,y:[.2,1],speed:.5}]],atlas:[['dust',{n:18,c:'255,226,170',vy:-3,s:[.6,1.4]}]],
+ idea:[['fog',{n:6,c:'200,180,140',a:.08,y:[.2,1],speed:.6}],['pages',{n:16}],['dust',{n:30,c:'255,226,170',vy:-4,s:[.6,1.6]}]],road:[['fog',{n:4,c:'190,180,160',a:.05,y:[.2,1],speed:.5}]],atlas:[['dust',{n:18,c:'255,226,170',vy:-3,s:[.6,1.4]}]],
  unlock:[['embers',{n:34,vy:-10,vx:4}],['fog',{n:4,c:'210,195,165',a:.06,y:[.6,1]}]]};
 const ambs=[];
 Object.keys(AMB).forEach(k=>{const host=$('section.'+k);if(!host)return;let cv=host.id==='unlock'?null:$('canvas.amb',host);
@@ -159,7 +159,7 @@ if(PAGE==='worlds'){
   const scenes=[],plates=[];let SW=innerWidth,SH=innerHeight,UNIT=SH*1.7;
   const SHORT={oz:'Oz',miskatonic:'Miskatonic',wonderland:'Wonderland',baker_street:'Baker Street',carpathians:'Carpathians',nautilus:'Nautilus',olympus:'Olympus',camelot:'Camelot',hispaniola:'Hispaniola',neverland:'Neverland'};
   PLATES.forEach((p,i)=>{const r=realm(p.realm);
-    const s=document.createElement('div');s.className='scene';const misk=p.art==='lovecraft';if(misk)s.classList.add('misk');s.innerHTML=`<div class="a">${misk?'<div class="tilt">':''}<img alt="${esc(ALT[p.art]||'')}" decoding="async">${misk?'</div>':''}</div><canvas aria-hidden="true"></canvas>`;scenesEl.appendChild(s);
+    const s=document.createElement('div');s.className='scene';const misk=p.art==='lovecraft';{const FY={sherlock:20,wonderland:12,camelot:12,'treasure-island':8,neverland:10,oz:4,dracula:4,olympus:6,verne:6,lovecraft:8}[p.art];if(FY){s.dataset.fy=FY;s.style.setProperty('--fy',FY)}}if(misk)s.classList.add('misk');s.innerHTML=`<div class="a">${misk?'<div class="tilt">':''}<img alt="${esc(ALT[p.art]||'')}" decoding="async">${misk?'</div>':''}</div><canvas aria-hidden="true"></canvas>`;scenesEl.appendChild(s);
     const w=WAVE[p.art];if(w){const wv=document.createElement('div');wv.className='wv';wv.setAttribute('aria-hidden','true');wv.innerHTML='<img alt="">';const m=`linear-gradient(180deg,transparent ${w.from*100-4}%,#000 ${w.from*100+9}%)`;wv.style.webkitMaskImage=wv.style.maskImage=m;($('.tilt',s)||$('.a',s)).appendChild(wv)}
     scenes.push({el:s,art:$('.a',s),img:$('.a img',s),wv:$('.wv',s),cv:$('canvas',s),loaded:false,L:null,r:i===0?1:0,wave:w,key:p.art});
     const el=document.createElement('article');el.className='plate plate-'+p.art;el.setAttribute('aria-label',`Plate ${p.numeral}: ${r.name}`);
@@ -175,7 +175,7 @@ if(PAGE==='worlds'){
     if(!veil.p)veil.p=[...Array(9)].map(()=>({x:Math.random(),y:Math.random(),s:.8+Math.random()*.9,v:(.012+Math.random()*.02)*(Math.random()<.5?1:-1)}));
     scenes.forEach((s,i)=>{if(s.loaded){applyArt(s.img,PLATES[i].art);if(s.wv)applyArt(s.wv.firstChild,PLATES[i].art)}})}
   const ensureFx=i=>{const s=scenes[i];if(!s.L&&FX[s.key])s.L=layer(s.cv,fxDefs(s.key,s.img,stage))};
-  let archE=-1;
+  let archE=-1;const J0={tgt:null,shown:0};
   function archPath(e){const cx=SW/2,hw=lerp(Math.min(SW,SH)*.11,Math.max(SW*.56,SH*.4),e),ys=lerp(SH*.6,-SH*.08,e),b=SH+4;return{cx,hw,ys,d:`M${cx-hw} ${b}L${cx-hw} ${ys}A${hw} ${hw} 0 0 1 ${cx+hw} ${ys}L${cx+hw} ${b}Z`}}
   function applyReveal(i,r,type){const s=scenes[i].el,LV=scenes[i].live;
     if(type==='ink'){if(LV&&LV.gl&&i>0){s.style.webkitMaskImage=s.style.maskImage='none';s.style.clipPath='none';
@@ -212,17 +212,19 @@ if(PAGE==='worlds'){
   stage.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowDown'||e.key==='PageDown'){e.preventDefault();go(Math.min(N-1,activeNow+1))}else if(e.key==='ArrowLeft'||e.key==='ArrowUp'||e.key==='PageUp'){e.preventDefault();go(Math.max(0,activeNow-1))}});
   function update(t,dt,force){const top=track.getBoundingClientRect().top;if(!(top<SH&&top+track.offsetHeight>0)&&!force)return;
     const p=clamp(-top/UNIT,0,N-1+.85+SH/UNIT),near=Math.round(p);for(let k=0;k<=(p>0.35?2:1);k++)loadScene(clamp(near+k,0,N-1));
-    let trans=0;archE=-1;
-    for(let i=0;i<N;i++){const s=scenes[i],r=i===0?1:clamp((p-(i-.6))/.6);s.r=r;applyReveal(i,r,TRANS[i]);
-      const next=i<N-1?scenes[i+1].r:0,covered=next>=1,act=r>0&&!covered;if(s.live)s.live.active=(p>i-1.05)&&!covered;
+    let trans=0;archE=-1;const FLD=!!(window.PDWC&&PDWC.flood&&!reduce);
+    if(FLD){const tg=clamp(Math.floor(p+.62),0,N-1);if(J0.tgt==null){J0.tgt=J0.shown=tg}else if(tg!==J0.tgt){J0.tgt=tg;const P0=PLATES[tg];
+      PDWC.flood({mode:PDWC.MOBILE?1:(tg>J0.shown?1:1),title:realm(P0.realm).name,kicker:'Plate '+P0.numeral,hand:PDWC.HAND[P0.art],onCover:()=>{J0.shown=J0.tgt}})}}
+    for(let i=0;i<N;i++){const s=scenes[i],r=i===0?1:FLD?(i<=J0.shown?1:0):clamp((p-(i-.6))/.6);s.r=r;applyReveal(i,r,FLD?'iris':TRANS[i]);
+      const next=i<N-1?scenes[i+1].r:0,covered=next>=1,act=r>0&&!covered;if(s.live)s.live.active=FLD?(i===J0.shown||i===J0.tgt||(i===J0.tgt+1&&p>i-.9)):((p>i-1.05)&&!covered);
       const kx=reduce?0:-mx*16,ky=reduce?0:-my*10,par=(p-i)*-18,settle=1+(1-ease(r))*.09,push=1+ease(next)*.05;
       if(act||force){s.art.style.transform=`translate3d(${kx}px,${ky+par}px,0) scale(${(settle*push).toFixed(4)})`;s.art.style.filter=next>0?`brightness(${(1-.5*ease(next)).toFixed(3)})`:'none'}
       if(s.wv&&act&&!reduce){const w=s.wave;s.wv.style.transform=`translate3d(${Math.sin(t*.0009)*w.amp}px,${Math.sin(t*.0013)*w.amp*.5}px,0) scale(1.012)`}
       if(act&&!reduce){ensureFx(i);if(s.L)runLayer(s.L,dt,t)}else if(s.L&&!act)s.L.c.clearRect(0,0,s.L.W,s.L.H);
       if(i>0&&r>0&&r<1)trans=Math.sin(Math.PI*r);
-      const pl=plates[i],tin=i===0?1:clamp((p-(i-.12))/.3),tout=i===N-1?0:clamp((p-(i+.58))/.3),a=Math.min(ease(tin),1-ease(tout));
-      pl.style.opacity=a.toFixed(3);pl.style.transform=`translate3d(0,${((1-a)*(tout>0?-26:30)).toFixed(1)}px,0)`;pl.classList.toggle('on',a>.6);pl.style.visibility=a<=.001?'hidden':'visible';pl.inert=a<.5}
-    const cur=clamp(Math.round(p-.15),0,N-1);if(cur!==activeNow||force){if(cur!==activeNow&&window.PDWC)PDWC.sfx('page');activeNow=cur;if(window.PDWC&&top<SH*.5)PDWC.sound(PLATES[cur].art);$$('button',railEl).forEach((b,i)=>{b.classList.toggle('on',i===cur);i===cur?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current')})}
+      const pl=plates[i],tin=FLD?(i===J0.shown?1:0):i===0?1:clamp((p-(i-.12))/.3),tout=FLD?0:i===N-1?0:clamp((p-(i+.58))/.3),a=Math.min(ease(tin),1-ease(tout));
+      pl.style.opacity=a.toFixed(3);pl.style.transform=`translate3d(0,${((1-a)*(tout>0?-26:30)+(reduce?0:clamp(p-i,-1,1.5)*-22)).toFixed(1)}px,0)`;pl.classList.toggle('on',a>.6&&(!FLD||!PDWC.fst||PDWC.fst()!=='rise'&&PDWC.fst()!=='hold'));pl.style.visibility=a<=.001?'hidden':'visible';pl.inert=a<.5}
+    const cur=clamp(Math.round(p-.15),0,N-1);if(cur!==activeNow||force){if(cur!==activeNow&&window.PDWC&&!PDWC.flood)PDWC.sfx('page');activeNow=cur;if(window.PDWC&&top<SH*.5)PDWC.sound(PLATES[cur].art);$$('button',railEl).forEach((b,i)=>{b.classList.toggle('on',i===cur);i===cur?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current')})}
     hint.style.opacity=p<.12?1:0;
     if(veil.c){const c=veil.c;c.clearRect(0,0,veil.W,veil.H);
       if(trans>.01&&!reduce){for(const q of veil.p){q.x+=q.v*dt;if(q.x>1.3)q.x=-.4;if(q.x<-.5)q.x=1.3;const w=veil.W*q.s*1.1;c.globalAlpha=trans*.5;c.drawImage(veil.sprite,q.x*veil.W-w*.2,q.y*veil.H-w*.25,w,w*.5)}c.globalAlpha=1}

@@ -67,9 +67,12 @@ E.pages=(W,H,o)=>{ // wind-blown leaves of paper: the books touching
   const p=[...Array(n)].map(()=>{const z=.35+R()*.9;return{x:R()*W,y:R()*H,z,w:16*z+4,h:22*z+5,rot:R()*TAU,vr:(R()-.5)*1.6,flip:R()*TAU,vf:.8+R()*1.6,vx:(36+R()*54)*z,vy:(-8+R()*22)*z,ph:R()*TAU}});
   return{draw(c,dt,t){for(const q of p){q.x+=(q.vx+Math.sin(t*.0007+q.ph)*18)*dt;q.y+=(q.vy+Math.sin(t*.0009+q.ph*2)*20)*dt;q.rot+=q.vr*dt;q.flip+=q.vf*dt;
     if(q.x>W+40){q.x=-40;q.y=R()*H}if(q.y>H+40)q.y=-30;if(q.y<-60)q.y=H+20;
-    const sx=Math.cos(q.flip);c.save();c.translate(q.x,q.y);c.rotate(q.rot);c.scale(sx,1);
-    c.globalAlpha=.55*Math.min(1,q.z);c.fillStyle=sx>0?'#e8dcc0':'#cdbf9f';c.fillRect(-q.w/2,-q.h/2,q.w,q.h);
-    c.globalAlpha=.25*Math.min(1,q.z);c.fillStyle='#4a3b22';for(let i=0;i<3;i++)c.fillRect(-q.w/2+3,-q.h/2+4+i*(q.h/4),q.w-6,1);
+    const sx=Math.cos(q.flip),cu=Math.sin(q.flip*.7+q.ph)*.45,w=q.w,h=q.h;c.save();c.translate(q.x,q.y);c.rotate(q.rot);c.scale(sx,1);
+    // a leaf of paper with a real curl: one corner lifts and shades as it turns
+    c.globalAlpha=.6*Math.min(1,q.z);c.beginPath();c.moveTo(-w/2,-h/2);c.quadraticCurveTo(0,-h/2-cu*h*.25,w/2,-h/2+cu*h*.12);
+    c.quadraticCurveTo(w/2+cu*w*.3,0,w/2-cu*w*.2,h/2);c.quadraticCurveTo(0,h/2+cu*h*.15,-w/2,h/2);c.quadraticCurveTo(-w/2-cu*w*.1,0,-w/2,-h/2);c.closePath();
+    const g=c.createLinearGradient(-w/2,0,w/2,0);g.addColorStop(0,sx>0?'#efe4c8':'#c9b994');g.addColorStop(1,sx>0?'#cdbd98':'#e6d9b8');c.fillStyle=g;c.fill();
+    c.globalAlpha=.3*Math.min(1,q.z);c.strokeStyle='#4a3b22';c.lineWidth=.6;for(let i=0;i<4;i++){const y=-h/2+h*.22+i*(h/5.5);c.beginPath();c.moveTo(-w/2+3,y);c.quadraticCurveTo(0,y-cu*2,w/2-4,y+cu*2);c.stroke()}
     c.restore();}c.globalAlpha=1;}};
 };
 /* Bats: a few large hand-drawn sprites (art/sprites/ when present, else an engraved silhouette drawn here),

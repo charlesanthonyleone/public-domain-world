@@ -18,7 +18,7 @@
 <link rel="stylesheet" href="../style.css">
 <link rel="stylesheet" href="../cinema.css">
 <script>(function(){try{var h=document.documentElement;if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;h.classList.add('pdw-boot');setTimeout(function(){h.classList.remove('pdw-boot')},3200);
-if(sessionStorage.getItem('pdw-ink')==='1'){sessionStorage.removeItem('pdw-ink');h.classList.add('pdw-inkin')}
+var ik=sessionStorage.getItem('pdw-ink');if(ik){sessionStorage.removeItem('pdw-ink');window.__pdwInk=ik;h.classList.add('pdw-inkin')}
 if(h.dataset.page==='home'&&!sessionStorage.getItem('pdw-intro')){h.classList.add('pdw-intro');setTimeout(function(){if(h.classList.contains('pdw-intro')){h.classList.remove('pdw-intro');h.classList.add('pdw-intro-done')}},7000)}}catch(e){}})();</script>
 </head>
 <body>
@@ -79,5 +79,6 @@ if(h.dataset.page==='home'&&!sessionStorage.getItem('pdw-intro')){h.classList.ad
 <script src="../fx2.js"></script>
 <script src="../main.js"></script>
 <script src="../cinema.js"></script>
+<script src="../cinema2.js"></script>
 </body>
 </html>
