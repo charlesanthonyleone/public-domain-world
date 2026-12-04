@@ -58,7 +58,7 @@ const WORLD={
    water:[{r:[.3,.69,1,1],a:.0016,f:95,s:1.6,h:0}],rr:1,puff:{p:[.553,.562],r:.075,per:3.6},mover:'cab',
    art:[{r:[.546,.448,.609,.592],pv:[.607,.515]},{r:[.705,.40,.905,.645],pv:[.80,.70]},{d:.078,c:[.786,.712]},{d:.095,c:[.874,.686]},{r:[.832,.385,.868,.47],pv:[.862,.41]},{r:[.711,.428,.734,.488],pv:[.722,.431]},{r:[.761,.422,.781,.478],pv:[.771,.425]}],
    lights:[{p:[.365,.235],r:.05,fl:.4,c:WARM,i:.75,br:.35,rf:.55,gy:.74},{p:[.405,.44],r:.026,fl:.4,c:WARM,i:.55,br:.3,rf:.4,gy:.62},{p:[.42,.505],r:.016,fl:.35,c:WARM,i:.5,br:.3,rf:.3,gy:.6},{p:[.722,.455],r:.022,fl:.55,c:WARM,i:.7,br:.2,rf:.45,gy:.78},{p:[.77,.447],r:.019,fl:.55,c:WARM,i:.65,br:.2,rf:.4,gy:.78}]},
- lovecraft:{par:.032,tallFog:.3,tallLift:[.56,.84,.55,1],grade:[.84,.94,.9,.85],
+ lovecraft:{par:.032,tz:.07,tallFog:.3,tallLift:[.56,.84,.55,1],grade:[.84,.94,.9,.85],
    sky:{th:.15,w:.011,s:.055,sh:.32},fog:{c:[.5,.6,.56],d:.7,b:[.6,.8],far:.5,s:.03},
    water:[{r:[0,.64,.44,.86],a:.0045,f:34,s:.75,h:.005},{r:[.25,.84,.6,1],a:.0018,f:70,s:.9,h:.0012}],
    bob:[{r:[.145,.585,.205,.665],a:.003,rot:.02,s:.9,g:0},{r:[.15,.83,.305,.9],a:.0012,rot:.008,s:.6,g:0}],smoke:{r:[.08,.42,.2,.62],a:.007},
@@ -69,11 +69,11 @@ const WORLD={
    sway:[{r:[.68,.2,1,1],a:.0025,f:12,s:1.8,pv:1},{r:[.3,.72,.5,1],a:.002,f:12,s:1.6,pv:1}],
    art:[{r:[.84,.22,.93,.67],pv:[.885,.67],ramp:[.24,.66]},{r:[.69,.5,.775,.73],pv:[.73,.73],ramp:[.52,.72]},{r:[.93,.38,.995,.63],pv:[.96,.63],ramp:[.4,.62]},{r:[.39,.68,.465,.96],pv:[.425,.96],ramp:[.7,.95]},{r:[.765,.43,.83,.7],pv:[.8,.7],ramp:[.45,.69]}],
    moon:{c:[.69,.17],r:.24},
-   lights:[{p:[.315,.2],r:.075,fl:.18,c:[.84,.9,1],i:.32,br:.4},{p:[0.5550,0.700],r:0.0084,fl:0,c:[1,.7,.2],i:0},{p:[0.5680,0.700],r:0.0084,fl:0,c:[1,.7,.2],i:0},{p:[0.6370,0.765],r:0.0084,fl:0,c:[1,.7,.2],i:0},{p:[0.6500,0.765],r:0.0084,fl:0,c:[1,.7,.2],i:0},{p:[.636,.186],r:.007,fl:.35,c:[1,.74,.38],i:.95},{p:[0.7065,0.648],r:0.0084,fl:0,c:[1,.7,.2],i:0},{p:[0.7195,0.648],r:0.0084,fl:0,c:[1,.7,.2],i:0},{p:[0.8770,0.600],r:0.0084,fl:0,c:[1,.7,.2],i:0},{p:[0.8900,0.600],r:0.0084,fl:0,c:[1,.7,.2],i:0},{p:[0.8050,0.705],r:0.0084,fl:0,c:[1,.7,.2],i:0},{p:[0.8180,0.705],r:0.0084,fl:0,c:[1,.7,.2],i:0},{p:[0.5615,0.712],r:.03,fl:0,c:[1,.66,.3],i:0},{p:[0.6435,0.777],r:.03,fl:0,c:[1,.66,.3],i:0},{p:[0.7135,0.66],r:.03,fl:0,c:[1,.66,.3],i:0},{p:[0.883,0.612],r:.03,fl:0,c:[1,.66,.3],i:0},{p:[0.8115,0.717],r:.03,fl:0,c:[1,.66,.3],i:0}],flash:{every:[8,14],p:[.62,.15],warm:0,kind:'bolt',a:.6}},
+   lights:[{p:[.315,.2],r:.075,fl:.18,c:[.84,.9,1],i:.32,br:.4},{p:[0.5550,0.700],tp:[0.6920,0.315],r:0.0084,fl:0,c:[1,.7,.2],eye:1,i:0},{p:[0.5680,0.700],tp:[0.7010,0.315],r:0.0084,fl:0,c:[1,.7,.2],eye:1,i:0},{p:[0.6370,0.765],tp:[0.6270,0.37],r:0.0084,fl:0,c:[1,.7,.2],eye:1,i:0},{p:[0.6500,0.765],tp:[0.6360,0.37],r:0.0084,fl:0,c:[1,.7,.2],eye:1,i:0},{p:[.636,.186],r:.007,fl:.35,c:[1,.74,.38],i:.95},{p:[0.7065,0.648],r:0.0084,fl:0,c:[1,.7,.2],eye:1,i:0},{p:[0.7195,0.648],r:0.0084,fl:0,c:[1,.7,.2],eye:1,i:0},{p:[0.8770,0.600],r:0.0084,fl:0,c:[1,.7,.2],eye:1,i:0},{p:[0.8900,0.600],r:0.0084,fl:0,c:[1,.7,.2],eye:1,i:0},{p:[0.8050,0.705],r:0.0084,fl:0,c:[1,.7,.2],eye:1,i:0},{p:[0.8180,0.705],r:0.0084,fl:0,c:[1,.7,.2],eye:1,i:0},{p:[0.5615,0.712],tp:[0.6965,0.327],r:.03,fl:0,c:[1,.66,.3],i:0},{p:[0.6435,0.777],tp:[0.6315,0.382],r:.03,fl:0,c:[1,.66,.3],i:0},{p:[0.7135,0.66],r:.03,fl:0,c:[1,.66,.3],i:0},{p:[0.883,0.612],r:.03,fl:0,c:[1,.66,.3],i:0},{p:[0.8115,0.717],r:.03,fl:0,c:[1,.66,.3],i:0}],flash:{every:[8,14],p:[.62,.15],warm:0,kind:'bolt',a:.6}},
  verne:{par:.036,grade:[.88,1,1,.95],
    fog:{c:[.2,.34,.36],d:.5,b:[0,0],far:1,s:.01},fx:{caus:1},
    water:[{r:[.03,.03,.97,.15],a:.003,f:40,s:.8,h:0}],
-   pm:{r:[.07,.19,.94,.72],c:[.5,.47],g:.4},prop:{p:[.884,.387],r:.036},pan:[.03,0],
+   pm:{r:[.07,.19,.94,.72],c:[.5,.47],g:.4},prop:{p:[.884,.387],r:.036},pan:[.07,0],
    lights:[{p:[.445,.52],r:.045,fl:.08,c:[1,.96,.82],i:.55,br:.3}],rays:{p:[.5,-.08],s:.45,c:[.66,.9,.88]}},
  olympus:{par:.034,grade:[1.05,1.01,.92,1.05],
    sky:{th:.5,w:.008,s:.03,sh:.16},fog:{c:[1,.97,.9],d:.42,b:[.6,1],far:.5,s:.026},
@@ -87,14 +87,14 @@ const WORLD={
    water:[{r:[0,.6,1,1],a:.0018,f:80,s:1,h:.0008}],ring:[.548,.805,.008],art:[{r:[.515,.33,.578,.83],pv:[.546,.82],ramp:[.62,.82]},{r:[.755,.33,.86,.6],pv:[.805,.6],ramp:[.35,.59]},{r:[.86,.17,.985,.6],pv:[.92,.6],ramp:[.2,.59]},{r:[.42,.24,.505,.53],pv:[.46,.53],ramp:[.26,.52]},{r:[.6,.4,.7,.6],pv:[.65,.6],ramp:[.42,.59]}],
    bob:[{r:[.15,.58,.43,.9],a:.0028,rot:.008,s:.7,g:0}],sway:[{r:[0,.35,.17,1],a:.006,f:8,s:1.1,pv:1},{r:[.52,.33,.578,.8],a:.0022,f:1.5,s:.5,pv:1},{r:[.6,.17,.99,.6],a:.0014,f:20,s:2.2,pv:1}],
    lights:[{p:[.553,.39],r:.024,fl:.1,c:[1,1,.94],i:.7,gp:3.1}],rays:{p:[.2,-.05],s:.32,c:[1,.92,.7]}},
- 'treasure-island':{par:.034,grade:[.98,1,1,1],pan:[.045,0],
+ 'treasure-island':{par:.034,grade:[.98,1,1,1],pan:[.045,0],tpan:[0,-.05],
    sky:{th:.12,w:.006,s:.04,sh:.16},fog:{c:[.88,.89,.88],d:.32,b:[.4,.56],far:.3,s:.05},
    water:[{r:[0,.6,1,1],a:.0048,f:36,s:1.1,h:.005},{r:[0,.52,.69,.6],a:.0028,f:60,s:1.2,h:.002}],foam:[.3,.505,.69,.558],csh:[0,0,1,.56],
    pm:{r:[.685,.07,.975,.6],c:[.82,.6],g:.31},
    art:[{r:[.53,.25,.6,.47],pv:[.565,.47],ramp:[.27,.47]},{r:[.6,.26,.665,.47],pv:[.632,.47],ramp:[.28,.47]},{r:[.665,.28,.725,.46],pv:[.695,.46],ramp:[.3,.46]},{r:[.855,.2,1,.43],pv:[.93,.43],ramp:[.22,.43]},{r:[.16,.34,.5,.5],pv:[.33,.5],ramp:[.36,.5]}],
    sway:[{r:[.72,.17,.95,.5],a:.0016,f:26,s:3.1,pv:0},{r:[.53,.25,.73,.46],a:.0022,f:18,s:2.4,pv:1},{r:[.85,.2,1,.43],a:.002,f:16,s:2.2,pv:1}],
    lights:[{p:[.712,.535],r:.009,fl:.45,c:WARM,i:.75,rf:.4,gy:.6}]},
- neverland:{par:.032,grade:[.95,.95,1.02,1],dusk:.4,mover:'tink',moverZ:.33,
+ neverland:{par:.032,grade:[.95,.95,1.02,1],dusk:.4,tpan:[0,.05],mover:'tink',moverZ:.33,
    sky:{th:.1,w:.004,s:.025,sh:.08},fog:{c:[.85,.85,.95],d:.22,b:[.6,1],far:.25,s:.015},fx:{stars:1},
    water:[{r:[.6,.37,1,.62],a:.0022,f:120,s:1.2,h:.0008},{r:[.3,.52,.87,.73],a:.002,f:100,s:1,h:.0005},{r:[.52,.8,.72,1],a:.002,f:60,s:2,h:0}],
    pm:{r:[.725,.34,.845,.6],c:[.775,.6],g:.23},smoke:{r:[.24,.17,.4,.48],a:.009},wake:1,
@@ -105,7 +105,7 @@ const WORLD={
  paper:{par:.028,grade:[1,1,1,1]},
  portrait:{par:.05,grade:[1.02,1,.96,1],lights:[{p:[.12,.08],r:.35,fl:.3,c:[1,.82,.55],i:.22,br:.4}]}
 };
-TALL.wonderland=[.46,.3156];TALL.lovecraft=[.28,.3156];TALL['treasure-island']=[.64,.3156];TALL.neverland=[.56,.3156];
+TALL.wonderland=[.46,.3156];TALL.lovecraft=[.28,.3156];TALL['treasure-island']=[.655,.3156];TALL.verne=[.635,.3156];TALL.sherlock=[.645,.3156];TALL.neverland=[.56,.3156];
 /* ---------------- beats: one gesture per region, on its own clock ---------------- */
 const envl=(e,a,h,r)=>e<0?0:e<a?smoothstep(0,a,e):e<a+h?1:e<a+h+r?1-smoothstep(a+h,a+h+r,e):0;
 function ev(S,k,t,lo,hi){const s=S[k]||(S[k]={n:t+lo*.35+Math.random()*(hi-lo)*.5,t0:-99,c:0});if(t>s.n){s.t0=t;s.c++;s.n=t+lo+Math.random()*(hi-lo)}return t-s.t0}
@@ -160,7 +160,7 @@ const BEATS={
  olympus(t,dt,S,L){const k=L.gk||0;return{art:[[spr(S,'cl',-.06*k+.01*Math.sin(t*.9),dt,8,1.6),.003*k]]}}
 };
 /* depth planes per plate (layers.py): the four cuts between sky, far, mid, near and foreground, at the quietest depths */
-const LAYERS={"oz":{"w":[0.06,0.14,0.24,0.35],"t":[0.06,0.17,0.3,0.44]},"wonderland":{"w":[0.13,0.24,0.53,0.8],"t":[0.13,0.24,0.35,0.66]},"sherlock":{"w":[0.06,0.37,0.53,0.7],"t":[0.06,0.15,0.42,0.53]},"lovecraft":{"w":[0.06,0.14,0.24,0.49],"t":[0.06,0.14,0.22,0.44]},"dracula":{"w":[0.06,0.15,0.26,0.42],"t":[0.06,0.24,0.44,0.64]},"verne":{"w":[0.09,0.24,0.53,0.73],"t":[0.06,0.17,0.5,0.77]},"olympus":{"w":[0.24,0.39,0.55,0.75],"t":[0.06,0.18,0.44,0.7]},"camelot":{"w":[0.06,0.15,0.31,0.66],"t":[0.06,0.14,0.22,0.64]},"treasure-island":{"w":[0.06,0.14,0.31,0.66],"t":[0.06,0.17,0.37,0.66]},"neverland":{"w":[0.06,0.17,0.37,0.66],"t":[0.06,0.14,0.28,0.61]},"hero-stitched-world":{"w":[0.06,0.14,0.22,0.44],"t":[0.06,0.14,0.28,0.61]}};const MOBILE_NOLAY=false;
+const LAYERS={"oz":{"w":[0.06,0.14,0.24,0.35],"t":[0.06,0.17,0.3,0.44]},"wonderland":{"w":[0.13,0.24,0.53,0.8],"t":[0.13,0.24,0.35,0.66]},"sherlock":{"w":[0.06,0.37,0.53,0.7],"t":[0.06,0.21,0.42,0.53]},"lovecraft":{"w":[0.06,0.14,0.24,0.49],"t":[0.06,0.14,0.22,0.44]},"dracula":{"w":[0.06,0.15,0.26,0.42],"t":[0.06,0.24,0.44,0.64]},"verne":{"w":[0.09,0.24,0.53,0.73],"t":[0.06,0.14,0.37,0.61]},"olympus":{"w":[0.24,0.39,0.55,0.75],"t":[0.06,0.18,0.44,0.7]},"camelot":{"w":[0.06,0.15,0.31,0.66],"t":[0.06,0.14,0.22,0.64]},"treasure-island":{"w":[0.06,0.14,0.31,0.66],"t":[0.06,0.17,0.37,0.66]},"neverland":{"w":[0.06,0.17,0.37,0.66],"t":[0.06,0.14,0.28,0.61]},"hero-stitched-world":{"w":[0.06,0.14,0.22,0.44],"t":[0.06,0.14,0.28,0.61]}};const MOBILE_NOLAY=false;
 const HAND={oz:'gold',wonderland:'pen',sherlock:'press',lovecraft:'chisel',dracula:'moon',verne:'brass',olympus:'inscr',camelot:'illum','treasure-island':'rope',neverland:'fairy','hero-stitched-world':'quill','atlas-base':'burin'};
 
 function resolve(key,tall){const r0=resolve0(key,tall),ly=LAYERS[key];if(ly&&ly[tall?'t':'w']&&!MOBILE_NOLAY)return Object.assign({},r0,{lay:ly[tall?'t':'w']});return r0}
@@ -169,7 +169,7 @@ function resolve0(key,tall){const src=WORLD[key]||WORLD.paper,m=tall&&TALL[key];
   const X=x=>(x-m[0])/m[1],R=r=>[X(r[0]),r[1],X(r[2]),r[3]];
   const o=JSON.parse(JSON.stringify(src));
   ['water','sway','bob'].forEach(k=>{if(o[k])o[k]=o[k].filter(v=>!v.w).map(v=>Object.assign(v,{r:R(v.r)}))});
-  if(o.lights)o.lights=o.lights.filter(v=>!v.w).map(v=>Object.assign(v,{p:[X(v.p[0]),v.p[1]],r:v.r/m[1]}));
+  if(o.lights)o.lights=o.lights.filter(v=>!v.w).map(v=>{const pp=v.tp||v.p;return Object.assign(v,{p:[X(pp[0]),pp[1]],r:v.r/m[1]*(v.eye?.6:1)})});
   if(o.smoke)o.smoke.r=R(o.smoke.r);if(o.under)o.under.r=R(o.under.r);if(o.ring)o.ring=[X(o.ring[0]),o.ring[1],o.ring[2]];
   if(o.cyc)o.cyc.x=X(o.cyc.x);if(o.rays)o.rays.p=[X(o.rays.p[0]),o.rays.p[1]];
   if(o.door){o.door.gap=R(o.door.gap);o.door.carve=R(o.door.carve)}if(o.puff)o.puff.p=[X(o.puff.p[0]),o.puff.p[1]];if(o.foam)o.foam=R(o.foam);if(o.flash)o.flash.p=[X(o.flash.p[0]),o.flash.p[1]];if(o.gest)o.gest.pv=[X(o.gest.pv[0]),o.gest.pv[1]];if(o.zm)o.zm.c=[X(o.zm.c[0]),o.zm.c[1]];o.tallMap=m;if(o.tallFog&&o.fog)o.fog.d=o.tallFog;if(o.tallLift)o.lift=o.tallLift;
@@ -453,12 +453,12 @@ void main(){
   float hl=exp(-r*r*1.2)*.9+exp(-r*1.6)*.28;
   if(X.z>0.){float g=pow(max(0.,sin(t*6.2832/X.z)),48.);vec2 a=abs(q)/L.z;hl=hl*.25+g*(exp(-r*r*.6)*1.4+exp(-a.x*9.)*exp(-a.y*.9)*1.2+exp(-a.y*9.)*exp(-a.x*.9)*1.2);}
   // tiny lights (eyes) get a hard bright core so they read as a pair of points, not a smudge
-  if(L.z<.009&&X.z==0.){vec2 a=q/L.z;hl=hl*.16+exp(-(a.x*a.x*7.+a.y*a.y*15.))*2.6+exp(-dot(a,a)*2.2)*.25;}
+  if(X.w<-.5){vec2 a=q/L.z;hl=hl*.16+exp(-(a.x*a.x*7.+a.y*a.y*15.))*2.6+exp(-dot(a,a)*2.2)*.25;}
   if(X.z<0.){float on=smoothstep(.55,.75,sin(t*6.2832/(-X.z)+float(i)*.3));float bl=step(.04,fract(t*.31+float(i)*.5));hl*=on*bl*1.6;}
   vec3 Lc=C.rgb*hl*C.w*fl;
   if(X.x>0.){float dx=(p.x-L.x)*ia/(L.z*.55);float bel=p.y-X.w;float rf=exp(-dx*dx)*smoothstep(-.01,.02,bel)*exp(-max(bel,0.)*3.)*(.55+.45*vn(vec2(p.y*90.-t*2.,float(i)*4.)));
    Lc+=C.rgb*rf*X.x*C.w*fl*max(wat,.25);}
-  if(L.z<.009&&X.z==0.)eyeC+=Lc;else c=1.-(1.-c)*(1.-clamp(Lc,0.,1.));}
+  if(X.w<-.5)eyeC+=Lc;else c=1.-(1.-c)*(1.-clamp(Lc,0.,1.));}
 #endif
  if(uM.w>0.){vec2 q=(p-uM.xy)*vec2(ia,1.);float r=length(q)/uM.z;float hl=exp(-r*r*1.4)+exp(-r*1.8)*.3;if(uMz.x>0.)hl*=1.-smoothstep(uMz.x-.02,uMz.x+.06,d);
   if(uMC.w>.5){vec2 q2=q-vec2(uM.z*2.2,0.);float r2=length(q2)/uM.z;hl+=exp(-r2*r2*1.4)+exp(-r2*1.8)*.3;}
@@ -560,7 +560,7 @@ class Live{
   arr('uW',c.water,w=>w.r);arr('uWP',c.water,w=>[w.a,w.f,w.s,w.h||0]);
   arr('uS',c.sway,w=>w.r);arr('uSP',c.sway,w=>[w.a,w.f,w.s,w.pv||0]);
   arr('uBo',c.bob,w=>w.r);arr('uBP',c.bob,w=>[w.a,w.rot,w.s,w.g||0]);
-  arr('uL',c.lights,w=>[w.p[0],w.p[1],w.r,w.fl]);arr('uLC',c.lights,w=>[...w.c,w.ig?0:w.i]);arr('uLR',c.lights,w=>[w.rf||0,w.br||0,w.gp||0,w.gy||0]);
+  arr('uL',c.lights,w=>[w.p[0],w.p[1],w.r,w.fl]);arr('uLC',c.lights,w=>[...w.c,w.ig?0:w.i]);arr('uLR',c.lights,w=>[w.rf||0,w.br||0,w.gp||0,w.eye?-1:(w.gy||0)]);
   if(c.door){u4('uDr',c.door.gap);u4('uDq',c.door.carve)}if(c.puff)u4('uPf',[c.puff.p[0],c.puff.p[1],c.puff.r,c.puff.per]);if(c.foam)u4('uFo',c.foam);
   this.lc=c.lights?c.lights.map(w=>[...w.c,w.ig?0:w.i]):null;
   if(c.rays){u4('uRy',[c.rays.p[0],c.rays.p[1],c.rays.s,0]);u4('uRyC',[...c.rays.c,1])}
@@ -595,6 +595,8 @@ class Live{
     cy+=sp*(MOBILE?2.2:1.3)+SV.v*(MOBILE?1.4:.8);cx+=sp*(MOBILE?.35:.2);
     const push=.5-.5*Math.cos(t*2*Math.PI/46);zoom=1.055+.045*push+this.zx+(MOBILE?.02:0);
     if(this.kind==='band'){const pr=clamp(-r.top/Math.max(1,r.height));zoom+=pr*.09;pan=[0,pr*.025]}
+    // tall crops can carry their own framing: a little less zoom for air, a small pan toward the subject
+    if(c.tallMap&&this.kind==='scene'&&(c.tz||c.tpan)){zoom+=c.tz||0;if(c.tpan){const ca=r.width/Math.max(1,r.height),ia=this.ia||.5625,sx=Math.max(0,.5-.5*(ca<ia?ca/ia:1)/zoom)-.004,sy=Math.max(0,.5-.5*(ca>ia?ia/ca:1)/zoom)-.004;pan=[clamp(c.tpan[0],-sx,sx),clamp(c.tpan[1],-sy,sy)]}}
     if(c.pan&&!c.tallMap&&this.kind==='scene'){const ca=r.width/Math.max(1,r.height),ia=this.ia||1.78,sx=Math.max(0,.5-.5*(ca<ia?ca/ia:1)/zoom)-.004,sy=Math.max(0,.5-.5*(ca>ia?ia/ca:1)/zoom)-.004;pan=[clamp(c.pan[0],-sx,sx),clamp(c.pan[1],-sy,sy)]}
     if(P.cx>=0&&!MOBILE){lp=[clamp((P.cx-r.left)/r.width,-1,2),clamp((P.cy-r.top)/r.height,-1,2)];ptrA=.55}}
   this.extras(t,tn,dt,r);

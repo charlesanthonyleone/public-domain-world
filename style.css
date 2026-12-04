@@ -640,3 +640,5 @@ html.wipe-in #wipe{animation:wipe-reveal .7s cubic-bezier(.55,.1,.25,1) both}
   .folio{font-size:8px}
 }
 @media(prefers-reduced-motion:reduce){.flip.turning{animation:none;display:none}}
+/* r16: the Miskatonic tilt no longer bares a strip of paper at the left edge */
+@media (max-width:760px){.scene.misk .tilt{transform:perspective(1400px) rotateY(-2.5deg) skew(0,.8deg);scale:1.1;transform-origin:50% 50%}}
