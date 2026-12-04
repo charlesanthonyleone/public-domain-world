@@ -92,20 +92,20 @@ function moonFn(img,box){return()=>{const m=findMoon(img);if(!m)return null;cons
 
 /* weather per plate (natural motion only) */
 const FX={
- oz:[['rays',{a:.07,angle:.5,ox:.05}],['dust',{n:70,c:'255,226,150',vx:12,vy:-4}],['petals',{n:16,c:'170,40,30'}],['fog',{n:5,c:'255,236,190',a:.09,y:[.5,.8]}]],
- wonderland:[['rays',{a:.05,c:'200,215,255',angle:.3}],['flies',{n:26,c:'255,230,150'}],['dust',{n:46,c:'235,225,255',vy:-6}],['fog',{n:5,c:'190,185,215',a:.1,y:[.6,1]}]],
- sherlock:[['fog',{n:10,c:'226,200,140',a:.16,y:[.3,1],speed:1.2}],['rain',{n:90,a:.14,c:'220,215,200',angle:.08,len:18}],['dust',{n:30,c:'255,220,150',vy:-3,s:[1,2]}]],
- lovecraft:[['rain',{n:170,a:.2,c:'180,205,195',angle:.3,len:26,speed:1.1}],['fog',{n:7,c:'150,190,170',a:.12,y:[.35,.9],speed:1.4}],['lightning',{every:8,a:.32,c:'200,235,215',x:[.1,.8]}]],
- dracula:[['rain',{n:200,a:.22,c:'200,205,220',angle:.28,len:28,speed:1.2}],['fog',{n:7,c:'165,160,175',a:.13,y:[.45,1],speed:1.3}],['bats',{n:3}],['lightning',{every:9,a:.3,c:'255,240,235',x:[.2,.9]}]],
- verne:[['shaft',{a:.1}],['snow',{n:110}],['bubbles',{n:34}]],
- olympus:[['fog',{n:9,c:'255,250,240',a:.14,y:[.35,1],speed:1.3}],['rays',{a:.08,angle:.4,ox:.4}],['birds',{n:4,y:[.12,.35]}],['lightning',{every:15,a:.12,c:'255,236,200',x:[.05,.4],bolt:.2}]],
- camelot:[['fog',{n:8,c:'245,240,222',a:.15,y:[.5,.95],speed:.8}],['rays',{a:.08,angle:.5,ox:.1}],['dust',{n:44,c:'255,236,190',vy:-3}],['birds',{n:3,y:[.12,.3]}]],
- 'treasure-island':[['glints',{box:[0,.52,.65,.95],n:50}],['rays',{a:.06,angle:.55,ox:.05}],['birds',{n:6,y:[.12,.4],c:'rgba(255,250,240,.85)'}],['dust',{n:30,c:'255,225,160',vy:-3}]],
- neverland:[['flies',{n:30,c:'255,228,150',y:[.5,.95]}],['fog',{n:6,c:'200,205,230',a:.1,y:[.55,1],speed:1}],['dust',{n:36,c:'235,235,255',vy:-4}]],
- 'hero-stitched-world':[['fog',{n:5,c:'220,205,175',a:.09,y:[.5,1],speed:.8}],['pages',{n:20}],['dust',{n:46,c:'255,230,180',vy:-4,vx:12}]]
+ oz:[['dust',{n:80,c:'255,226,150',vx:12,vy:-4}],['petals',{n:26,c:'170,40,30'}],['fog',{n:5,c:'255,236,190',a:.08,y:[.55,.85]}],['flies',{n:14,c:'210,255,200',y:[.3,.75]}]],
+ wonderland:[['cards',{n:15}],['clocks',{n:5}],['dust',{n:40,c:'235,225,255',vy:-6}],['fog',{n:4,c:'190,185,215',a:.08,y:[.65,1]}]],
+ sherlock:[['fog',{n:12,c:'226,200,140',a:.17,y:[.25,1],speed:1.2}],['rain',{n:170,a:.17,c:'220,215,200',angle:.08,len:20,speed:1.05}],['dust',{n:30,c:'255,220,150',vy:-3,s:[1,2]}]],
+ lovecraft:[['rain',{n:120,a:.16,c:'180,205,195',angle:.3,len:24,speed:1.1}],['fog',{n:9,c:'150,190,170',a:.15,y:[.45,1],speed:1.5}],['lightning',{every:7,a:.34,c:'200,235,215',x:[.05,.45],bolt:.6}]],
+ dracula:[['rain',{n:220,a:.22,c:'200,205,220',angle:.3,len:28,speed:1.25}],['fog',{n:8,c:'165,160,175',a:.14,y:[.45,1],speed:1.4}],['bats',{n:3}],['leaves',{n:10,c:'rgba(40,36,34,.7)',vx:60}],['lightning',{every:8,a:.32,c:'255,240,235',x:[.1,.6],bolt:.6}]],
+ verne:[['shaft',{a:.12}],['snow',{n:140}],['bubbles',{n:40}]],
+ olympus:[['fog',{n:10,c:'255,250,240',a:.15,y:[.3,1],speed:1.3}],['birds',{n:5,y:[.12,.35]}],['dust',{n:50,c:'255,236,190',vy:-5}],['lightning',{every:9,a:.14,c:'255,236,200',x:[.02,.3],bolt:.55}]],
+ camelot:[['fog',{n:9,c:'245,240,222',a:.15,y:[.45,.9],speed:.8}],['dust',{n:44,c:'255,236,190',vy:-3}],['birds',{n:3,y:[.12,.3]}],['flies',{n:10,c:'255,240,190',y:[.55,.95]}]],
+ 'treasure-island':[['glints',{box:[0,.52,.65,.95],n:60}],['birds',{n:7,y:[.12,.4],c:'rgba(255,250,240,.85)'}],['fog',{n:5,c:'240,240,235',a:.1,y:[.55,.8],speed:2}],['dust',{n:24,c:'255,225,160',vy:-3}]],
+ neverland:[['flies',{n:36,c:'255,228,150',y:[.45,.95]}],['shooting',{every:6}],['fog',{n:6,c:'200,205,230',a:.1,y:[.55,1],speed:1}],['dust',{n:36,c:'235,235,255',vy:-4}]],
+ 'hero-stitched-world':[['fog',{n:6,c:'220,205,175',a:.1,y:[.5,1],speed:.8}],['pages',{n:22}],['embers',{n:34,vy:-18,vx:9}],['dust',{n:60,c:'255,230,180',vy:-4,vx:12}]]
 };
 function fxDefs(art,img,box){return(FX[art]||[]).map(([k,o])=>k==='bats'?[k,Object.assign({},o,{imgs:BATS,moon:img?moonFn(img,box):null,every:[25,40]})]:[k,o])}
-const WAVE={lovecraft:{from:.56,amp:5},'treasure-island':{from:.6,amp:4},camelot:{from:.64,amp:3},neverland:{from:.62,amp:4},verne:{from:.7,amp:3}};
+const WAVE={};
 
 /* ---------- generic bands (every page opens on a painted plate) ---------- */
 const bands=$$('.band,.hero').map(b=>{const art=b.dataset.band||'hero-stitched-world',img=$('img',b),cv=$('canvas.fx',b),box=$('.band-art,.hero-art',b);
@@ -154,7 +154,7 @@ if($('[data-c]')){const target=new Date(2027,0,1,0,0,0).getTime();
 /* ========== WORLDS: the pinned journey ========== */
 let J=null;
 if(PAGE==='worlds'){
-  const TRANS=['','iris','mistH','arch','mistV','iris','mistH','arch','mistV','iris'];
+  const TRANS=['','ink','ink','arch','ink','ink','arch','ink','ink','ink'];
   const N=PLATES.length,stage=$('#stage'),track=$('#journey'),scenesEl=$('#scenes'),platesEl=$('#plates'),railEl=$('#rail'),veilCv=$('#veil'),hint=$('#hint');
   const scenes=[],plates=[];let SW=innerWidth,SH=innerHeight,UNIT=SH*1.7;
   const SHORT={oz:'Oz',miskatonic:'Miskatonic',wonderland:'Wonderland',baker_street:'Baker Street',carpathians:'Carpathians',nautilus:'Nautilus',olympus:'Olympus',camelot:'Camelot',hispaniola:'Hispaniola',neverland:'Neverland'};
@@ -177,7 +177,10 @@ if(PAGE==='worlds'){
   const ensureFx=i=>{const s=scenes[i];if(!s.L&&FX[s.key])s.L=layer(s.cv,fxDefs(s.key,s.img,stage))};
   let archE=-1;
   function archPath(e){const cx=SW/2,hw=lerp(Math.min(SW,SH)*.11,Math.max(SW*.56,SH*.4),e),ys=lerp(SH*.6,-SH*.08,e),b=SH+4;return{cx,hw,ys,d:`M${cx-hw} ${b}L${cx-hw} ${ys}A${hw} ${hw} 0 0 1 ${cx+hw} ${ys}L${cx+hw} ${b}Z`}}
-  function applyReveal(i,r,type){const s=scenes[i].el;
+  function applyReveal(i,r,type){const s=scenes[i].el,LV=scenes[i].live;
+    if(type==='ink'){if(LV&&LV.gl&&i>0){s.style.webkitMaskImage=s.style.maskImage='none';s.style.clipPath='none';
+        if(r<=0){s.style.visibility='hidden';LV.reveal=0;return}s.style.visibility='visible';LV.reveal=r>=1?1:ease(r);return}type='iris'}
+    if(LV)LV.reveal=1;
     if(r>=1||i===0){s.style.webkitMaskImage=s.style.maskImage='none';s.style.clipPath='none';s.style.visibility='visible';return}
     if(r<=0){s.style.visibility='hidden';return}
     s.style.visibility='visible';const e=ease(r);
@@ -211,7 +214,7 @@ if(PAGE==='worlds'){
     const p=clamp(-top/UNIT,0,N-1+.85+SH/UNIT),near=Math.round(p);for(let k=0;k<=(p>0.35?2:1);k++)loadScene(clamp(near+k,0,N-1));
     let trans=0;archE=-1;
     for(let i=0;i<N;i++){const s=scenes[i],r=i===0?1:clamp((p-(i-.6))/.6);s.r=r;applyReveal(i,r,TRANS[i]);
-      const next=i<N-1?scenes[i+1].r:0,covered=next>=1,act=r>0&&!covered;
+      const next=i<N-1?scenes[i+1].r:0,covered=next>=1,act=r>0&&!covered;if(s.live)s.live.active=(p>i-1.05)&&!covered;
       const kx=reduce?0:-mx*16,ky=reduce?0:-my*10,par=(p-i)*-18,settle=1+(1-ease(r))*.09,push=1+ease(next)*.05;
       if(act||force){s.art.style.transform=`translate3d(${kx}px,${ky+par}px,0) scale(${(settle*push).toFixed(4)})`;s.art.style.filter=next>0?`brightness(${(1-.5*ease(next)).toFixed(3)})`:'none'}
       if(s.wv&&act&&!reduce){const w=s.wave;s.wv.style.transform=`translate3d(${Math.sin(t*.0009)*w.amp}px,${Math.sin(t*.0013)*w.amp*.5}px,0) scale(1.012)`}
@@ -219,7 +222,7 @@ if(PAGE==='worlds'){
       if(i>0&&r>0&&r<1)trans=Math.sin(Math.PI*r);
       const pl=plates[i],tin=i===0?1:clamp((p-(i-.12))/.3),tout=i===N-1?0:clamp((p-(i+.58))/.3),a=Math.min(ease(tin),1-ease(tout));
       pl.style.opacity=a.toFixed(3);pl.style.transform=`translate3d(0,${((1-a)*(tout>0?-26:30)).toFixed(1)}px,0)`;pl.classList.toggle('on',a>.6);pl.style.visibility=a<=.001?'hidden':'visible';pl.inert=a<.5}
-    const cur=clamp(Math.round(p-.15),0,N-1);if(cur!==activeNow||force){activeNow=cur;$$('button',railEl).forEach((b,i)=>{b.classList.toggle('on',i===cur);i===cur?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current')})}
+    const cur=clamp(Math.round(p-.15),0,N-1);if(cur!==activeNow||force){if(cur!==activeNow&&window.PDWC)PDWC.sfx('page');activeNow=cur;if(window.PDWC&&top<SH*.5)PDWC.sound(PLATES[cur].art);$$('button',railEl).forEach((b,i)=>{b.classList.toggle('on',i===cur);i===cur?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current')})}
     hint.style.opacity=p<.12?1:0;
     if(veil.c){const c=veil.c;c.clearRect(0,0,veil.W,veil.H);
       if(trans>.01&&!reduce){for(const q of veil.p){q.x+=q.v*dt;if(q.x>1.3)q.x=-.4;if(q.x<-.5)q.x=1.3;const w=veil.W*q.s*1.1;c.globalAlpha=trans*.5;c.drawImage(veil.sprite,q.x*veil.W-w*.2,q.y*veil.H-w*.25,w,w*.5)}c.globalAlpha=1}
@@ -228,7 +231,7 @@ if(PAGE==='worlds'){
   {const d=scenes.find(s=>s.key==='dracula');
     if(d&&window.PDWbootBats){const o=new IntersectionObserver(es=>{if(es[0].isIntersecting){o.disconnect();window.PDWbootBats()}},{rootMargin:'900px 0px'});o.observe(d.el)}}
   J={size,update,track,go,UNIT:()=>UNIT};
-  window.__pdw={scrollToPlate:i=>scrollTo(0,track.offsetTop+(i+.35)*UNIT),UNIT:()=>UNIT,track};
+  window.__pdw={scrollToPlate:i=>scrollTo(0,track.offsetTop+(i+.35)*UNIT),UNIT:()=>UNIT,track,scenes};
 }
 
 /* ========== ATLAS ========== */
@@ -541,30 +544,6 @@ if(PAGE==='ledger'){
 
 pins=$$('.pin img,.room-art img,.road-art,.strip img');
 watch(document);
-/* ink-wipe fallback when View Transitions are missing (Firefox) */
-{const wipeEl=$('#wipe');
-  const hasVT='startViewTransition' in document;
-  const go=href=>{location.href=href};
-  if(!hasVT&&wipeEl&&!reduce){
-    if(sessionStorage.getItem('pdw-wipe')==='1'){sessionStorage.removeItem('pdw-wipe');wipeEl.hidden=false;wipeEl.classList.add('on');document.documentElement.classList.add('wipe-in');
-      wipeEl.addEventListener('animationend',()=>{document.documentElement.classList.remove('wipe-in');wipeEl.classList.remove('on');wipeEl.hidden=true},{once:true})}
-    document.addEventListener('click',e=>{
-      if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
-      const a=e.target.closest('a[href]');if(!a)return;
-      const url=new URL(a.getAttribute('href'),location.href);
-      if(url.origin!==location.origin)return;
-      if(url.pathname===location.pathname&&url.hash)return;
-      if(a.target&&a.target!=='_self')return;
-      e.preventDefault();
-      if(document.documentElement.classList.contains('wipe-out'))return;
-      sessionStorage.setItem('pdw-wipe','1');
-      wipeEl.hidden=false;wipeEl.classList.add('on');document.documentElement.classList.add('wipe-out');
-      let gone=false;const next=()=>{if(gone)return;gone=true;go(url.href)};
-      wipeEl.addEventListener('animationend',next,{once:true});
-      setTimeout(next,560)})}}
-
-
-
 /* ---------- layout + loop ---------- */
 function rebuildFx(){buildBands();if(J)J.size()}
 function layoutAll(){grainSize();fillArt();buildBands();buildAmbs();rebuilders.forEach(f=>f());if(J){J.size();J.update(performance.now(),0,true)}}

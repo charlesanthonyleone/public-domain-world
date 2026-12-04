@@ -6,7 +6,6 @@
 <title>Public Domain World: the books, at last, can touch</title>
 <meta name="description" content="A concept for an MMORPG in which the great public-domain universes are stitched into one traversable earth, and the engine is unlocked so players can forge worlds of their own. No game exists yet.">
 <meta name="theme-color" content="#0c0b0a">
-<meta name="view-transition" content="same-origin">
 <meta property="og:title" content="Public Domain World">
 <meta property="og:description" content="The books, at last, can touch. A concept for an MMORPG built from the public domain, with the engine unlocked.">
 <meta property="og:type" content="website">
@@ -17,6 +16,10 @@
 <link rel="preload" as="image" href="art/hero-stitched-world-w1280.webp" media="(min-aspect-ratio: 1/1)" fetchpriority="high">
 <link rel="preload" as="image" href="art/hero-stitched-world-t540.webp" media="(max-aspect-ratio: 1/1)" fetchpriority="high">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="cinema.css">
+<script>(function(){try{var h=document.documentElement;if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;h.classList.add('pdw-boot');setTimeout(function(){h.classList.remove('pdw-boot')},3200);
+if(sessionStorage.getItem('pdw-ink')==='1'){sessionStorage.removeItem('pdw-ink');h.classList.add('pdw-inkin')}
+if(h.dataset.page==='home'&&!sessionStorage.getItem('pdw-intro')){h.classList.add('pdw-intro');setTimeout(function(){if(h.classList.contains('pdw-intro')){h.classList.remove('pdw-intro');h.classList.add('pdw-intro-done')}},7000)}}catch(e){}})();</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -38,6 +41,11 @@
 </nav>
 <main id="main">
 
+<div class="tome" id="tome" aria-hidden="true">
+  <div class="tleaf bk-l"><div class="face"><span class="rule"></span><p class="bk-ep">“Begin at the beginning,” the King said, very gravely, “and go on till you come to the end: then stop.”</p><p class="bk-src">Lewis Carroll, Alice’s Adventures in Wonderland, 1865, chapter XII</p></div></div>
+  <div class="tleaf bk-r"><div class="face front"><span class="rule"></span><p class="bk-k">Being a concept for a world</p><p class="bk-t">Public Domain World</p><p class="bk-s">in which the free books are stitched into one earth, and the doors stand open</p><span class="orn"></span><p class="bk-y">MMXXVI</p></div><div class="face back"><span class="rule"></span></div></div>
+  <span class="bk-skip">Click to enter</span>
+</div>
 <section class="hero" id="hero">
   <div class="hero-art"><img data-art="hero-stitched-world" alt="A painted panorama of many lands joined by one road: a ruined crag, a white peak, a far city of spires, an island tower, a ship on a still bay." fetchpriority="high"></div>
   <canvas class="fx" id="heroFx" aria-hidden="true"></canvas>
@@ -91,6 +99,8 @@
 <div id="wipe" hidden aria-hidden="true"></div>
 <script src="data.js"></script>
 <script src="fx.js"></script>
+<script src="fx2.js"></script>
 <script src="main.js"></script>
+<script src="cinema.js"></script>
 </body>
 </html>
