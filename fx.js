@@ -165,5 +165,5 @@ E.lightning=(W,H,o)=>{
   function mk(){let x=W*(o.x?o.x[0]+R()*(o.x[1]-o.x[0]):.15+R()*.7),y=0,pts=[[x,y]];while(y<H*(.3+R()*.2)){x+=(R()-.5)*50;y+=14+R()*30;pts.push([x,y])}return pts}
 };
 
-window.PDWFX={make(kind,W,H,o){return E[kind]?E[kind](W,H,o||{}):null},fogSprite};
+window.PDWFX={make(kind,W,H,o){return E[kind]?E[kind](W,H,o||{}):null},fogSprite,batFrames};
 })();

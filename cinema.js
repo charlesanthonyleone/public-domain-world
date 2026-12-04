@@ -54,9 +54,10 @@ const WORLD={
    zm:{c:[.728,.72],r:.2}},
  sherlock:{par:.034,grade:[1,.96,.86,.95],
    sky:{th:.1,w:.004,s:.025,sh:.1},fog:{c:[.86,.78,.56],d:.75,b:[.3,.95],far:1.1,s:.02},
-   water:[{r:[.3,.69,1,1],a:.0016,f:95,s:1.6,h:0}],rr:1,puff:{p:[.552,.548],r:.03,per:4.2},mover:'cab',
+   water:[{r:[.3,.69,1,1],a:.0016,f:95,s:1.6,h:0}],rr:1,puff:{p:[.553,.562],r:.05,per:4.2},mover:'cab',
+   art:[{r:[.546,.448,.609,.592],pv:[.607,.515]},{r:[.705,.40,.905,.645],pv:[.80,.70]},{d:.078,c:[.786,.712]},{d:.095,c:[.874,.686]},{r:[.832,.385,.868,.47],pv:[.862,.41]},{r:[.711,.428,.734,.488],pv:[.722,.431]},{r:[.761,.422,.781,.478],pv:[.771,.425]}],
    lights:[{p:[.365,.235],r:.05,fl:.4,c:WARM,i:.75,br:.35,rf:.55,gy:.74},{p:[.405,.44],r:.026,fl:.4,c:WARM,i:.55,br:.3,rf:.4,gy:.62},{p:[.42,.505],r:.016,fl:.35,c:WARM,i:.5,br:.3,rf:.3,gy:.6},{p:[.722,.455],r:.022,fl:.55,c:WARM,i:.7,br:.2,rf:.45,gy:.78},{p:[.77,.447],r:.019,fl:.55,c:WARM,i:.65,br:.2,rf:.4,gy:.78}]},
- lovecraft:{par:.032,tallFog:.34,grade:[.84,.94,.9,.85],
+ lovecraft:{par:.032,tallFog:.3,tallLift:[.56,.84,.55,1],grade:[.84,.94,.9,.85],
    sky:{th:.15,w:.011,s:.055,sh:.32},fog:{c:[.5,.6,.56],d:.7,b:[.6,.8],far:.5,s:.03},
    water:[{r:[0,.64,.44,.86],a:.0045,f:34,s:.75,h:.005},{r:[.25,.84,.6,1],a:.0018,f:70,s:.9,h:.0012}],
    bob:[{r:[.145,.585,.205,.665],a:.003,rot:.02,s:.9,g:0},{r:[.15,.83,.305,.9],a:.0012,rot:.008,s:.6,g:0}],smoke:{r:[.08,.42,.2,.62],a:.007},
@@ -65,8 +66,9 @@ const WORLD={
  dracula:{par:.03,grade:[.86,.9,1.02,.85],
    sky:{th:.1,w:.013,s:.065,sh:.32},fog:{c:[.78,.8,.88],d:.7,b:[.48,.86],far:.6,s:.026},
    sway:[{r:[.68,.2,1,1],a:.0025,f:5,s:1.3,pv:1},{r:[.3,.72,.5,1],a:.002,f:6,s:1.1,pv:1}],
-   lights:[{p:[.315,.2],r:.075,fl:.18,c:[.84,.9,1],i:.32,br:.4},{p:[.405,.905],r:.0035,fl:0,c:[1,.85,.45],i:1,gp:-9},{p:[.413,.905],r:.0035,fl:0,c:[1,.85,.45],i:1,gp:-9},
-     {p:[.585,.875],r:.003,fl:0,c:[1,.8,.4],i:1,gp:-13},{p:[.592,.875],r:.003,fl:0,c:[1,.8,.4],i:1,gp:-13}],flash:{every:[8,14],p:[.62,.15],warm:0,kind:'bolt',a:.6}},
+   moon:{c:[.69,.17],r:.24},
+   lights:[{p:[.315,.2],r:.075,fl:.18,c:[.84,.9,1],i:.32,br:.4},{p:[.405,.905],r:.0042,fl:0,c:[1,.82,.4],i:1.3,gp:-9},{p:[.413,.905],r:.0042,fl:0,c:[1,.82,.4],i:1.3,gp:-9},
+     {p:[.585,.875],r:.0038,fl:0,c:[1,.8,.4],i:1.3,gp:-13},{p:[.592,.875],r:.0038,fl:0,c:[1,.8,.4],i:1.3,gp:-13},{p:[.636,.186],r:.007,fl:.35,c:[1,.74,.38],i:.95},{p:[.7135,.648],r:.004,fl:0,c:[1,.78,.36],i:1.3,gp:-11},{p:[.7205,.648],r:.004,fl:0,c:[1,.78,.36],i:1.3,gp:-11},{p:[.883,.6],r:.0036,fl:0,c:[1,.8,.4],i:1.2,gp:-15},{p:[.8895,.6],r:.0036,fl:0,c:[1,.8,.4],i:1.2,gp:-15},{p:[.16,.8],r:.0036,fl:0,c:[1,.8,.4],i:1.2,gp:-10},{p:[.1665,.8],r:.0036,fl:0,c:[1,.8,.4],i:1.2,gp:-10}],flash:{every:[8,14],p:[.62,.15],warm:0,kind:'bolt',a:.6}},
  verne:{par:.036,grade:[.88,1,1,.95],
    fog:{c:[.2,.34,.36],d:.5,b:[0,0],far:1,s:.01},fx:{caus:1},
    water:[{r:[.03,.03,.97,.15],a:.003,f:40,s:.8,h:0}],
@@ -80,43 +82,74 @@ const WORLD={
    lights:[{p:[.43,.12],r:.13,fl:.06,c:[1,.92,.72],i:.35,br:.3}],rays:{p:[.43,.1],s:.65,c:[1,.92,.74]},sweep:1,flash:{every:[9,14],p:[.602,.124],warm:1,kind:'bloom',a:.95}},
  camelot:{par:.032,grade:[1,.98,.92,1],
    sky:{th:.1,w:.005,s:.03,sh:.15},fog:{c:[.92,.9,.82],d:.6,b:[.3,.63],far:.55,s:.018},
-   water:[{r:[0,.6,1,1],a:.0018,f:80,s:1,h:.0008}],ring:[.548,.805,.008],
+   water:[{r:[0,.6,1,1],a:.0018,f:80,s:1,h:.0008}],ring:[.548,.805,.008],art:[{r:[.515,.33,.578,.83],pv:[.546,.82],ramp:[.62,.82]}],
    bob:[{r:[.15,.58,.43,.9],a:.0028,rot:.008,s:.7,g:0}],sway:[{r:[0,.35,.17,1],a:.006,f:8,s:1.1,pv:1},{r:[.52,.33,.578,.8],a:.0022,f:1.5,s:.5,pv:1}],
-   lights:[{p:[.549,.43],r:.02,fl:.1,c:[1,1,.94],i:.7,gp:4.8}],rays:{p:[.2,-.05],s:.32,c:[1,.92,.7]}},
+   lights:[{p:[.553,.39],r:.024,fl:.1,c:[1,1,.94],i:.7,gp:3.1}],rays:{p:[.2,-.05],s:.32,c:[1,.92,.7]}},
  'treasure-island':{par:.034,grade:[.98,1,1,1],
    sky:{th:.12,w:.004,s:.03,sh:.1},fog:{c:[.95,.95,.92],d:.3,b:[.6,.76],far:.25,s:.04},
-   water:[{r:[0,.56,1,1],a:.005,f:36,s:1.1,h:.006}],foam:[.5,.47,1,.57],
-   bob:[{r:[0,0,.4,1],a:.008,rot:.016,s:.55,g:.55}],sway:[{r:[0,0,.2,.34],a:.005,f:6,s:1.5,pv:-1},{r:[.18,0,.36,.5],a:.003,f:5,s:1.2,pv:-1}],
+   water:[{r:[0,.63,1,1],a:.005,f:36,s:1.1,h:.006}],foam:[.48,.605,1,.715],csh:[.3,.02,.98,.62],
+   bob:[{r:[0,0,.4,1],a:.011,rot:.028,s:.62,g:.55}],sway:[{r:[0,0,.2,.34],a:.005,f:6,s:1.5,pv:-1},{r:[.18,0,.36,.5],a:.003,f:5,s:1.2,pv:-1},{r:[.6,.27,1,.56],a:.0022,f:9,s:1.6,pv:1},{r:[.38,.36,.62,.56],a:.0016,f:10,s:1.4,pv:1}],
    lights:[{p:[.11,.76],r:.016,fl:.45,c:WARM,i:.6,br:.3}]},
  neverland:{par:.032,grade:[.95,.95,1.02,1],dusk:.4,mover:'tink',
    sky:{th:.1,w:.004,s:.025,sh:.08},fog:{c:[.85,.85,.95],d:.22,b:[.6,1],far:.25,s:.015},fx:{stars:1},
    water:[{r:[0,.37,.4,.62],a:.0022,f:120,s:1.2,h:.0008},{r:[.13,.52,.7,.73],a:.002,f:100,s:1,h:.0005},{r:[.28,.8,.48,1],a:.002,f:60,s:2,h:0}],
-   bob:[{r:[.15,.36,.3,.6],a:.0035,rot:.03,s:.7,g:0}],smoke:{r:[.6,.17,.76,.48],a:.007},
+   bob:[{r:[.15,.36,.3,.61],a:.0042,rot:.05,s:.75,g:0}],smoke:{r:[.6,.17,.76,.48],a:.009},wake:1,
    sway:[{r:[.45,.18,1,.62],a:.0018,f:6,s:.7,pv:1}],
-   lights:[{p:[.758,.085],r:.035,fl:.45,c:[.86,.93,1],i:.9},{p:[.2,.57],r:.013,fl:.5,c:WARM,i:.75,rf:.5,gy:.6},{p:[.265,.575],r:.011,fl:.5,c:WARM,i:.7,rf:.5,gy:.6}]},
+   lights:[{p:[.758,.085],r:.035,fl:.45,c:[.86,.93,1],i:.9},{p:[.2,.57],r:.015,fl:.5,c:WARM,i:.95,rf:.6,gy:.6},{p:[.265,.575],r:.013,fl:.5,c:WARM,i:.9,rf:.6,gy:.6}]},
  'atlas-base':{par:.022,grade:[1.02,1,.95,1],fog:{c:[.25,.2,.14],d:.25,b:[0,1],far:.2,s:.012}},
  paper:{par:.028,grade:[1,1,1,1]},
  portrait:{par:.05,grade:[1.02,1,.96,1],lights:[{p:[.12,.08],r:.35,fl:.3,c:[1,.82,.55],i:.22,br:.4}]}
 };
 TALL.wonderland=[.46,.3156];TALL.lovecraft=[.28,.3156];
-const HAND={oz:'gold',wonderland:'pen',sherlock:'gas',lovecraft:'stone',dracula:'moon',verne:'tide',olympus:'burin',camelot:'illum','treasure-island':'rope',neverland:'fairy','hero-stitched-world':'quill','atlas-base':'burin'};
+/* ---------------- beats: one gesture per region, on its own clock ---------------- */
+const envl=(e,a,h,r)=>e<0?0:e<a?smoothstep(0,a,e):e<a+h?1:e<a+h+r?1-smoothstep(a+h,a+h+r,e):0;
+function ev(S,k,t,lo,hi){const s=S[k]||(S[k]={n:t+lo*.35+Math.random()*(hi-lo)*.5,t0:-99,c:0});if(t>s.n){s.t0=t;s.c++;s.n=t+lo+Math.random()*(hi-lo)}return t-s.t0}
+const BEATS={
+ // a hansom at the kerb in the cold: the horse tosses its head, the cab lurches and settles on its springs, the wheels turn a little, the driver lifts the whip, the lamps swing
+ sherlock(t,dt,S){const eh=ev(S,'h',t,3.2,6.5),toss=envl(eh,.22,.12,1.2)+.25*Math.exp(-eh*2.5)*Math.sin(eh*12)*(eh<2?1:0);
+  const er=ev(S,'r',t,6,11);if(S.rc!==S.r.c){S.rc=S.r.c;S.wb=(S.wb||0)+(S.wn||0);S.wn=Math.PI/4*(.7+Math.random()*.6)}const roll=(S.wb||0)+(S.wn||0)*smoothstep(0,1.5,er);
+  const rock=.014*Math.exp(-er*2)*Math.sin(er*6.4)*(er>0?1:0)+.0025*Math.sin(t*.9);
+  const ew=ev(S,'w',t,7,13),arm=.34*envl(ew,.35,.3,1)+.04*Math.sin(t*1.6)+.025*Math.sin(t*.7);
+  const sw=Math.sin(t*1.85)*.07+rock*4;
+  return{art:[[-.155*toss+.014*Math.sin(t*1.3),0],[rock,0],[roll*1.22,0],[roll,0],[-arm,0],[sw,0],[Math.sin(t*1.85+.6)*.07+rock*4,0]]}},
+ // moonlight breaks over the castle; a window in the keep goes out; wolves in the trees
+ dracula(t,dt,S){const em=ev(S,'m',t,11,19),k=envl(em,2.6,4.5,3.4);
+  const ew=ev(S,'win',t,13,22);let wi=.95;if(S.win.c>0){if(ew<.9)wi=.95*((Math.sin(ew*60)>0)?1:.15);else if(ew<10)wi=0;else wi=.95*smoothstep(10,11,ew)}
+  return{moon:k,L:{0:{i:.3+.55*k},5:{i:wi}}}},
+ // the hand in white samite lifts Excalibur, the blade catches a long glint, then sinks; rings spread
+ camelot(t,dt,S){const el=ev(S,'l',t,13,19),up=smoothstep(0,3,el)*(1-smoothstep(6.2,9.5,el));const dy=.032*up-.006*envl(el-9.5,.6,.6,1.2);
+  const gl=envl(el-2.6,.35,1.1,1.6);const sink=envl(el-6.4,.8,2.4,3);
+  return{art:[[.004*Math.sin(t*.8)*up,dy]],L:{0:{p:[.553,.39-dy],i:.35+2.3*gl,r:.024+.03*gl}},ring:.008+.022*sink,gust:.5+.6*Math.pow(Math.max(0,Math.sin(t*.21)),3)}},
+ // a squall goes through the trees
+ 'treasure-island'(t,dt,S){const eg=ev(S,'g',t,7,13);return{gust:.35+1.5*envl(eg,1.4,2.6,3.2)}},
+ // the Jolly Roger rolls at anchor, her lanterns swing; the crocodile crosses the lagoon; Tink leaves dust
+ neverland(t,dt,S,L){const an=Math.sin(t*.75)*.05,cx=.225,cy=.61,ia=L.ia||1.78;const rot=(x,y)=>{const qx=(x-cx)*ia,qy=y-cy,a=-an;return[cx+(qx*Math.cos(a)-qy*Math.sin(a))/ia,cy+qx*Math.sin(a)+qy*Math.cos(a)]};
+  const l1=rot(.2,.57),l2=rot(.265,.575);l1[0]+=.003*Math.sin(t*2.2);l2[0]+=.003*Math.sin(t*2.2+.8);l1[1]+=.0015*Math.abs(Math.sin(t*2.2));l2[1]+=.0015*Math.abs(Math.sin(t*2.2+.8));
+  const ec=ev(S,'c',t,15,24);let wake=[0,0,1,0];if(S.c.c>0&&ec<15){const k=ec/15;wake=[.665-.29*k,.645+.008*Math.sin(k*5),-1,envl(ec,1.5,11.5,2)];
+    if(wake[3]>.3&&L.visible){S.tick=(S.tick||0)-dt;if(S.tick<=0){S.tick=.55;sfx('tick')}}}
+  S.tr=S.tr||[];S.tt=(S.tt||0)-dt;if(L.tk&&S.tt<=0){S.tt=.09;S.tr.unshift([L.tk.x+(Math.random()-.5)*.004,L.tk.y+.004+Math.random()*.004,1]);S.tr.length=Math.min(6,S.tr.length)}
+  for(const q of S.tr){q[2]=Math.max(0,q[2]-dt*1.6);q[1]+=dt*.006}
+  return{L:{1:{p:l1},2:{p:l2}},wake,tk:S.tr}}
+};
+const HAND={oz:'gold',wonderland:'pen',sherlock:'press',lovecraft:'chisel',dracula:'moon',verne:'brass',olympus:'inscr',camelot:'illum','treasure-island':'rope',neverland:'fairy','hero-stitched-world':'quill','atlas-base':'burin'};
 
 function resolve(key,tall){const src=WORLD[key]||WORLD.paper,m=tall&&TALL[key];
-  if(!tall)return src;if(!m)return Object.assign({},src,{lights:null,sway:null,bob:null,water:null,smoke:null,under:null,ring:null,cyc:null,rays:null,door:null,puff:null,foam:null,road:null,mover:null,gest:null,zm:null});
+  if(!tall)return src;if(!m)return Object.assign({},src,{lights:null,sway:null,bob:null,water:null,smoke:null,under:null,ring:null,cyc:null,rays:null,door:null,puff:null,foam:null,road:null,mover:null,gest:null,zm:null,art:null,moon:null,wake:null,csh:null,lift:null});
   const X=x=>(x-m[0])/m[1],R=r=>[X(r[0]),r[1],X(r[2]),r[3]];
   const o=JSON.parse(JSON.stringify(src));
   ['water','sway','bob'].forEach(k=>{if(o[k])o[k]=o[k].filter(v=>!v.w).map(v=>Object.assign(v,{r:R(v.r)}))});
   if(o.lights)o.lights=o.lights.filter(v=>!v.w).map(v=>Object.assign(v,{p:[X(v.p[0]),v.p[1]],r:v.r/m[1]}));
   if(o.smoke)o.smoke.r=R(o.smoke.r);if(o.under)o.under.r=R(o.under.r);if(o.ring)o.ring=[X(o.ring[0]),o.ring[1],o.ring[2]];
   if(o.cyc)o.cyc.x=X(o.cyc.x);if(o.rays)o.rays.p=[X(o.rays.p[0]),o.rays.p[1]];
-  if(o.door){o.door.gap=R(o.door.gap);o.door.carve=R(o.door.carve)}if(o.puff)o.puff.p=[X(o.puff.p[0]),o.puff.p[1]];if(o.foam)o.foam=R(o.foam);if(o.flash)o.flash.p=[X(o.flash.p[0]),o.flash.p[1]];if(o.gest)o.gest.pv=[X(o.gest.pv[0]),o.gest.pv[1]];if(o.zm)o.zm.c=[X(o.zm.c[0]),o.zm.c[1]];o.tallMap=m;if(o.tallFog&&o.fog)o.fog.d=o.tallFog;
+  if(o.door){o.door.gap=R(o.door.gap);o.door.carve=R(o.door.carve)}if(o.puff)o.puff.p=[X(o.puff.p[0]),o.puff.p[1]];if(o.foam)o.foam=R(o.foam);if(o.flash)o.flash.p=[X(o.flash.p[0]),o.flash.p[1]];if(o.gest)o.gest.pv=[X(o.gest.pv[0]),o.gest.pv[1]];if(o.zm)o.zm.c=[X(o.zm.c[0]),o.zm.c[1]];o.tallMap=m;if(o.tallFog&&o.fog)o.fog.d=o.tallFog;if(o.tallLift)o.lift=o.tallLift;
+  if(o.art)o.art=o.art.map(a=>a.d?Object.assign(a,{c:[X(a.c[0]),a.c[1]]}):Object.assign(a,{r:R(a.r),pv:[X(a.pv[0]),a.pv[1]]}));if(o.moon)o.moon.c=[X(o.moon.c[0]),o.moon.c[1]];if(o.csh)o.csh=R(o.csh);
   return o}
 
 /* ---------------- shader ---------------- */
 const VS='attribute vec2 a;varying vec2 v;void main(){v=vec2(a.x*.5+.5,.5-a.y*.5);gl_Position=vec4(a,0.,1.);}';
 function FS(c){const n=a=>a?a.length:0,f=c.fx||{};
  const def=[['NW',n(c.water)],['NS',n(c.sway)],['NB',n(c.bob)],['NL',n(c.lights)],['RAYS',c.rays?1:0],['FOG',c.fog?1:0],['SKY',c.sky?1:0],
-  ['STARS',f.stars?1:0],['SHIM',f.shim?1:0],['VERT',f.vert?1:0],['CAUS',f.caus?1:0],['CYC',c.cyc?1:0],['UNDER',c.under?1:0],['SMOKE',c.smoke?1:0],['RING',c.ring?1:0],['DUSK',c.dusk?1:0],['DOOR',c.door?1:0],['ROAD',c.road?1:0],['PUFF',c.puff?1:0],['RR',c.rr?1:0],['FOAM',c.foam?1:0],['GEST',c.gest?1:0],['ZM',c.zm?1:0],['OCT',MOBILE?3:4]];
+  ['STARS',f.stars?1:0],['SHIM',f.shim?1:0],['VERT',f.vert?1:0],['CAUS',f.caus?1:0],['CYC',c.cyc?1:0],['UNDER',c.under?1:0],['SMOKE',c.smoke?1:0],['RING',c.ring?1:0],['DUSK',c.dusk?1:0],['DOOR',c.door?1:0],['ROAD',c.road?1:0],['PUFF',c.puff?1:0],['RR',c.rr?1:0],['FOAM',c.foam?1:0],['GEST',c.gest?1:0],['ZM',c.zm?1:0],['NA',n(c.art)],['MOON',c.moon?1:0],['WAKE',c.wake?1:0],['CSH',c.csh?1:0],['LIFT',c.lift?1:0],['TKT',c.mover==='tink'?1:0],['OCT',MOBILE?3:4]];
  return `#ifdef GL_FRAGMENT_PRECISION_HIGH
 precision highp float;
 #else
@@ -140,6 +173,13 @@ uniform vec4 uL[NL],uLC[NL];
 uniform vec4 uRy,uRyC,uF,uFP,uSk,uFx,uU,uRg,uG,uSm,uFl,uT0,uT1,uTs,uM,uMC,uDr,uDq,uRd,uPf,uFo,uGs,uGa,uZm,uZc;
 #if NL>0
 uniform vec4 uLR[NL];
+#endif
+#if NA>0
+uniform vec4 uAr[NA],uAp[NA],uAq[NA];
+#endif
+uniform vec4 uMo,uWk,uCs,uLi;
+#if TKT
+uniform vec4 uTk[6];
 #endif
 #if ROAD
 uniform sampler2D uR;
@@ -172,6 +212,13 @@ void main(){
   float m=(1.-smoothstep(uGa.y,uGa.y+uGa.z,abs(an-uGa.x)))*(1.-smoothstep(uGs.w*.8,uGs.w,rr));
   float a=uGs.z*m,cs=cos(a),sn=sin(a);vec2 u2=vec2(q.x,-q.y);u2=vec2(u2.x*cs-u2.y*sn,u2.x*sn+u2.y*cs);p=uGs.xy+vec2(u2.x/ia,-u2.y);}
 #endif
+#if NA>0
+ for(int i=0;i<NA;i++){vec4 r=uAr[i],s=uAp[i],g=uAq[i];float m;
+  if(r.z<0.){vec2 qq=(p-r.xy)*vec2(ia,1.);m=1.-smoothstep(-r.z*.84,-r.z,length(qq));}
+  else{const float e=.012;m=smoothstep(r.x-e,r.x+e,p.x)*smoothstep(r.z+e,r.z-e,p.x)*smoothstep(r.y-e,r.y+e,p.y)*smoothstep(r.w+e,r.w-e,p.y);}
+  if(g.y>g.x)m*=smoothstep(g.y,g.x,p.y);
+  if(m>0.){vec2 q=(p-s.xy)*vec2(ia,1.);float a=-s.z*m;float cs=cos(a),sn=sin(a);q=vec2(q.x*cs-q.y*sn,q.x*sn+q.y*cs);p=s.xy+vec2(q.x/ia,q.y);p.y+=s.w*m;}}
+#endif
 #if ZM
  {vec2 vp=vec2(.5,.4);p=vp+(p-vp)*vec2(1.-uZm.y*.35,1.+uZm.y);
   vec2 q=(p-uZc.xy)*vec2(ia,1.);float m=exp(-dot(q,q)/(uZc.z*uZc.z*.35));p=uZc.xy+(p-uZc.xy)/mix(1.,uZm.x,m);}
@@ -185,6 +232,10 @@ void main(){
 #endif
 #if RING
  {vec2 q=(p-uRg.xy)*vec2(ia,ia*3.2);float r=length(q)+1e-4;float wv=sin(r*55.-t*2.2)*exp(-r*2.2)*smoothstep(0.,.04,r);p+=(q/r)*vec2(1./ia,1./(ia*3.2))*wv*uRg.z;rgw=wv;}
+#endif
+#if WAKE
+ if(uWk.w>0.){vec2 q=(p-uWk.xy)*vec2(ia,1.);float dx=-q.x*uWk.z,dy=q.y*3.4;float bh=smoothstep(0.,.006,dx)*exp(-dx*6.);
+  float arm=abs(dy)-dx*.38;float rip=bh*sin(dx*300.-t*7.)*exp(-arm*arm*2600.)*uWk.w;p.y+=rip*.0016;p.x+=rip*.0008;}
 #endif
 #if SMOKE
  {float w=rm(p,uSm);p+=w*uFx.w*vec2(vn(vec2(p.x*14.,p.y*9.+t*.55))-.5,vn(vec2(p.x*9.+3.,p.y*14.+t*.75))-.5);}
@@ -245,6 +296,24 @@ void main(){
  {vec2 dir=p-uRy.xy;float acc=0.;vec2 s=p;for(int i=0;i<12;i++){s-=dir*(1./14.);float l=dot(texture2D(uI,clamp(s,0.,1.)).rgb,vec3(.333));acc+=smoothstep(.6,.95,l)*(1.-float(i)/14.);}
   acc/=8.;float fl=.75+.25*sin(t*.4)+.1*sin(t*1.3);c+=uRyC.rgb*acc*uRy.z*fl*(1.-d*.6);}
 #endif
+#if MOON
+ {vec2 q=(p-uMo.yz)*vec2(ia,1.);float m=exp(-dot(q,q)/(uMo.w*uMo.w));float hi=smoothstep(.1,.5,lum);
+  c=mix(c,c*vec3(1.22,1.32,1.55)+vec3(.04,.05,.075),uMo.x*m*hi*.9);c*=1.-.3*(1.-uMo.x)*m*(1.-hi*.5);
+  c+=vec3(.55,.62,.75)*uMo.x*.08*(1.-d)*smoothstep(.45,.0,p.y);}
+#endif
+#if CSH
+ {float w=rm(p,uCs);float s=fbm(p*vec2(2.2,3.6)+vec2(-t*.035,t*.006));c*=1.-w*smoothstep(.48,.66,s)*.34*(.4+.6*(1.-d));}
+#endif
+#if LIFT
+ {float b=smoothstep(uLi.x-.05,uLi.x+.05,p.y)*smoothstep(uLi.y+.05,uLi.y-.05,p.y);c+=b*uLi.z*smoothstep(.12,.7,lum)*(c+.05);
+  float gl=pow(vn(vec2(p.x*260.+t*.6,p.y*70.-t*.3)),10.)*smoothstep(.3,.7,lum);c+=b*uLi.w*gl*vec3(.75,.9,.85)*1.4;}
+#endif
+#if WAKE
+ if(uWk.w>0.){vec2 q=(p-uWk.xy)*vec2(ia,1.);float dx=-q.x*uWk.z,dy=q.y*3.4;float bh=smoothstep(0.,.006,dx)*exp(-dx*5.);float arm=abs(dy)-dx*.38;
+  float cr=bh*exp(-arm*arm*9000.)*(.6+.4*sin(dx*300.-t*7.));c+=cr*uWk.w*.38*vec3(.95,.97,1.);
+  float hd=exp(-(q.x*q.x*5200.+dy*dy*9000.));c=mix(c,c*vec3(.45,.5,.42),hd*uWk.w*.7);
+  vec2 e1=q-vec2(-uWk.z*.004,-.0035);c+=exp(-dot(e1,e1)*1.6e6)*uWk.w*vec3(1.,.9,.5)*.8;}
+#endif
 #if FOG
  {vec2 fq=uv*vec2(1.6*max(ca,1.),3.2);float s=uFP.w;vec2 o1=off*9.;
   float band=smoothstep(uFP.x-.12,uFP.x+.1,p.y)*smoothstep(uFP.y+.12,uFP.y-.05,p.y);
@@ -270,8 +339,11 @@ void main(){
   c+=vec3(.06,.15,.1)*pu*fd*.7;}
 #endif
 #if FOAM
- {float w=rm(p,uFo);float roll=fract(t*.11+p.x*1.3);float crest=exp(-pow((p.y-mix(uFo.w,uFo.y,roll))*60.,2.))*(1.-roll);
-  float n=fbm(vec2(p.x*40.-t*.2,p.y*90.));c=mix(c,vec3(.97,.96,.92),w*crest*smoothstep(.4,.75,n)*.75);}
+ {float w=rm(p,uFo);float ph=fract(t*.085-p.x*.42);float run=smoothstep(0.,.42,ph)*(1.-smoothstep(.42,1.,ph));
+  float y=mix(uFo.w,uFo.y,run);float crest=exp(-pow((p.y-y)*85.,2.))*smoothstep(.0,.15,run);
+  float sheet=smoothstep(y-.004,y+.012,p.y)*smoothstep(uFo.w,y,p.y)*(ph<.42?1.:1.-smoothstep(.42,.95,ph));
+  float n=fbm(vec2(p.x*46.-t*.25,p.y*110.+t*.4));float lace=smoothstep(.42,.72,n);
+  c=mix(c,vec3(.97,.965,.93),w*clamp(crest*.95+sheet*lace*.6,0.,.9));}
 #endif
 #if PUFF
  {float ph=fract(t/uPf.w);float k=smoothstep(0.,.25,ph)*(1.-smoothstep(.3,1.,ph));vec2 q=(p-uPf.xy-vec2(-.03*ph,-.035*ph))*vec2(ia,1.);
@@ -290,7 +362,11 @@ void main(){
 #endif
  if(uM.w>0.){vec2 q=(p-uM.xy)*vec2(ia,1.);float r=length(q)/uM.z;float hl=exp(-r*r*1.4)+exp(-r*1.8)*.3;
   if(uMC.w>.5){vec2 q2=q-vec2(uM.z*2.2,0.);float r2=length(q2)/uM.z;hl+=exp(-r2*r2*1.4)+exp(-r2*1.8)*.3;}
+  if(uMC.w<0.){float wy=-uMC.w;vec2 q3=(p-vec2(uM.x,2.*wy-uM.y))*vec2(ia,.45);float r3=length(q3)/uM.z;hl+=(exp(-r3*r3*1.6)*.55+exp(-r3*2.)*.2)*step(wy,p.y)*(.7+.3*sin(p.y*400.-t*5.));}
   vec3 Lc=uMC.rgb*hl*uM.w;c=1.-(1.-c)*(1.-clamp(Lc,0.,1.));}
+#if TKT
+ for(int i=0;i<6;i++){vec4 k=uTk[i];if(k.z>0.){vec2 q=(p-k.xy)*vec2(ia,1.);float r=length(q);float tw=.5+.5*sin(t*23.+float(i)*2.1);c+=vec3(1.,.93,.6)*k.z*tw*(exp(-r*r*2.6e5)*.9+exp(-r*900.)*.15);}}
+#endif
 #if ROAD
  {vec2 rp=vec2(uRd.z+p.x*uRd.w,p.y);vec4 rr=texture2D(uR,rp);float on=step(rr.g,uRd.x)*rr.r;float head=exp(-pow((rr.g-uRd.x)*18.,2.))*rr.r*step(uRd.x,1.02);
   vec3 Lc=vec3(1.,.78,.42)*(on*.5+head*1.7)*uRd.y;c=1.-(1.-c)*(1.-clamp(Lc,0.,1.));}
@@ -365,7 +441,7 @@ class Live{
    this.tI=tex('uI',im,0);
    if(!dm){const c=D.createElement('canvas');c.width=c.height=2;const x=c.getContext('2d');x.fillStyle='#808080';x.fillRect(0,0,2,2);dm=c}
    this.tD=tex('uD',dm,1);this.ia=im.naturalWidth/im.naturalHeight;
-   const U=n=>gl.getUniformLocation(pr,n);this.u={};['uRes','uA','uB','uC','uE','uRy','uRyC','uF','uFP','uSk','uFx','uU','uRg','uG','uFl','uT0','uT1','uTs','uM','uMC','uRd','uLC','uL','uGs','uGa','uZm','uZc'].forEach(n=>this.u[n]=U(n));
+   const U=n=>gl.getUniformLocation(pr,n);this.u={};['uRes','uA','uB','uC','uE','uRy','uRyC','uF','uFP','uSk','uFx','uU','uRg','uG','uFl','uT0','uT1','uTs','uM','uMC','uRd','uLC','uL','uGs','uGa','uZm','uZc','uMo','uWk','uCs','uLi','uAr','uAp','uAq','uTk','uPf'].forEach(n=>this.u[n]=U(n));
    if(cfg.road){this.tR=tex('uR',roadTex(),2)}
    this.static(gl,pr,cfg);
    cv.addEventListener('webglcontextlost',e=>{e.preventDefault();this.drop();this.failed=false;this.retry=now()+3000});
@@ -388,7 +464,9 @@ class Live{
   if(c.sky)u4('uSk',[c.sky.th,c.sky.w,c.sky.s,c.sky.sh]);
   const f=c.fx||{};u4('uFx',[c.cyc?c.cyc.a:0,c.cyc?c.cyc.x:0,f.vert||0,c.smoke?c.smoke.a:0]);u4('uSm',c.smoke?c.smoke.r:[0,0,0,0]);
   u4('uU',c.under?c.under.r:[0,0,0,0]);u4('uRg',c.ring?[c.ring[0],c.ring[1],c.ring[2],0]:[0,0,0,0]);
-  u4('uG',c.grade||[1,1,1,1])}
+  u4('uG',c.grade||[1,1,1,1]);
+  if(c.art){arr('uAr',c.art,a=>a.d?[a.c[0],a.c[1],-a.d,0]:a.r);arr('uAq',c.art,a=>a.ramp?[a.ramp[0],a.ramp[1],0,0]:[0,0,0,0]);arr('uAp',c.art,a=>a.d?[a.c[0],a.c[1],0,0]:[a.pv[0],a.pv[1],0,0])}
+  u4('uCs',c.csh||[0,0,0,0]);u4('uLi',c.lift||[0,0,0,0]);u4('uMo',c.moon?[0,c.moon.c[0],c.moon.c[1],c.moon.r]:[0,0,0,0]);u4('uWk',[0,0,1,0])}
  place(){const im=this.img,cv=this.cv;if(!cv)return;const w=im.offsetWidth,h=im.offsetHeight;
   cv.style.left=im.offsetLeft+'px';cv.style.top=im.offsetTop+'px';cv.style.width=w+'px';cv.style.height=h+'px';
   const s=Math.min(devicePixelRatio||1,MOBILE?1.3:1.25)*(this.kind==='hover'?.9:1)*QUAL.q;const W=Math.max(2,Math.round(w*s)),H=Math.max(2,Math.round(h*s));
@@ -430,9 +508,9 @@ class Live{
   // a light that travels: cab lamps behind the fog, Tinker Bell over the lagoon
   let M=[0,0,.01,0],MC=[1,.8,.5,0];
   if(c.mover==='cab'){const per=26,k=((t+this.idx*3)%per)/per;const x=lerp(.98,.47,k),y=lerp(.47,.43,k);const a=Math.sin(Math.PI*clamp(k*1.15))*.75;M=[x,y,.006,a];MC=[1,.82,.5,1]}
-  else if(c.mover==='tink'){this.tk=this.tk||{x:.4,y:.5};const tx=.42+.22*Math.sin(t*.37)+.06*Math.sin(t*1.3),ty=.42+.12*Math.sin(t*.53+1)+.04*Math.cos(t*1.7);
+  else if(c.mover==='tink'){this.tk=this.tk||{x:.4,y:.5};const tx=.42+.2*Math.sin(t*.37)+.07*Math.sin(t*1.3)+.03*Math.sin(t*3.1),ty=.5+.05*Math.sin(t*.53+1)+.025*Math.cos(t*1.7)+.012*Math.sin(t*4.3);
     let gx=tx,gy=ty;if(P.cx>=0&&!MOBILE){const px=(P.cx-r.left)/r.width,py=(P.cy-r.top)/r.height;if(px>0&&px<1&&py>0&&py<1){gx=lerp(tx,px,.6);gy=lerp(ty,py,.6)}}
-    this.tk.x+=(gx-this.tk.x)*.035;this.tk.y+=(gy-this.tk.y)*.035;M=[this.tk.x,this.tk.y,.008,.85+.25*Math.sin(t*9)*Math.sin(t*3.1)];MC=[1,.93,.62,0]}
+    this.tk.x+=(gx-this.tk.x)*.035;this.tk.y+=(gy-this.tk.y)*.035;M=[this.tk.x,this.tk.y,.008,.85+.25*Math.sin(t*9)*Math.sin(t*3.1)];MC=[1,.93,.62,-.6]}
   gl.uniform4f(u.uM,...M);gl.uniform4f(u.uMC,...MC);
   // lightning and the gold bloom of Olympus
   let fl=[0,.5,.2,0];const F=c.flash;
@@ -443,7 +521,7 @@ class Live{
       else if(F.kind==='far')k=e<1.2?(Math.exp(-e*5)+.6*Math.exp(-Math.abs(e-.35)*14))*.6:0;
       else k=e<1.4?(Math.exp(-e*7)+.7*Math.exp(-Math.abs(e-.22)*20)+.4*Math.exp(-Math.abs(e-.5)*16)):0;
       fl=[k*(F.a||.5),F.p[0],F.p[1],F.kind==='bloom'?clamp(e/.6):(F.warm||0)];if(e>(F.kind==='bloom'?6.2:4.2))this.f0=null;
-      if(e<.05&&!this.fs){this.fs=1;this.visible&&sfx(F.kind==='bloom'?'bloom':'thunder')}if(e>.5)this.fs=0}}
+      if(e<.05&&!this.fs){this.fs=1;try{dispatchEvent(new CustomEvent('pdw:flash',{detail:{key:this.key,kind:F.kind}}))}catch(_){}this.visible&&sfx(F.kind==='bloom'?'bloom':'thunder')}if(e>.5)this.fs=0}}
   gl.uniform4f(u.uFl,...fl);
   // Zeus lifts the bolt before it fires, then lets the arm settle
   if(c.gest){const G=c.gest;let k=0;if(!reduce){const nf=this.nf==null?1e9:this.nf;k=smoothstep(nf-1.9,nf-.15,t);if(this.f0!=null)k=Math.max(k,1-smoothstep(this.f0+1.4,this.f0+4.6,t))}
@@ -454,6 +532,15 @@ class Live{
     w.ch*=Math.exp(-dt*.8);if(Math.random()<dt*.15)w.th=0;
     w.s+=(w.ts-w.s)*Math.min(1,dt*2.2);w.h+=(w.th-w.h)*Math.min(1,dt*3);
     gl.uniform4f(u.uZm,w.s,w.h,w.ch*1.3,0);gl.uniform4f(u.uZc,Z.c[0],Z.c[1],Z.r,0)}
+  // each world's own beat: articulated regions, lights that change, a moon, a wake
+  const B=BEATS[this.key];if(B&&!reduce&&this.kind!=='hover'){this.bs=this.bs||{};const o=B(t,dt,this.bs,this)||{};const m=c.tallMap,mx=x=>m?(x-m[0])/m[1]:x;
+    if(o.art&&c.art){const a=[];c.art.forEach((A,i)=>{const v=o.art[i]||[0,0];a.push(A.d?A.c[0]:A.pv[0],A.d?A.c[1]:A.pv[1],v[0],v[1])});gl.uniform4fv(u.uAp,new Float32Array(a))}
+    if(o.L&&c.lights){const P=[],Q=[];c.lights.forEach((w,i)=>{const v=o.L[i]||{};const pp=v.p?[mx(v.p[0]),v.p[1]]:w.p;P.push(pp[0],pp[1],v.r!=null?(m?v.r/m[1]:v.r):w.r,w.fl);Q.push(w.c[0],w.c[1],w.c[2],v.i!=null?v.i:w.i)});gl.uniform4fv(u.uL,new Float32Array(P));gl.uniform4fv(u.uLC,new Float32Array(Q))}
+    if(o.moon&&c.moon)gl.uniform4f(u.uMo,o.moon,c.moon.c[0],c.moon.c[1],c.moon.r);
+    if(o.wake)gl.uniform4f(u.uWk,mx(o.wake[0]),o.wake[1],o.wake[2],o.wake[3]);
+    if(o.ring&&c.ring)gl.uniform4f(u.uRg,c.ring[0],c.ring[1],o.ring,0);
+    if(o.gust!=null&&!c.zm)gl.uniform4f(u.uZm,1,0,o.gust,0);
+    if(o.tk&&c.mover==='tink'){const a=[];for(let i=0;i<6;i++){const k=o.tk[i]||[0,0,0];a.push(k[0],k[1],k[2],0)}gl.uniform4fv(u.uTk,new Float32Array(a))}}
   // the road draws itself and the ten worlds light, one by one
   if(c.road){const m=c.tallMap;const rd=this.road==null?1.1:this.road;gl.uniform4f(u.uRd,rd,this.roadA==null?.45:this.roadA,m?m[0]:0,m?m[1]:1)}
   if(this.lc&&this.ign!=null){const a=[];this.lc.forEach((v,i)=>{const w=c.lights[i];let k=1;if(w.ig){const e=this.ign-(i-1)*.22;k=e<0?0:e<.18?(e/.18)*4.6:e<.7?lerp(4.6,1.5,(e-.18)/.52):1.5}a.push(v[0],v[1],v[2],(w.ig?w.i:v[3])*k)});gl.uniform4fv(u.uLC,new Float32Array(a))}}
@@ -550,6 +637,7 @@ function sfx(kind){if(!S.on||!S.ctx)return;const o=S.master;if(kind==='page'){bl
   if(kind==='flood'){blip(o,{type:'sine',f:90,f2:40,q:.5,dur:1.4,v:.32,ft:'lowpass',at:.15});blip(o,{f:600,q:.5,dur:1.1,v:.12,ft:'lowpass',at:.25})}
   if(kind==='recede'){blip(o,{f:1800,q:.4,dur:.9,v:.06,ft:'highpass',at:.3})}
   if(kind==='bloom'){blip(o,{type:'sine',f:55,f2:42,q:.5,dur:3,v:.3,ft:'lowpass',at:.5});[392,494,587].forEach((f,i)=>blip(o,{type:'sine',f,q:1,dur:3.5,v:.03,ft:'lowpass',at:.8+i*.2}))}
+  if(kind==='tick'){blip(o,{f:3200,q:4,dur:.05,v:.05,ft:'bandpass',at:.002})}
   if(kind==='thunder'){blip(o,{f:150,q:.7,dur:2.4,v:.5,ft:'lowpass',at:.05})}
   if(kind==='ink'){blip(o,{type:'sine',f:70,f2:38,q:.5,dur:2.4,v:.4,ft:'lowpass',at:.3});blip(o,{f:400,q:.4,dur:2,v:.18,ft:'lowpass',at:.6})}}
 let sndBtn=null;
@@ -596,6 +684,7 @@ function intro(l){const tome=$('#tome'),h=$('#hero');const first=html.classList.
   if(!first){if(tome)tome.remove();autoInk(l,80,2000);l.mono=0;setTimeout(titleIn,500);l.ign=0;l.road=0;l.roadA=.9;const T1=now();(function rd(){const e=(now()-T1)/1000;l.road=clamp((e-.9)/2.4)*1.06;l.ign=Math.max(0,e-1.4)*1.6;l.roadA=lerp(1,.6,clamp((e-3.6)/2));if(e<7)requestAnimationFrame(rd)})();return}
   let speed=1,T0=now(),done=false;const at=ms=>T0+ms/speed;
   l.zx=.2;l.mono=1;l.reveal=0;l.ign=0;l.road=0;l.roadA=.95;
+  const bkt=tome&&$('.bk-t',tome);if(bkt)setTimeout(()=>{const C2=window.PDWC;if(C2&&C2.draw&&C2.draw(bkt,'quill'))bkt.classList.add('lit','vis')},0);
   const steps=[[120,()=>tome&&tome.classList.add('open')],[900,()=>{tome&&tome.classList.add('turn');sfx('page')}],[1250,()=>{l.inkStart=now();l.inkDur=2500/speed;sfx('ink')}],
     [2050,()=>tome&&tome.classList.add('fade')],[2500,titleIn],[3300,()=>html.classList.add('pdw-intro-done')],[4300,finish]];
   let si=0;
@@ -612,13 +701,13 @@ function intro(l){const tome=$('#tome'),h=$('#hero');const first=html.classList.
 const QUAL={q:1,ema:16,t0:0};
 let last=now(),hidden=false;D.addEventListener('visibilitychange',()=>{hidden=D.hidden});
 function loop(tn){requestAnimationFrame(loop);const rawdt=tn-last,dt=Math.min(.05,rawdt/1000);last=tn;if(hidden)return;svTick();
-  if(rawdt<250){QUAL.ema+=(rawdt-QUAL.ema)*.05;if(tn-QUAL.t0>2000){QUAL.t0=tn;const q0=QUAL.q;if(QUAL.ema>25&&QUAL.q>.62)QUAL.q=Math.max(.62,QUAL.q-.12);else if(QUAL.ema<15&&QUAL.q<1)QUAL.q=Math.min(1,QUAL.q+.06);if(q0!==QUAL.q)for(const l of LIVES)if(l.gl)l.place()}}
+  if(rawdt<250){QUAL.ema+=(rawdt-QUAL.ema)*.05;if(tn-QUAL.t0>2000){QUAL.t0=tn;const q0=QUAL.q;if(QUAL.ema>25&&QUAL.q>.62)QUAL.q=Math.max(.62,QUAL.q-.12);else if(QUAL.ema<15&&QUAL.q<1)QUAL.q=Math.min(1,QUAL.q+.06);if(q0!==QUAL.q){for(const l of LIVES)if(l.gl)l.place();try{dispatchEvent(new CustomEvent('pdw:qual',{detail:QUAL.q}))}catch(_){}}}}
   P.x+=(P.tx-P.x)*.045;P.y+=(P.ty-P.y)*.045;pool(tn);
   for(const l of LIVES){if(!l.gl)continue;
     if(l.inkStart){const k=(tn-l.inkStart)/l.inkDur;if(k>=0){l.reveal=eio(k);if(k>=1)l.inkStart=null}}
     if(!l.visible&&l.reveal>=1)continue;if(l.kind==='scene'&&!l.active)continue;l.frame(tn,dt)}}
 
 /* ---------------- hooks for the journey ---------------- */
-window.PDWC={sound:sceneSet,sfx,split,Live,HAND,MOBILE,reduce,askTilt,ready:i=>{const J=window.__pdw;const s=J&&J.scenes&&J.scenes[i];return !!(s&&s.live&&s.live.gl)}};
+window.PDWQ=QUAL;window.PDWC={sound:sceneSet,sfx,split,Live,HAND,MOBILE,reduce,askTilt,ready:i=>{const J=window.__pdw;const s=J&&J.scenes&&J.scenes[i];return !!(s&&s.live&&s.live.gl)}};
 if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',boot);else boot();
 })();

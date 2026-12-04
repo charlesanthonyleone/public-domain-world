@@ -65,7 +65,10 @@ grainSize();
 /* ---------- fx helpers ---------- */
 const DPR=Math.min(devicePixelRatio||1,1.5);
 function fitCanvas(cv){const r=cv.getBoundingClientRect(),w=Math.max(2,Math.round(r.width)),h=Math.max(2,Math.round(r.height));
-  cv.width=Math.round(w*DPR);cv.height=Math.round(h*DPR);const c=cv.getContext('2d');c.setTransform(DPR,0,0,DPR,0,0);return{c,W:w,H:h}}
+  // the 2D weather drops resolution, never particles, when the frame budget is tight
+  const q=window.PDWQ?Math.max(.62,window.PDWQ.q):1,dp=Math.max(.75,DPR*q);
+  cv.width=Math.round(w*dp);cv.height=Math.round(h*dp);const c=cv.getContext('2d');c.setTransform(dp,0,0,dp,0,0);return{c,W:w,H:h}}
+let qT=0;addEventListener('pdw:qual',()=>{clearTimeout(qT);qT=setTimeout(()=>{try{rebuildFx();buildAmbs()}catch(_){}},400)});
 function layer(cv,defs){const {c,W,H}=fitCanvas(cv);return{cv,c,W,H,list:defs.map(([k,o])=>PDWFX.make(k,W,H,typeof o==='function'?o(W,H):o)).filter(Boolean)}}
 function runLayer(L,dt,t){L.c.clearRect(0,0,L.W,L.H);for(const f of L.list)f.draw(L.c,dt,t)}
 function vis(el){if(!el)return false;const r=el.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight}
@@ -96,11 +99,11 @@ const FX={
  wonderland:[['cards',{n:15}],['clocks',{n:6}],['grin',{}],['dust',{n:40,c:'235,225,255',vy:-6}],['fog',{n:4,c:'190,185,215',a:.08,y:[.65,1]}]],
  sherlock:[['fog',{n:12,c:'226,200,140',a:.17,y:[.25,1],speed:1.2}],['rain',{n:170,a:.17,c:'220,215,200',angle:.08,len:20,speed:1.05}],['dust',{n:30,c:'255,220,150',vy:-3,s:[1,2]}]],
  lovecraft:[['rain',{n:120,a:.16,c:'180,205,195',angle:.3,len:24,speed:1.1}],['fog',{n:9,c:'150,190,170',a:.15,y:[.45,1],speed:1.5}],['lightning',{every:7,a:.34,c:'200,235,215',x:[.05,.45],bolt:.6}]],
- dracula:[['rain',{n:220,a:.22,c:'200,205,220',angle:.3,len:28,speed:1.25}],['fog',{n:8,c:'165,160,175',a:.14,y:[.45,1],speed:1.4}],['bats',{n:3}],['leaves',{n:10,c:'rgba(40,36,34,.7)',vx:60}],['lightning',{every:8,a:.32,c:'255,240,235',x:[.1,.6],bolt:.6}]],
+ dracula:[['rain',{n:220,a:.22,c:'200,205,220',angle:.3,len:28,speed:1.25}],['fog',{n:8,c:'165,160,175',a:.14,y:[.45,1],speed:1.4}],['bats',{n:3}],['batstream',{key:'dracula',from:[.7,.1],fromM:[.72,.07],n:18}],['snow',{n:34,vx:-80,vy:14,c:'226,232,242',s:[.6,1.6]}],['leaves',{n:10,c:'rgba(40,36,34,.7)',vx:60}],['lightning',{every:8,a:.32,c:'255,240,235',x:[.1,.6],bolt:.6}]],
  verne:[['shaft',{a:.12}],['snow',{n:140}],['bubbles',{n:40}]],
  olympus:[['fog',{n:10,c:'255,250,240',a:.15,y:[.3,1],speed:1.3}],['birds',{n:5,y:[.12,.35]}],['dust',{n:50,c:'255,236,190',vy:-5}],['lightning',{every:9,a:.14,c:'255,236,200',x:[.02,.3],bolt:.55}]],
- camelot:[['fog',{n:9,c:'245,240,222',a:.15,y:[.45,.9],speed:.8}],['dust',{n:44,c:'255,236,190',vy:-3}],['birds',{n:3,y:[.12,.3]}],['flies',{n:10,c:'255,240,190',y:[.55,.95]}]],
- 'treasure-island':[['glints',{box:[0,.52,.65,.95],n:60}],['birds',{n:7,y:[.12,.4],c:'rgba(255,250,240,.85)'}],['fog',{n:5,c:'240,240,235',a:.1,y:[.55,.8],speed:2}],['dust',{n:24,c:'255,225,160',vy:-3}]],
+ camelot:[['fog',{n:9,c:'245,240,222',a:.15,y:[.45,.9],speed:.8}],['fog',{n:6,c:'238,234,220',a:.13,y:[.06,.36],speed:1.15}],['dust',{n:44,c:'255,236,190',vy:-3}],['birds',{n:3,y:[.12,.3]}],['flies',{n:10,c:'255,240,190',y:[.55,.95]}]],
+ 'treasure-island':[['glints',{box:[0,.52,.65,.95],n:60}],['gulls',{c:[.56,.28],cM:[.55,.22],n:9}],['fog',{n:5,c:'240,240,235',a:.1,y:[.55,.8],speed:2}],['dust',{n:24,c:'255,225,160',vy:-3}]],
  neverland:[['flies',{n:36,c:'255,228,150',y:[.45,.95]}],['shooting',{every:6}],['fog',{n:6,c:'200,205,230',a:.1,y:[.55,1],speed:1}],['dust',{n:36,c:'235,235,255',vy:-4}]],
  'hero-stitched-world':[['fog',{n:6,c:'220,205,175',a:.1,y:[.5,1],speed:.8}],['pages',{n:22}],['embers',{n:34,vy:-18,vx:9}],['dust',{n:60,c:'255,230,180',vy:-4,vx:12}]]
 };

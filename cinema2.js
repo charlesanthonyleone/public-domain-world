@@ -6,7 +6,7 @@ const D=document,html=D.documentElement,BASE=html.dataset.base||'',PAGE=html.dat
 const $=(s,r=D)=>r.querySelector(s),$$=(s,r=D)=>[...r.querySelectorAll(s)];
 const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),now=()=>performance.now();
 const eio=t=>{t=clamp(t);return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2};
-const PAGEHAND={home:'quill',worlds:'gold',people:'gas',atlas:'illum',journeys:'tide',forge:'burin',unlock:'fairy',ledger:'quill'};
+const PAGEHAND={home:'quill',worlds:'gold',people:'press',atlas:'illum',journeys:'tide',forge:'burin',unlock:'fairy',ledger:'quill'};
 
 /* ---------------- title hands ---------------- */
 function vine(){return '<svg class="vine" viewBox="0 0 100 90" aria-hidden="true"><path d="M8 84 C4 60 14 40 6 22 C2 12 12 4 22 8 C30 11 28 22 20 22 C14 22 14 15 19 14 M8 60 C22 58 30 66 28 76 M10 40 C26 34 36 42 34 52 M6 22 C20 14 40 10 58 6 C72 3 86 6 94 14 M94 14 C98 22 92 30 84 28" fill="none"/><g class="lv"><ellipse cx="28" cy="76" rx="5" ry="2.6" transform="rotate(-30 28 76)"/><ellipse cx="34" cy="52" rx="5" ry="2.6" transform="rotate(-40 34 52)"/><ellipse cx="58" cy="6" rx="5" ry="2.4" transform="rotate(-10 58 6)"/><ellipse cx="84" cy="28" rx="4.6" ry="2.4" transform="rotate(20 84 28)"/><circle cx="19" cy="14" r="2"/></g></svg>'}

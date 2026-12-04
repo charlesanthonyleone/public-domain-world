@@ -114,4 +114,25 @@ X.leaves=(W,H,o)=>{const n=Math.round((o.n||14)*Math.min(1.2,W/1300+.4));
   return{draw(c,dt,t){c.fillStyle=o.c||'rgba(60,45,28,.75)';for(const q of p){q.y+=q.vy*q.z*dt;q.x+=(q.vx+Math.sin(t*.001+q.ph)*30)*q.z*dt;q.r+=q.vr*dt;
       if(q.y>H+20||q.x>W+30)Object.assign(q,mk(0)),q.x=R()*W*.8;const s=(4+6*q.z);
       c.save();c.translate(q.x,q.y);c.rotate(q.r);c.scale(1,Math.cos(t*.003+q.ph));c.beginPath();c.ellipse(0,0,s,s*.45,0,0,TAU);c.fill();c.restore()}}}};
+
+/* r14: bats pour off the battlements on each flash of lightning (Dracula, ch. 3: the Count's castle) */
+X.batstream=(W,H,o)=>{const fr=PDWFX.batFrames(),M=W<760,src=M?(o.fromM||o.from):o.from,big=W>900?1:.7;let bats=[],fb=8+R()*6;
+  const burst=()=>{const n=(o.n||16);for(let i=0;i<n;i++){const a=-Math.PI/2+(R()-.5)*2.2;const v=(90+R()*170)*big;
+    bats.push({x:W*src[0]+(R()-.5)*W*.05,y:H*src[1]+(R()-.5)*H*.03,vx:Math.cos(a)*v+(o.drift||-40)*big,vy:Math.sin(a)*v*.6-30,z:.35+R()*.8,ph:R()*TAU,fl:9+R()*6,l:0,d:-i*.06-R()*.25,wx:R()*TAU})}};
+  const on=e=>{if(e.detail&&e.detail.key===o.key)burst()};addEventListener('pdw:flash',on);
+  return{draw(c,dt,t){fb-=dt;if(fb<=0){fb=(o.every||14)*(.8+R()*.6);if(!document.documentElement.classList.contains('pdw-has-live'))burst()}
+    for(const b of bats){b.d+=dt;if(b.d<0)continue;b.l+=dt;b.vy-=8*dt;b.vx+=Math.sin(t*.003+b.wx)*30*dt;b.x+=b.vx*dt*b.z;b.y+=b.vy*dt*b.z+Math.sin(b.l*7+b.ph)*12*dt;
+      const k=Math.min(1,b.l/.3)*(b.l>4?Math.max(0,1-(b.l-4)/1.5):1);const f=fr[Math.floor((b.l*b.fl+b.ph)%fr.length)|0]||fr[0];const s=(16+22*b.z)*big;
+      c.globalAlpha=k*(.55+.45*b.z);c.drawImage(f,b.x-s,b.y-s*.62,s*2,s*1.25)}
+    c.globalAlpha=1;bats=bats.filter(b=>b.d<0||(b.l<5.6&&b.y>-60&&b.x>-80&&b.x<W+80))}}};
+/* gulls wheeling over the island, engraved strokes (Treasure Island) */
+X.gulls=(W,H,o)=>{const M=W<760,cc=M?(o.cM||o.c):o.c,n=Math.round((o.n||7)*(M?.7:1)),big=W>900?1:.7;
+  const g=[...Array(n)].map(()=>({a:R()*TAU,w:(.18+R()*.25)*(R()<.5?1:-1),rx:W*(.06+R()*.16),ry:H*(.025+R()*.06),cx:W*cc[0]+(R()-.5)*W*.12,cy:H*cc[1]+(R()-.5)*H*.08,z:.45+R()*.6,ph:R()*TAU,fl:4+R()*2.5,dr:(R()-.5)*14}));
+  return{draw(c,dt,t){c.lineCap='round';c.lineJoin='round';
+    for(const q of g){q.a+=q.w*dt;q.cx+=q.dr*dt;if(q.cx<-W*.1)q.cx=W*1.05;if(q.cx>W*1.1)q.cx=-W*.05;
+      const x=q.cx+Math.cos(q.a)*q.rx,y=q.cy+Math.sin(q.a)*q.ry,s=(7+9*q.z)*big,f=Math.sin(t*.001*q.fl*TAU/6+q.ph),gl=Math.cos(q.a*2)>.6;const up=gl?.15:f;
+      const bank=Math.cos(q.a)*.35*Math.sign(q.w);
+      c.save();c.translate(x,y);c.rotate(bank);c.strokeStyle=o.ink||'rgba(30,30,32,.82)';c.lineWidth=Math.max(1,1.6*q.z*big);
+      c.beginPath();c.moveTo(-s,-up*s*.55);c.quadraticCurveTo(-s*.45,-s*.35-up*s*.25,0,0);c.quadraticCurveTo(s*.45,-s*.35-up*s*.25,s,-up*s*.55);c.stroke();
+      c.fillStyle=o.belly||'rgba(245,244,238,.85)';c.beginPath();c.ellipse(0,s*.06,s*.18,s*.07,0,0,TAU);c.fill();c.restore()}}}};
 })();
