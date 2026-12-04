@@ -42,7 +42,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .hero-art img{width:100%;height:100%;object-fit:cover;animation:kb 60s ease-in-out infinite alternate}
 @keyframes kb{from{transform:scale(1.03) translate3d(0,0,0)}to{transform:scale(1.13) translate3d(-1.8%,-1.2%,0)}}
 .fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.hero-scrim{position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,7,6,.84) 0%,rgba(8,7,6,.5) 38%,rgba(8,7,6,0) 66%),linear-gradient(0deg,rgba(12,11,10,1) 0%,rgba(12,11,10,0) 28%),radial-gradient(120% 90% at 50% 40%,transparent 55%,rgba(0,0,0,.55) 100%)}
+.hero-scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,7,6,.7),rgba(8,7,6,0) 16%),linear-gradient(90deg,rgba(8,7,6,.84) 0%,rgba(8,7,6,.5) 38%,rgba(8,7,6,0) 66%),linear-gradient(0deg,rgba(12,11,10,1) 0%,rgba(12,11,10,0) 28%),radial-gradient(120% 90% at 50% 40%,transparent 55%,rgba(0,0,0,.55) 100%)}
 .hero-copy{position:relative;z-index:3;padding:120px var(--gut) clamp(60px,10vh,110px);max-width:min(860px,100%)}
 .hero h1{display:flex;flex-direction:column;margin-bottom:26px}
 .hero .wm{font-family:var(--disp);font-size:clamp(13px,1.1vw,16px);letter-spacing:.5em;text-transform:uppercase;color:var(--brass);font-weight:600;margin-bottom:22px}
