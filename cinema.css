@@ -195,8 +195,8 @@ html.pdw-intro-done .hero-copy>*,html.pdw-intro-done .bar{transition:opacity 1.4
 .flood-t{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 8vw;opacity:0;transition:opacity .35s ease}
 .flood.has-t .flood-t{opacity:1}
 .flood.rec .flood-t{opacity:0;transform:scale(1.04);transition:opacity .5s ease,transform .9s ease}
-.flood .ft-k{font-family:var(--disp);font-size:clamp(10px,1vw,13px);letter-spacing:.5em;text-transform:uppercase;color:#b9975b;margin:0 0 2.2vh}
-.flood .ft-h{font-family:var(--disp);font-weight:700;font-size:clamp(34px,6.4vw,104px);line-height:1.02;color:#f1e7cf;margin:0;max-width:14ch}
+.flood .ft-k{font-family:'Cormorant',Georgia,serif;font-style:italic;font-size:clamp(16px,1.5vw,22px);letter-spacing:.04em;color:#c4a56e;margin:0 0 2vh;opacity:.9}
+.flood .ft-h{font-family:var(--disp);font-weight:700;font-size:clamp(40px,7.6vw,124px);line-height:1.02;color:#f1e7cf;margin:0;max-width:14ch}
 .inkwipe{display:none}
 
 /* ===== hover life ===== */
@@ -227,3 +227,151 @@ html.pdw-intro-done .hero-copy>*,html.pdw-intro-done .bar{transition:opacity 1.4
  .flood .ft-h{font-size:clamp(34px,11vw,58px)}
 }
 @media (prefers-reduced-motion: reduce){.flood{display:none}.wick .wk{opacity:1!important;animation:none!important}.split.hand .ch,.split.hand .ch::before{opacity:1!important;color:var(--hc)!important;clip-path:none!important;animation:none!important;background:none!important}.split.hand .ch::after,.split .blot,.split .vine{display:none!important}.hero-art img,.band-art img,.scene .a img,.room-art img,.idea-bg img{animation:none!important}}
+
+/* ===== r13: drawn title hands (hands.js). The mark is laid down, not a font unmasked. ===== */
+.dh{--hc:#f1e7cf}
+.dh .dw{display:inline-block;overflow:visible}
+.dh .dw *{transform-box:fill-box;transform-origin:center}
+.dh-wait{color:transparent!important;text-shadow:none!important}
+.dh-wait *{color:transparent!important;background:none!important;-webkit-text-stroke:0!important}
+.dh-wait *::before,.dh-wait *::after{opacity:0!important}
+.dh:not(.vis) .dw *{animation-play-state:paused!important}
+.dh .l{opacity:0}
+:is(.dh.lit,.plate.on .dh) .l{opacity:1}
+@keyframes dhDraw{to{stroke-dashoffset:0}}
+@keyframes dhOut{to{opacity:0}}
+@keyframes dhFade{to{opacity:var(--o,1)}}
+@keyframes dhStar{0%,100%{opacity:0;transform:scale(.2) rotate(0)}5%{opacity:1;transform:scale(1) rotate(45deg)}12%{opacity:0;transform:scale(.3) rotate(90deg)}}
+@keyframes dhGlowIn{0%{opacity:0}25%{opacity:.95}100%{opacity:.4}}
+@keyframes dhBreath{0%,100%{opacity:.4}50%{opacity:.62}}
+@keyframes dhPop{0%{opacity:0;transform:scale(0)}70%{opacity:1;transform:scale(1.25)}100%{opacity:1;transform:scale(1)}}
+
+/* Oz: red bole, then gold leaf laid in overlapping flakes, burnished and raised */
+.dh-gold .s{fill:none;stroke:#caa04c;stroke-width:7;stroke-dasharray:1;stroke-dashoffset:1}
+.dh-gold .f{fill:#7b3a1d;opacity:0}
+.dh-gold .fk{opacity:0}
+.dh-gold .st{fill:#fff7d6;opacity:0}
+.dh-gold .sheen{opacity:.9}
+:is(.dh-gold.lit,.plate.on .dh-gold) .s{animation:dhDraw .55s var(--d) cubic-bezier(.5,0,.3,1) forwards,dhOut .5s calc(var(--d) + 1.4s) forwards}
+:is(.dh-gold.lit,.plate.on .dh-gold) .f{animation:dhFade .5s calc(var(--d) + .25s) forwards}
+:is(.dh-gold.lit,.plate.on .dh-gold) .fk{animation:dhFlake .55s var(--fd) cubic-bezier(.2,.9,.3,1.15) both}
+:is(.dh-gold.lit,.plate.on .dh-gold) .st{animation:dhStar 5.5s var(--sd) infinite}
+:is(.dh-gold.lit,.plate.on .dh-gold) .sheen{animation:dhSheen 8s var(--sd) ease-in-out infinite}
+@keyframes dhFlake{0%{opacity:0;transform:translate(-50px,-110px) rotate(var(--fr)) scale(1.7)}55%{opacity:1}100%{opacity:1;transform:none}}
+@keyframes dhSheen{0%{transform:translateX(-700px)}28%{transform:translateX(var(--sw))}100%{transform:translateX(var(--sw))}}
+
+/* Wonderland (and the quill): a steel nib draws the hairline, ink floods the stroke wet and pools, then dries */
+.dh-pen .s,.dh-quill .s{fill:none;stroke:var(--hc);stroke-width:8;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;filter:url(#hNib)}
+.dh-pen .f,.dh-quill .f{fill:var(--hc);opacity:0}
+.dh-pen .wet,.dh-quill .wet{fill:#fffaf0;opacity:0;filter:url(#hWet)}
+.dh-pen .pool,.dh-quill .pool{fill:#fffdf6;opacity:0}
+.dh :is(.eb) circle{fill:var(--hc)}.dh .eb{opacity:0}
+:is(.dh-pen.lit,.plate.on .dh-pen,.dh-quill.lit,.plate.on .dh-quill) .s{animation:dhDraw .6s var(--d) cubic-bezier(.45,.05,.4,1) forwards,dhHair 1s calc(var(--d) + 1.1s) forwards}
+:is(.dh-pen.lit,.plate.on .dh-pen,.dh-quill.lit,.plate.on .dh-quill) .wet{animation:dhWet 1.9s calc(var(--d) + .35s) both}
+:is(.dh-pen.lit,.plate.on .dh-pen,.dh-quill.lit,.plate.on .dh-quill) .f{animation:dhFill .9s calc(var(--d) + .4s) both}
+:is(.dh-pen.lit,.plate.on .dh-pen,.dh-quill.lit,.plate.on .dh-quill) .pool{animation:dhPool 2.4s calc(var(--d) + .45s) ease-out both}
+:is(.dh-pen.lit,.plate.on .dh-pen,.dh-quill.lit,.plate.on .dh-quill) .eb{animation:dhBlot 1s var(--d) cubic-bezier(.2,1.5,.4,1) both}
+@keyframes dhPool{0%{opacity:0;transform:scale(.3)}25%{opacity:.75;transform:scale(1)}100%{opacity:.28;transform:scale(1.05)}}
+@keyframes dhHair{to{stroke-width:2.5;opacity:.8}}
+@keyframes dhWet{0%{opacity:0}22%{opacity:.5}100%{opacity:0}}
+@keyframes dhFill{0%{opacity:0}100%{opacity:1}}
+@keyframes dhBlot{0%{opacity:0;transform:scale(0)}45%{opacity:1;transform:scale(1.6)}100%{opacity:.92;transform:scale(1)}}
+
+/* Baker Street: letters catch the gas, flicker, glow, with a sooty edge */
+.dh-gas .f{fill:#f6e5ba}
+.dh-gas .gw{fill:#ffae45;filter:url(#hGlow);opacity:0}
+.dh-gas .so{fill:none;stroke:#090604;stroke-width:30;filter:url(#hSoot);opacity:0}
+:is(.dh-gas.lit,.plate.on .dh-gas) .l{animation:dhFlick 1.7s var(--d) both}
+:is(.dh-gas.lit,.plate.on .dh-gas) .gw{animation:dhGlowIn 1.7s var(--d) both,dhBreath 3.6s calc(var(--d) + 1.7s) ease-in-out infinite}
+:is(.dh-gas.lit,.plate.on .dh-gas) .so{--o:.6;animation:dhFade .9s calc(var(--d) + .5s) forwards}
+@keyframes dhFlick{0%{opacity:0}7%{opacity:.75}11%{opacity:.08}19%{opacity:.9}25%{opacity:.25}36%,100%{opacity:1}}
+
+/* Miskatonic: a chisel scores each letter into the stone; dust falls from the cut */
+.dh-stone .f{fill:url(#hStone);opacity:0}
+.dh-stone .s{fill:none;stroke:#f2f7ec;stroke-width:6;stroke-dasharray:1;stroke-dashoffset:1}
+.dh-stone .du{fill:#d4dacd;opacity:0}
+:is(.dh-stone.lit,.plate.on .dh-stone) .s{animation:dhDraw .75s var(--d) cubic-bezier(.55,0,.35,1) forwards,dhOut .7s calc(var(--d) + .95s) forwards}
+:is(.dh-stone.lit,.plate.on .dh-stone) .f{animation:dhFade .5s calc(var(--d) + .5s) forwards}
+:is(.dh-stone.lit,.plate.on .dh-stone) .du{animation:dhDust 1.5s calc(var(--d) + .3s + var(--dd)) cubic-bezier(.5,0,.9,.6) both}
+@keyframes dhDust{0%{opacity:0;transform:none}8%{opacity:.95}100%{opacity:0;transform:translate(var(--dx),260px)}}
+
+/* Carpathians: blackletter caught by a passing moon */
+.dh-moon .f{fill:#d9e1ea}
+.dh-moon .gw{fill:#9fbcff;filter:url(#hGlow);opacity:0}
+:is(.dh-moon.lit,.plate.on .dh-moon) .l{animation:dhMoon 1.6s var(--d) ease-out both}
+:is(.dh-moon.lit,.plate.on .dh-moon) .f{animation:dhMoonF 2.4s var(--d) ease-out both}
+:is(.dh-moon.lit,.plate.on .dh-moon) .gw{animation:dhGlowIn 2.4s var(--d) both}
+@keyframes dhMoon{0%{opacity:0}35%{opacity:1}100%{opacity:1}}
+@keyframes dhMoonF{0%{fill:#ffffff}100%{fill:#c8d1dc}}
+
+/* Nautilus: letters surface through a waterline and shed drops */
+.dh-tide .f{fill:#d8ebe6}
+.dh-tide .dr{fill:#c4e3de;opacity:0}
+.dh-tide .wave{fill:none;stroke:#d5f0ea;stroke-width:6;opacity:0}
+:is(.dh-tide.lit,.plate.on .dh-tide) .l{animation:dhRise 1.5s var(--d) cubic-bezier(.2,.7,.2,1) both}
+:is(.dh-tide.lit,.plate.on .dh-tide) .dr{animation:dhDrip 1.6s calc(var(--d) + 1s) cubic-bezier(.6,0,1,.6) both}
+:is(.dh-tide.lit,.plate.on .dh-tide) .wave{animation:dhWave 2.2s var(--wd) ease-out both}
+@keyframes dhRise{0%{opacity:0;transform:translateY(200px)}55%{opacity:1}100%{opacity:1;transform:none}}
+@keyframes dhDrip{0%{opacity:.95;transform:none}100%{opacity:0;transform:translateY(300px) scaleY(1.7)}}
+@keyframes dhWave{0%{opacity:0;transform:translateY(120px)}15%{opacity:.85}100%{opacity:0;transform:translateY(-760px)}}
+
+/* Olympus (and the engraved pages): the burin cuts a bright line, the hatching follows it, a burr of plate tone stays */
+.dh-burin .pt{fill:#120c04;filter:url(#hSoot);opacity:0}
+.dh-burin .f{fill:#5c4518}
+.dh-burin .h{fill:url(#hHatch)}
+.dh-burin .eng{opacity:0}
+.dh-burin .s{fill:none;stroke:#fff3c9;stroke-width:6;stroke-dasharray:1;stroke-dashoffset:1}
+:is(.dh-burin.lit,.plate.on .dh-burin) .s{animation:dhDraw .55s var(--d) linear forwards,dhBurr 1.4s calc(var(--d) + .55s) forwards}
+:is(.dh-burin.lit,.plate.on .dh-burin) .eng{animation:dhEng 1s calc(var(--d) + .25s) cubic-bezier(.6,0,.3,1) both}
+:is(.dh-burin.lit,.plate.on .dh-burin) .pt{--o:.55;animation:dhFade 1.2s calc(var(--d) + .6s) forwards}
+@keyframes dhBurr{to{stroke:#2a1c07;stroke-width:3;opacity:.8}}
+@keyframes dhEng{0%{opacity:1;clip-path:inset(0 100% 0 0)}100%{opacity:1;clip-path:inset(0 0 0 0)}}
+
+/* Camelot: a red and gold illuminated capital, the word in a scribe's hand, a vine grown under the line */
+.dh-illum .f{fill:#efe2c2;opacity:0}
+.dh-illum .s{fill:none;stroke:#efe2c2;stroke-width:6;stroke-dasharray:1;stroke-dashoffset:1}
+.dh-illum .cf{fill:url(#hRed);opacity:0}
+.dh-illum .cs{fill:none;stroke:#e6c467;stroke-width:18;stroke-dasharray:1;stroke-dashoffset:1}
+.dh-illum .vn{fill:none;stroke:#7d9a44;stroke-width:13;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1}
+.dh-illum .lv{fill:#6c8c38;opacity:0}.dh-illum .bry{fill:#dcb54b;opacity:0}
+:is(.dh-illum.lit,.plate.on .dh-illum) .cs{animation:dhDraw 1.2s var(--d) cubic-bezier(.4,0,.2,1) forwards}
+:is(.dh-illum.lit,.plate.on .dh-illum) .cf{animation:dhFade .9s calc(var(--d) + .55s) forwards}
+:is(.dh-illum.lit,.plate.on .dh-illum) .s{animation:dhDraw .5s var(--d) ease-in-out forwards,dhOut .6s calc(var(--d) + 1s) forwards}
+:is(.dh-illum.lit,.plate.on .dh-illum) .f{animation:dhFade .6s calc(var(--d) + .35s) forwards}
+:is(.dh-illum.lit,.plate.on .dh-illum) .vn{animation:dhDraw 1.8s var(--ld) cubic-bezier(.4,0,.2,1) forwards}
+:is(.dh-illum.lit,.plate.on .dh-illum) :is(.lv,.bry){animation:dhPop .6s var(--ld) both}
+
+/* Hispaniola: rope-stencilled letters slapped down with a little spray */
+.dh-rope .f{fill:url(#hRope)}
+.dh-rope .sh{fill:#000;opacity:.45;transform:translate(10px,14px)}
+.dh-rope .s{fill:none;stroke:#2a1a0a;stroke-width:6}
+.dh-rope .sp{fill:#b78c4f;opacity:0}
+:is(.dh-rope.lit,.plate.on .dh-rope) .l{animation:dhSlap .5s var(--d) cubic-bezier(.3,1.6,.5,1) both}
+:is(.dh-rope.lit,.plate.on .dh-rope) .sp{animation:dhPop .7s calc(var(--d) + .1s) both}
+@keyframes dhSlap{0%{opacity:0;transform:translateY(-60px) scale(1.06)}100%{opacity:1;transform:none}}
+
+/* Neverland: Tink's light runs the line and the letters are dusted in behind her */
+.dh-fairy .f{fill:#fff3cc;stroke:#fff3cc;stroke-width:7}
+.dh-fairy .gw{fill:#ffd36a;stroke:#ffcf5a;stroke-width:40;filter:url(#hGlow);opacity:0}
+.dh-fairy .st{fill:#fffbe9;opacity:0}
+.dh-fairy .tk{fill:url(#hFairy);opacity:0}
+:is(.dh-fairy.lit,.plate.on .dh-fairy) .l{animation:dhFairy 1.2s var(--d) ease-out both}
+:is(.dh-fairy.lit,.plate.on .dh-fairy) .gw{animation:dhGlowIn 1.4s var(--d) both,dhBreath 4s calc(var(--d) + 1.4s) ease-in-out infinite}
+:is(.dh-fairy.lit,.plate.on .dh-fairy) .st{animation:dhStar 4.2s var(--sd) infinite}
+:is(.dh-fairy.lit,.plate.on .dh-fairy) .tk{animation:dhTink var(--tdur) var(--td) linear both}
+@keyframes dhFairy{0%{opacity:0;transform:translateY(-50px)}45%{opacity:1}100%{opacity:1;transform:none}}
+@keyframes dhTink{0%{opacity:0;transform:translateX(0)}12%{opacity:1}88%{opacity:1}100%{opacity:0;transform:translateX(var(--tw))}}
+
+@media (prefers-reduced-motion: reduce){
+  .dh .l,.dh .l *,.dh .dw *{animation:none!important}
+  .dh .l{opacity:1!important}
+  .dh :is(.s,.wet,.du,.dr,.sp,.st,.tk,.wave,.so){display:none!important}
+  .dh :is(.f,.fk,.cf,.eng,.lv,.bry,.gw,.bl,.pt){opacity:1!important;clip-path:none!important}
+  .dh-illum .cs,.dh-illum .vn{stroke-dashoffset:0!important}
+}
+
+/* r13: credits. The author keeps its own line; the work reads at a comfortable size, close to paper. */
+.plate cite{font-size:clamp(17px,1.25vw,19px);line-height:1.5;color:rgba(241,231,207,.84);text-shadow:0 1px 10px rgba(8,6,4,.85),0 0 22px rgba(8,6,4,.6)}
+.plate cite b,.plate cite b.wk,.wick .plate cite b.wk,.plate cite.wick b.wk{display:block;font-size:12.5px;letter-spacing:.22em;color:#e9d9b3;margin-bottom:5px}
+.plate cite.wick > .wk{display:inline}
+@media (max-width:700px){.plate cite{font-size:16.5px}}

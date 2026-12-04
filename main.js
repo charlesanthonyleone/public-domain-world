@@ -77,7 +77,7 @@ const BATS=[];
   const warm=(AV.warm&&AV.warm.length>=2)?AV.warm:null;
   let booted=false;
   const bootBats=()=>{if(booted)return;booted=true;if(false&&warm)load(warm,ims=>{if(ims.length>=2){BATS.push(...ims);rebuildFx()}});
-    else load(['bat-1.png','bat-2.png','bat-3.png'],ims=>{if(ims.length>=2){BATS.push(...ims);rebuildFx()}})};
+    else load(['bat-1.webp','bat-2.webp','bat-3.webp'],ims=>{if(ims.length>=2){BATS.push(...ims);rebuildFx()}})};
   window.PDWbootBats=bootBats;
   if(document.querySelector('[data-fx="dracula"],[data-band="dracula"]')) bootBats()}
 const moonCache={};
@@ -159,7 +159,7 @@ if(PAGE==='worlds'){
   const scenes=[],plates=[];let SW=innerWidth,SH=innerHeight,UNIT=SH*1.7;
   const SHORT={oz:'Oz',miskatonic:'Miskatonic',wonderland:'Wonderland',baker_street:'Baker Street',carpathians:'Carpathians',nautilus:'Nautilus',olympus:'Olympus',camelot:'Camelot',hispaniola:'Hispaniola',neverland:'Neverland'};
   PLATES.forEach((p,i)=>{const r=realm(p.realm);
-    const s=document.createElement('div');s.className='scene';const misk=p.art==='lovecraft';{const FY={sherlock:20,wonderland:12,camelot:12,'treasure-island':8,neverland:10,oz:4,dracula:4,olympus:6,verne:6,lovecraft:8}[p.art];if(FY){s.dataset.fy=FY;s.style.setProperty('--fy',FY)}}if(misk)s.classList.add('misk');s.innerHTML=`<div class="a">${misk?'<div class="tilt">':''}<img alt="${esc(ALT[p.art]||'')}" decoding="async">${misk?'</div>':''}</div><canvas aria-hidden="true"></canvas>`;scenesEl.appendChild(s);
+    const s=document.createElement('div');s.className='scene';const misk=p.art==='lovecraft';{const FY={sherlock:20,wonderland:12,camelot:12,'treasure-island':8,neverland:10,oz:4,dracula:4,olympus:6,verne:6,lovecraft:31}[p.art];if(FY){s.dataset.fy=FY;s.style.setProperty('--fy',FY)}}if(misk)s.classList.add('misk');s.innerHTML=`<div class="a">${misk?'<div class="tilt">':''}<img alt="${esc(ALT[p.art]||'')}" decoding="async">${misk?'</div>':''}</div><canvas aria-hidden="true"></canvas>`;scenesEl.appendChild(s);
     const w=WAVE[p.art];if(w){const wv=document.createElement('div');wv.className='wv';wv.setAttribute('aria-hidden','true');wv.innerHTML='<img alt="">';const m=`linear-gradient(180deg,transparent ${w.from*100-4}%,#000 ${w.from*100+9}%)`;wv.style.webkitMaskImage=wv.style.maskImage=m;($('.tilt',s)||$('.a',s)).appendChild(wv)}
     scenes.push({el:s,art:$('.a',s),img:$('.a img',s),wv:$('.wv',s),cv:$('canvas',s),loaded:false,L:null,r:i===0?1:0,wave:w,key:p.art});
     const el=document.createElement('article');el.className='plate plate-'+p.art;el.setAttribute('aria-label',`Plate ${p.numeral}: ${r.name}`);
@@ -175,7 +175,7 @@ if(PAGE==='worlds'){
     if(!veil.p)veil.p=[...Array(9)].map(()=>({x:Math.random(),y:Math.random(),s:.8+Math.random()*.9,v:(.012+Math.random()*.02)*(Math.random()<.5?1:-1)}));
     scenes.forEach((s,i)=>{if(s.loaded){applyArt(s.img,PLATES[i].art);if(s.wv)applyArt(s.wv.firstChild,PLATES[i].art)}})}
   const ensureFx=i=>{const s=scenes[i];if(!s.L&&FX[s.key])s.L=layer(s.cv,fxDefs(s.key,s.img,stage))};
-  let archE=-1;const J0={tgt:null,shown:0};
+  let archE=-1,batsAsked=false;const J0={tgt:null,shown:0};
   function archPath(e){const cx=SW/2,hw=lerp(Math.min(SW,SH)*.11,Math.max(SW*.56,SH*.4),e),ys=lerp(SH*.6,-SH*.08,e),b=SH+4;return{cx,hw,ys,d:`M${cx-hw} ${b}L${cx-hw} ${ys}A${hw} ${hw} 0 0 1 ${cx+hw} ${ys}L${cx+hw} ${b}Z`}}
   function applyReveal(i,r,type){const s=scenes[i].el,LV=scenes[i].live;
     if(type==='ink'){if(LV&&LV.gl&&i>0){s.style.webkitMaskImage=s.style.maskImage='none';s.style.clipPath='none';
@@ -211,9 +211,9 @@ if(PAGE==='worlds'){
   let activeNow=0;
   stage.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowDown'||e.key==='PageDown'){e.preventDefault();go(Math.min(N-1,activeNow+1))}else if(e.key==='ArrowLeft'||e.key==='ArrowUp'||e.key==='PageUp'){e.preventDefault();go(Math.max(0,activeNow-1))}});
   function update(t,dt,force){const top=track.getBoundingClientRect().top;if(!(top<SH&&top+track.offsetHeight>0)&&!force)return;
-    const p=clamp(-top/UNIT,0,N-1+.85+SH/UNIT),near=Math.round(p);for(let k=0;k<=(p>0.35?2:1);k++)loadScene(clamp(near+k,0,N-1));
+    const p=clamp(-top/UNIT,0,N-1+.85+SH/UNIT),near=Math.round(p);if(!batsAsked&&window.PDWbootBats&&(scenes.findIndex(s=>s.key==='dracula')+1||99)-2.4<p){batsAsked=true;window.PDWbootBats()}for(let k=0;k<=(p>0.35?2:1);k++)loadScene(clamp(near+k,0,N-1));
     let trans=0;archE=-1;const FLD=!!(window.PDWC&&PDWC.flood&&!reduce);
-    if(FLD){const tg=clamp(Math.floor(p+.62),0,N-1);if(J0.tgt==null){J0.tgt=J0.shown=tg}else if(tg!==J0.tgt){J0.tgt=tg;const P0=PLATES[tg];
+    if(FLD){const tg=clamp(Math.floor(p+.62),0,N-1);for(const k of [tg,tg+1,tg-1])if(plates[k]&&!plates[k].dataset.near)plates[k].dataset.near=1;if(J0.tgt==null){J0.tgt=J0.shown=tg}else if(tg!==J0.tgt){J0.tgt=tg;const P0=PLATES[tg];
       PDWC.flood({mode:PDWC.MOBILE?1:(tg>J0.shown?1:1),title:realm(P0.realm).name,kicker:'Plate '+P0.numeral,hand:PDWC.HAND[P0.art],onCover:()=>{J0.shown=J0.tgt}})}}
     for(let i=0;i<N;i++){const s=scenes[i],r=i===0?1:FLD?(i<=J0.shown?1:0):clamp((p-(i-.6))/.6);s.r=r;applyReveal(i,r,FLD?'iris':TRANS[i]);
       const next=i<N-1?scenes[i+1].r:0,covered=next>=1,act=r>0&&!covered;if(s.live)s.live.active=FLD?(i===J0.shown||i===J0.tgt||(i===J0.tgt+1&&p>i-.9)):((p>i-1.05)&&!covered);
@@ -230,8 +230,6 @@ if(PAGE==='worlds'){
       if(trans>.01&&!reduce){for(const q of veil.p){q.x+=q.v*dt;if(q.x>1.3)q.x=-.4;if(q.x<-.5)q.x=1.3;const w=veil.W*q.s*1.1;c.globalAlpha=trans*.5;c.drawImage(veil.sprite,q.x*veil.W-w*.2,q.y*veil.H-w*.25,w,w*.5)}c.globalAlpha=1}
       if(archE>=0)drawMasonry(c,archE)}}
   size();loadScene(0);loadScene(1);
-  {const d=scenes.find(s=>s.key==='dracula');
-    if(d&&window.PDWbootBats){const o=new IntersectionObserver(es=>{if(es[0].isIntersecting){o.disconnect();window.PDWbootBats()}},{rootMargin:'900px 0px'});o.observe(d.el)}}
   J={size,update,track,go,UNIT:()=>UNIT};
   window.__pdw={scrollToPlate:i=>scrollTo(0,track.offsetTop+(i+.35)*UNIT),UNIT:()=>UNIT,track,scenes};
 }

@@ -14,7 +14,7 @@ const $=(s,r=D)=>r.querySelector(s),$$=(s,r=D)=>[...r.querySelectorAll(s)];
 const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
 const eo=t=>1-Math.pow(1-clamp(t),3),eio=t=>{t=clamp(t);return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2};
 const now=()=>performance.now();
-const lerp=(a,b,k)=>a+(b-a)*k;
+const lerp=(a,b,k)=>a+(b-a)*k,smoothstep=(a,b,x)=>{const k=Math.min(1,Math.max(0,(x-a)/(b-a)));return k*k*(3-2*k)};
 /* scroll velocity, springy: the camera leans into a fast thumb */
 const SV={v:0,y:scrollY,t:now()};
 addEventListener('scroll',()=>{const tn=now(),dy=scrollY-SV.y,dt=Math.max(8,tn-SV.t);SV.raw=clamp(dy/dt*.9,-1.6,1.6);SV.y=scrollY;SV.t=tn},{passive:true});
@@ -50,12 +50,13 @@ const WORLD={
  wonderland:{par:.03,grade:[.98,.98,1.03,.95],
    fog:{c:[.9,.88,.96],d:.18,b:[.55,1],far:.7,s:.01},fx:{vert:.04},
    lights:[{p:[.24,.21],r:.035,fl:.25,c:[1,.84,.58],i:.6,br:.3},{p:[.355,.27],r:.024,fl:.25,c:[1,.84,.58],i:.55,br:.3},{p:[.497,.27],r:.03,fl:.25,c:[1,.84,.58],i:.6,br:.3},{p:[.61,.3],r:.024,fl:.25,c:[1,.84,.58],i:.55,br:.3},{p:[.735,.68],r:.035,fl:.05,c:[1,.96,.78],i:.45}],
-   sway:[{r:[.19,0,.3,.27],a:.004,f:2,s:.7,pv:-1},{r:[.44,0,.55,.33],a:.004,f:2,s:.6,pv:-1},{r:[.65,0,.77,.31],a:.004,f:2,s:.75,pv:-1},{r:[.82,0,1,.96],a:.004,f:4,s:.5,pv:-1}]},
+   sway:[{r:[.19,0,.3,.27],a:.006,f:2,s:.7,pv:-1},{r:[.32,0,.39,.33],a:.005,f:2,s:.95,pv:-1},{r:[.44,0,.55,.33],a:.006,f:2,s:.6,pv:-1},{r:[.58,0,.64,.34],a:.005,f:2,s:1.1,pv:-1},{r:[.65,0,.77,.31],a:.006,f:2,s:.75,pv:-1},{r:[.82,0,1,.96],a:.005,f:4,s:.5,pv:-1}],
+   zm:{c:[.728,.72],r:.2}},
  sherlock:{par:.034,grade:[1,.96,.86,.95],
    sky:{th:.1,w:.004,s:.025,sh:.1},fog:{c:[.86,.78,.56],d:.75,b:[.3,.95],far:1.1,s:.02},
    water:[{r:[.3,.69,1,1],a:.0016,f:95,s:1.6,h:0}],rr:1,puff:{p:[.552,.548],r:.03,per:4.2},mover:'cab',
    lights:[{p:[.365,.235],r:.05,fl:.4,c:WARM,i:.75,br:.35,rf:.55,gy:.74},{p:[.405,.44],r:.026,fl:.4,c:WARM,i:.55,br:.3,rf:.4,gy:.62},{p:[.42,.505],r:.016,fl:.35,c:WARM,i:.5,br:.3,rf:.3,gy:.6},{p:[.722,.455],r:.022,fl:.55,c:WARM,i:.7,br:.2,rf:.45,gy:.78},{p:[.77,.447],r:.019,fl:.55,c:WARM,i:.65,br:.2,rf:.4,gy:.78}]},
- lovecraft:{par:.032,grade:[.84,.94,.9,.85],
+ lovecraft:{par:.032,tallFog:.34,grade:[.84,.94,.9,.85],
    sky:{th:.15,w:.011,s:.055,sh:.32},fog:{c:[.5,.6,.56],d:.7,b:[.6,.8],far:.5,s:.03},
    water:[{r:[0,.64,.44,.86],a:.0045,f:34,s:.75,h:.005},{r:[.25,.84,.6,1],a:.0018,f:70,s:.9,h:.0012}],
    bob:[{r:[.145,.585,.205,.665],a:.003,rot:.02,s:.9,g:0},{r:[.15,.83,.305,.9],a:.0012,rot:.008,s:.6,g:0}],smoke:{r:[.08,.42,.2,.62],a:.007},
@@ -74,8 +75,9 @@ const WORLD={
  olympus:{par:.034,grade:[1.05,1.01,.92,1.05],
    sky:{th:.5,w:.008,s:.03,sh:.16},fog:{c:[1,.97,.9],d:.42,b:[.6,1],far:.5,s:.026},
    water:[{r:[.1,.74,.38,.92],a:.002,f:80,s:1,h:0}],
-   sway:[{r:[.46,.33,.49,.42],a:.0012,f:3,s:.5,pv:1},{r:[.49,.33,.52,.42],a:.0012,f:3,s:.43,pv:1}],
-   lights:[{p:[.43,.12],r:.13,fl:.06,c:[1,.92,.72],i:.35,br:.3}],rays:{p:[.43,.1],s:.65,c:[1,.92,.74]},sweep:1,flash:{every:[11,17],p:[.66,.22],warm:1,kind:'bloom',a:.7}},
+   sway:[{r:[.39,.5,.418,.6],a:.0018,f:3,s:.5,pv:1},{r:[.433,.5,.46,.6],a:.0018,f:3,s:.43,pv:1},{r:[.645,.42,.69,.64],a:.0036,f:2.2,s:.62,pv:1},{r:[.66,.36,.698,.46],a:.0018,f:3,s:.9,pv:1}],
+   gest:{pv:[.646,.33],r:.3,ca:2.18,hw:.5,sf:.32,rest:.2},
+   lights:[{p:[.43,.12],r:.13,fl:.06,c:[1,.92,.72],i:.35,br:.3}],rays:{p:[.43,.1],s:.65,c:[1,.92,.74]},sweep:1,flash:{every:[9,14],p:[.602,.124],warm:1,kind:'bloom',a:.95}},
  camelot:{par:.032,grade:[1,.98,.92,1],
    sky:{th:.1,w:.005,s:.03,sh:.15},fog:{c:[.92,.9,.82],d:.6,b:[.3,.63],far:.55,s:.018},
    water:[{r:[0,.6,1,1],a:.0018,f:80,s:1,h:.0008}],ring:[.548,.805,.008],
@@ -96,25 +98,25 @@ const WORLD={
  paper:{par:.028,grade:[1,1,1,1]},
  portrait:{par:.05,grade:[1.02,1,.96,1],lights:[{p:[.12,.08],r:.35,fl:.3,c:[1,.82,.55],i:.22,br:.4}]}
 };
-TALL.wonderland=[.46,.3156];TALL.lovecraft=[.44,.3156];
-const HAND={oz:'gold',wonderland:'pen',sherlock:'gas',lovecraft:'stone',dracula:'moon',verne:'tide',olympus:'burin',camelot:'illum','treasure-island':'rope',neverland:'fairy','hero-stitched-world':'pen','atlas-base':'burin'};
+TALL.wonderland=[.46,.3156];TALL.lovecraft=[.28,.3156];
+const HAND={oz:'gold',wonderland:'pen',sherlock:'gas',lovecraft:'stone',dracula:'moon',verne:'tide',olympus:'burin',camelot:'illum','treasure-island':'rope',neverland:'fairy','hero-stitched-world':'quill','atlas-base':'burin'};
 
 function resolve(key,tall){const src=WORLD[key]||WORLD.paper,m=tall&&TALL[key];
-  if(!tall)return src;if(!m)return Object.assign({},src,{lights:null,sway:null,bob:null,water:null,smoke:null,under:null,ring:null,cyc:null,rays:null,door:null,puff:null,foam:null,road:null,mover:null});
+  if(!tall)return src;if(!m)return Object.assign({},src,{lights:null,sway:null,bob:null,water:null,smoke:null,under:null,ring:null,cyc:null,rays:null,door:null,puff:null,foam:null,road:null,mover:null,gest:null,zm:null});
   const X=x=>(x-m[0])/m[1],R=r=>[X(r[0]),r[1],X(r[2]),r[3]];
   const o=JSON.parse(JSON.stringify(src));
   ['water','sway','bob'].forEach(k=>{if(o[k])o[k]=o[k].filter(v=>!v.w).map(v=>Object.assign(v,{r:R(v.r)}))});
   if(o.lights)o.lights=o.lights.filter(v=>!v.w).map(v=>Object.assign(v,{p:[X(v.p[0]),v.p[1]],r:v.r/m[1]}));
   if(o.smoke)o.smoke.r=R(o.smoke.r);if(o.under)o.under.r=R(o.under.r);if(o.ring)o.ring=[X(o.ring[0]),o.ring[1],o.ring[2]];
   if(o.cyc)o.cyc.x=X(o.cyc.x);if(o.rays)o.rays.p=[X(o.rays.p[0]),o.rays.p[1]];
-  if(o.door){o.door.gap=R(o.door.gap);o.door.carve=R(o.door.carve)}if(o.puff)o.puff.p=[X(o.puff.p[0]),o.puff.p[1]];if(o.foam)o.foam=R(o.foam);if(o.flash)o.flash.p=[X(o.flash.p[0]),o.flash.p[1]];o.tallMap=m;
+  if(o.door){o.door.gap=R(o.door.gap);o.door.carve=R(o.door.carve)}if(o.puff)o.puff.p=[X(o.puff.p[0]),o.puff.p[1]];if(o.foam)o.foam=R(o.foam);if(o.flash)o.flash.p=[X(o.flash.p[0]),o.flash.p[1]];if(o.gest)o.gest.pv=[X(o.gest.pv[0]),o.gest.pv[1]];if(o.zm)o.zm.c=[X(o.zm.c[0]),o.zm.c[1]];o.tallMap=m;if(o.tallFog&&o.fog)o.fog.d=o.tallFog;
   return o}
 
 /* ---------------- shader ---------------- */
 const VS='attribute vec2 a;varying vec2 v;void main(){v=vec2(a.x*.5+.5,.5-a.y*.5);gl_Position=vec4(a,0.,1.);}';
 function FS(c){const n=a=>a?a.length:0,f=c.fx||{};
  const def=[['NW',n(c.water)],['NS',n(c.sway)],['NB',n(c.bob)],['NL',n(c.lights)],['RAYS',c.rays?1:0],['FOG',c.fog?1:0],['SKY',c.sky?1:0],
-  ['STARS',f.stars?1:0],['SHIM',f.shim?1:0],['VERT',f.vert?1:0],['CAUS',f.caus?1:0],['CYC',c.cyc?1:0],['UNDER',c.under?1:0],['SMOKE',c.smoke?1:0],['RING',c.ring?1:0],['DUSK',c.dusk?1:0],['DOOR',c.door?1:0],['ROAD',c.road?1:0],['PUFF',c.puff?1:0],['RR',c.rr?1:0],['FOAM',c.foam?1:0],['OCT',MOBILE?3:4]];
+  ['STARS',f.stars?1:0],['SHIM',f.shim?1:0],['VERT',f.vert?1:0],['CAUS',f.caus?1:0],['CYC',c.cyc?1:0],['UNDER',c.under?1:0],['SMOKE',c.smoke?1:0],['RING',c.ring?1:0],['DUSK',c.dusk?1:0],['DOOR',c.door?1:0],['ROAD',c.road?1:0],['PUFF',c.puff?1:0],['RR',c.rr?1:0],['FOAM',c.foam?1:0],['GEST',c.gest?1:0],['ZM',c.zm?1:0],['OCT',MOBILE?3:4]];
  return `#ifdef GL_FRAGMENT_PRECISION_HIGH
 precision highp float;
 #else
@@ -135,7 +137,7 @@ uniform vec4 uBo[NB],uBP[NB];
 #if NL>0
 uniform vec4 uL[NL],uLC[NL];
 #endif
-uniform vec4 uRy,uRyC,uF,uFP,uSk,uFx,uU,uRg,uG,uSm,uFl,uT0,uT1,uTs,uM,uMC,uDr,uDq,uRd,uPf,uFo;
+uniform vec4 uRy,uRyC,uF,uFP,uSk,uFx,uU,uRg,uG,uSm,uFl,uT0,uT1,uTs,uM,uMC,uDr,uDq,uRd,uPf,uFo,uGs,uGa,uZm,uZc;
 #if NL>0
 uniform vec4 uLR[NL];
 #endif
@@ -157,7 +159,7 @@ void main(){
  vec2 off=uC.xy*par;float d=texture2D(uD,p).r;vec2 p1=p+off*(d-.5);d=texture2D(uD,p1).r;p=p+off*(d-.5);
 #if NS>0
  for(int i=0;i<NS;i++){vec4 r=uS[i],s=uSP[i];float w=rm(p,r);float k=s.w>.5?clamp((r.w-p.y)/(r.w-r.y),0.,1.):(s.w<-.5?clamp((p.y-r.y)/(r.w-r.y),0.,1.):1.);
-  p.x+=w*k*s.x*(sin(t*s.z+p.y*s.y+p.x*3.)+.5*sin(t*s.z*1.73+p.x*s.y*.7+1.3));}
+  p.x+=w*k*s.x*(1.+uZm.z)*(sin(t*s.z*(1.+uZm.z*.6)+p.y*s.y+p.x*3.)+.5*sin(t*s.z*1.73+p.x*s.y*.7+1.3));}
 #endif
 #if NB>0
  for(int i=0;i<NB;i++){vec4 r=uBo[i],s=uBP[i];float ph=t*s.z+float(i)*1.7;float w=rm(p,r);if(s.w>0.)w*=smoothstep(s.w-.08,s.w+.04,d);
@@ -165,6 +167,15 @@ void main(){
   p=mix(p,c+vec2(qa.x/ia,qa.y)+vec2(0.,cos(ph*1.1)*s.x),w);}
 #endif
  float wat=0.,rgw=0.;
+#if GEST
+ {vec2 q=(p-uGs.xy)*vec2(ia,1.);float rr=length(q);float an=atan(-q.y,q.x);
+  float m=(1.-smoothstep(uGa.y,uGa.y+uGa.z,abs(an-uGa.x)))*(1.-smoothstep(uGs.w*.8,uGs.w,rr));
+  float a=uGs.z*m,cs=cos(a),sn=sin(a);vec2 u2=vec2(q.x,-q.y);u2=vec2(u2.x*cs-u2.y*sn,u2.x*sn+u2.y*cs);p=uGs.xy+vec2(u2.x/ia,-u2.y);}
+#endif
+#if ZM
+ {vec2 vp=vec2(.5,.4);p=vp+(p-vp)*vec2(1.-uZm.y*.35,1.+uZm.y);
+  vec2 q=(p-uZc.xy)*vec2(ia,1.);float m=exp(-dot(q,q)/(uZc.z*uZc.z*.35));p=uZc.xy+(p-uZc.xy)/mix(1.,uZm.x,m);}
+#endif
 #if NW>0
  for(int i=0;i<NW;i++){vec4 r=uW[i],s=uWP[i];float w=rm(p,r);if(w>0.){wat=max(wat,w);
   float pr=mix(.45,1.4,clamp((p.y-r.y)/(r.w-r.y),0.,1.));
@@ -281,11 +292,12 @@ void main(){
   if(uMC.w>.5){vec2 q2=q-vec2(uM.z*2.2,0.);float r2=length(q2)/uM.z;hl+=exp(-r2*r2*1.4)+exp(-r2*1.8)*.3;}
   vec3 Lc=uMC.rgb*hl*uM.w;c=1.-(1.-c)*(1.-clamp(Lc,0.,1.));}
 #if ROAD
- {vec2 rp=vec2(uRd.z+p.x*uRd.w,p.y);vec4 rr=texture2D(uR,rp);float on=step(rr.g,uRd.x)*rr.r;float head=exp(-pow((rr.g-uRd.x)*28.,2.))*rr.r*step(uRd.x,1.02);
-  vec3 Lc=vec3(1.,.78,.42)*(on*.22+head*.95)*uRd.y;c=1.-(1.-c)*(1.-clamp(Lc,0.,1.));}
+ {vec2 rp=vec2(uRd.z+p.x*uRd.w,p.y);vec4 rr=texture2D(uR,rp);float on=step(rr.g,uRd.x)*rr.r;float head=exp(-pow((rr.g-uRd.x)*18.,2.))*rr.r*step(uRd.x,1.02);
+  vec3 Lc=vec3(1.,.78,.42)*(on*.5+head*1.7)*uRd.y;c=1.-(1.-c)*(1.-clamp(Lc,0.,1.));}
 #endif
  if(uFl.x>0.){vec2 q=(p-uFl.yz)*vec2(ia,1.);float fall=exp(-dot(q,q)*1.3);vec3 fc=mix(vec3(.82,.88,1.),vec3(1.,.8,.48),uFl.w);
-  c+=fc*uFl.x*(.22+.78*fall)*(.3+lum)*(1.-d*.5);}
+  c+=fc*uFl.x*(.22+.78*fall)*(.3+lum)*(1.-d*.5);
+  c+=fc*uFl.x*uFl.w*.55*smoothstep(.42,.9,lum)*(1.-d*.4);}
  if(ptrA>0.){vec2 q=(uv-uE.xy)*vec2(ca,1.);c*=1.+ptrA*.2*exp(-dot(q,q)*5.);}
 #if DUSK
  c*=1.-uB.z*smoothstep(.6,0.,p.y);
@@ -353,7 +365,7 @@ class Live{
    this.tI=tex('uI',im,0);
    if(!dm){const c=D.createElement('canvas');c.width=c.height=2;const x=c.getContext('2d');x.fillStyle='#808080';x.fillRect(0,0,2,2);dm=c}
    this.tD=tex('uD',dm,1);this.ia=im.naturalWidth/im.naturalHeight;
-   const U=n=>gl.getUniformLocation(pr,n);this.u={};['uRes','uA','uB','uC','uE','uRy','uRyC','uF','uFP','uSk','uFx','uU','uRg','uG','uFl','uT0','uT1','uTs','uM','uMC','uRd','uLC','uL'].forEach(n=>this.u[n]=U(n));
+   const U=n=>gl.getUniformLocation(pr,n);this.u={};['uRes','uA','uB','uC','uE','uRy','uRyC','uF','uFP','uSk','uFx','uU','uRg','uG','uFl','uT0','uT1','uTs','uM','uMC','uRd','uLC','uL','uGs','uGa','uZm','uZc'].forEach(n=>this.u[n]=U(n));
    if(cfg.road){this.tR=tex('uR',roadTex(),2)}
    this.static(gl,pr,cfg);
    cv.addEventListener('webglcontextlost',e=>{e.preventDefault();this.drop();this.failed=false;this.retry=now()+3000});
@@ -379,7 +391,7 @@ class Live{
   u4('uG',c.grade||[1,1,1,1])}
  place(){const im=this.img,cv=this.cv;if(!cv)return;const w=im.offsetWidth,h=im.offsetHeight;
   cv.style.left=im.offsetLeft+'px';cv.style.top=im.offsetTop+'px';cv.style.width=w+'px';cv.style.height=h+'px';
-  const s=Math.min(devicePixelRatio||1,MOBILE?1.5:1.25)*(this.kind==='hover'?.9:1);const W=Math.max(2,Math.round(w*s)),H=Math.max(2,Math.round(h*s));
+  const s=Math.min(devicePixelRatio||1,MOBILE?1.3:1.25)*(this.kind==='hover'?.9:1)*QUAL.q;const W=Math.max(2,Math.round(w*s)),H=Math.max(2,Math.round(h*s));
   if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;this.gl.viewport(0,0,W,H)}this.W=W;this.H=H;this.cw=w}
  frame(tn,dt){const gl=this.gl;if(!gl)return;if(this.swap){this.swap=false;const src=this.img.currentSrc||this.img.src;this.src=src;
    loadImg(src).then(im=>{if(!this.gl)return;gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,this.tI);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im);this.ia=im.naturalWidth/im.naturalHeight});
@@ -427,15 +439,24 @@ class Live{
   if(F&&!reduce){if(this.nf==null)this.nf=t+3+Math.random()*4;
     if(t>this.nf){this.f0=t;this.nf=t+F.every[0]+Math.random()*(F.every[1]-F.every[0])}
     if(this.f0!=null){const e=t-this.f0;let k=0;
-      if(F.kind==='bloom')k=e<.5?Math.sin(e/.5*Math.PI/2)*1:e<4?Math.exp(-(e-.5)*1.1)*.55:0;
+      if(F.kind==='bloom')k=e<.18?Math.sin(e/.18*Math.PI/2)*1.35:e<.55?lerp(1.35,.75,(e-.18)/.37):e<6?Math.exp(-(e-.55)*.55)*.75:0;
       else if(F.kind==='far')k=e<1.2?(Math.exp(-e*5)+.6*Math.exp(-Math.abs(e-.35)*14))*.6:0;
       else k=e<1.4?(Math.exp(-e*7)+.7*Math.exp(-Math.abs(e-.22)*20)+.4*Math.exp(-Math.abs(e-.5)*16)):0;
-      fl=[k*(F.a||.5),F.p[0],F.p[1],F.kind==='bloom'?clamp(e/.8):(F.warm||0)];if(e>4.2)this.f0=null;
+      fl=[k*(F.a||.5),F.p[0],F.p[1],F.kind==='bloom'?clamp(e/.6):(F.warm||0)];if(e>(F.kind==='bloom'?6.2:4.2))this.f0=null;
       if(e<.05&&!this.fs){this.fs=1;this.visible&&sfx(F.kind==='bloom'?'bloom':'thunder')}if(e>.5)this.fs=0}}
   gl.uniform4f(u.uFl,...fl);
+  // Zeus lifts the bolt before it fires, then lets the arm settle
+  if(c.gest){const G=c.gest;let k=0;if(!reduce){const nf=this.nf==null?1e9:this.nf;k=smoothstep(nf-1.9,nf-.15,t);if(this.f0!=null)k=Math.max(k,1-smoothstep(this.f0+1.4,this.f0+4.6,t))}
+    const br=Math.sin(t*1.1)*.012;gl.uniform4f(u.uGs,G.pv[0],G.pv[1],-(G.rest*(1-k))+br,G.r);gl.uniform4f(u.uGa,G.ca,G.hw,G.sf,0)}
+  // Wonderland will not hold still: the door breathes, the hall stretches, the lamps lurch
+  if(c.zm){const Z=c.zm;this.wz=this.wz||{s:1,ts:1,h:0,th:0,ch:0,next:t+2};const w=this.wz;
+    if(!reduce&&t>w.next){const r=Math.random();if(r<.45){w.ts=Math.random()<.5?.62+Math.random()*.15:1.28+Math.random()*.2}else if(r<.7){w.th=(Math.random()<.5?-1:1)*(.05+Math.random()*.05)}else{w.ts=1;w.th=0}w.ch=1;w.next=t+1.2+Math.random()*3.8}
+    w.ch*=Math.exp(-dt*.8);if(Math.random()<dt*.15)w.th=0;
+    w.s+=(w.ts-w.s)*Math.min(1,dt*2.2);w.h+=(w.th-w.h)*Math.min(1,dt*3);
+    gl.uniform4f(u.uZm,w.s,w.h,w.ch*1.3,0);gl.uniform4f(u.uZc,Z.c[0],Z.c[1],Z.r,0)}
   // the road draws itself and the ten worlds light, one by one
   if(c.road){const m=c.tallMap;const rd=this.road==null?1.1:this.road;gl.uniform4f(u.uRd,rd,this.roadA==null?.45:this.roadA,m?m[0]:0,m?m[1]:1)}
-  if(this.lc&&this.ign!=null){const a=[];this.lc.forEach((v,i)=>{const w=c.lights[i];let k=1;if(w.ig){const e=this.ign-(i-1)*.22;k=e<0?0:e<.18?(e/.18)*2.4:e<.6?lerp(2.4,1,(e-.18)/.42):1}a.push(v[0],v[1],v[2],(w.ig?w.i:v[3])*k)});gl.uniform4fv(u.uLC,new Float32Array(a))}}
+  if(this.lc&&this.ign!=null){const a=[];this.lc.forEach((v,i)=>{const w=c.lights[i];let k=1;if(w.ig){const e=this.ign-(i-1)*.22;k=e<0?0:e<.18?(e/.18)*4.6:e<.7?lerp(4.6,1.5,(e-.18)/.52):1.5}a.push(v[0],v[1],v[2],(w.ig?w.i:v[3])*k)});gl.uniform4fv(u.uLC,new Float32Array(a))}}
  drop(){if(!this.gl&&!this.cv)return;const gl=this.gl;this.gl=null;this.host.classList.remove('live-on');this.img.classList.remove('live-img');if(this.cv){const cv=this.cv;cv.classList.remove('on');setTimeout(()=>cv.remove(),600)}this.cv=null;if(gl)lose(gl)}
 }
 function lose(gl){try{const e=gl.getExtension('WEBGL_lose_context');e&&e.loseContext()}catch(e){}}
@@ -572,13 +593,13 @@ function boot(){
 function intro(l){const tome=$('#tome'),h=$('#hero');const first=html.classList.contains('pdw-intro');
   const title=$('.hero .hl');if(title)split(title);const titleIn=()=>{requestAnimationFrame(()=>title&&title.classList.add('lit'))};
   try{sessionStorage.setItem('pdw-intro','1')}catch(e){}
-  if(!first){if(tome)tome.remove();autoInk(l,80,2000);l.mono=0;setTimeout(titleIn,500);l.ign=0;l.road=0;l.roadA=.9;const T1=now();(function rd(){const e=(now()-T1)/1000;l.road=clamp((e-.9)/2.4)*1.06;l.ign=Math.max(0,e-1.4)*1.6;l.roadA=lerp(.9,.4,clamp((e-3.6)/2));if(e<7)requestAnimationFrame(rd)})();return}
+  if(!first){if(tome)tome.remove();autoInk(l,80,2000);l.mono=0;setTimeout(titleIn,500);l.ign=0;l.road=0;l.roadA=.9;const T1=now();(function rd(){const e=(now()-T1)/1000;l.road=clamp((e-.9)/2.4)*1.06;l.ign=Math.max(0,e-1.4)*1.6;l.roadA=lerp(1,.6,clamp((e-3.6)/2));if(e<7)requestAnimationFrame(rd)})();return}
   let speed=1,T0=now(),done=false;const at=ms=>T0+ms/speed;
   l.zx=.2;l.mono=1;l.reveal=0;l.ign=0;l.road=0;l.roadA=.95;
   const steps=[[120,()=>tome&&tome.classList.add('open')],[900,()=>{tome&&tome.classList.add('turn');sfx('page')}],[1250,()=>{l.inkStart=now();l.inkDur=2500/speed;sfx('ink')}],
     [2050,()=>tome&&tome.classList.add('fade')],[2500,titleIn],[3300,()=>html.classList.add('pdw-intro-done')],[4300,finish]];
   let si=0;
-  function finish(){if(done)return;done=true;const T2=now(),r0=l.road||0,g0=l.ign||0;(function rd(){const e=(now()-T2)/1000;l.road=Math.min(1.06,r0+e*.45);l.ign=g0+e*1.6;l.roadA=lerp(.95,.4,clamp((e-2.5)/2));if(e<6)requestAnimationFrame(rd)})();html.classList.remove('pdw-intro');html.classList.add('pdw-intro-done');tome&&tome.remove();l.reveal=1;l.inkStart=null}
+  function finish(){if(done)return;done=true;const T2=now(),r0=l.road||0,g0=l.ign||0;(function rd(){const e=(now()-T2)/1000;l.road=Math.min(1.06,r0+e*.45);l.ign=g0+e*1.6;l.roadA=lerp(1,.6,clamp((e-2.5)/2));if(e<6)requestAnimationFrame(rd)})();html.classList.remove('pdw-intro');html.classList.add('pdw-intro-done');tome&&tome.remove();l.reveal=1;l.inkStart=null}
   const skip=()=>{if(done)return;speed=6;T0=now()-(now()-T0)*1;};
   tome&&tome.addEventListener('click',()=>{askTilt();skip()});addEventListener('keydown',skip,{once:true});addEventListener('wheel',skip,{once:true,passive:true});
   const tick=()=>{if(done)return;const tn=now();while(si<steps.length&&tn>=T0+steps[si][0]/speed){steps[si][1]();si++}
@@ -587,8 +608,11 @@ function intro(l){const tome=$('#tome'),h=$('#hero');const first=html.classList.
   setTimeout(()=>{if(!l.gl){/* no WebGL: let the paper plate show */l.reveal=1;html.classList.remove('pdw-boot')}},2600)}
 
 /* ---------------- loop ---------------- */
+/* frame budget: if the device can't hold ~40fps the plates render at a lower resolution (never less motion) */
+const QUAL={q:1,ema:16,t0:0};
 let last=now(),hidden=false;D.addEventListener('visibilitychange',()=>{hidden=D.hidden});
-function loop(tn){requestAnimationFrame(loop);const dt=Math.min(.05,(tn-last)/1000);last=tn;if(hidden)return;svTick();
+function loop(tn){requestAnimationFrame(loop);const rawdt=tn-last,dt=Math.min(.05,rawdt/1000);last=tn;if(hidden)return;svTick();
+  if(rawdt<250){QUAL.ema+=(rawdt-QUAL.ema)*.05;if(tn-QUAL.t0>2000){QUAL.t0=tn;const q0=QUAL.q;if(QUAL.ema>25&&QUAL.q>.62)QUAL.q=Math.max(.62,QUAL.q-.12);else if(QUAL.ema<15&&QUAL.q<1)QUAL.q=Math.min(1,QUAL.q+.06);if(q0!==QUAL.q)for(const l of LIVES)if(l.gl)l.place()}}
   P.x+=(P.tx-P.x)*.045;P.y+=(P.ty-P.y)*.045;pool(tn);
   for(const l of LIVES){if(!l.gl)continue;
     if(l.inkStart){const k=(tn-l.inkStart)/l.inkDur;if(k>=0){l.reveal=eio(k);if(k>=1)l.inkStart=null}}

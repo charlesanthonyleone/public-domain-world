@@ -6,11 +6,12 @@ const D=document,html=D.documentElement,BASE=html.dataset.base||'',PAGE=html.dat
 const $=(s,r=D)=>r.querySelector(s),$$=(s,r=D)=>[...r.querySelectorAll(s)];
 const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),now=()=>performance.now();
 const eio=t=>{t=clamp(t);return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2};
-const PAGEHAND={home:'pen',worlds:'gold',people:'gas',atlas:'burin',journeys:'tide',forge:'burin',unlock:'fairy',ledger:'pen'};
+const PAGEHAND={home:'quill',worlds:'gold',people:'gas',atlas:'illum',journeys:'tide',forge:'burin',unlock:'fairy',ledger:'quill'};
 
 /* ---------------- title hands ---------------- */
 function vine(){return '<svg class="vine" viewBox="0 0 100 90" aria-hidden="true"><path d="M8 84 C4 60 14 40 6 22 C2 12 12 4 22 8 C30 11 28 22 20 22 C14 22 14 15 19 14 M8 60 C22 58 30 66 28 76 M10 40 C26 34 36 42 34 52 M6 22 C20 14 40 10 58 6 C72 3 86 6 94 14 M94 14 C98 22 92 30 84 28" fill="none"/><g class="lv"><ellipse cx="28" cy="76" rx="5" ry="2.6" transform="rotate(-30 28 76)"/><ellipse cx="34" cy="52" rx="5" ry="2.6" transform="rotate(-40 34 52)"/><ellipse cx="58" cy="6" rx="5" ry="2.4" transform="rotate(-10 58 6)"/><ellipse cx="84" cy="28" rx="4.6" ry="2.4" transform="rotate(20 84 28)"/><circle cx="19" cy="14" r="2"/></g></svg>'}
-function hand(el,h){if(!el||!h)return;C.split(el);if(!el.dataset.split)return;
+function hand(el,h){if(!el||!h)return;if(C.draw&&C.draw(el,h,cssHand))return;cssHand(el,h)}
+function cssHand(el,h){if(!el||!h)return;C.split(el);if(!el.dataset.split)return;
   el.classList.remove(...[...el.classList].filter(c=>c.startsWith('hand')));el.classList.add('hand','hand-'+h);
   if(h==='illum'){el.classList.add('hand-pen');const f=$('.ch',el);if(f&&!f.classList.contains('cap')){f.classList.add('cap');f.insertAdjacentHTML('beforeend',vine())}}
   if(h==='pen'||h==='illum'){if(!$('.blot',el)){const ws=$$('.w',el),lw=ws[ws.length-1];if(lw&&!/[.,;:!?]$/.test(lw.textContent))lw.insertAdjacentHTML('beforeend','<span class="blot" aria-hidden="true"></span>')}}}
@@ -32,19 +33,43 @@ C.inkLines=inkLines;
 const FS=`precision mediump float;varying vec2 v;uniform vec4 uA,uB;
 float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
-float fb(vec2 p){float a=.5,s=0.;for(int i=0;i<4;i++){s+=a*n(p);p=p*2.03+vec2(1.7,9.2);a*=.5;}return s;}
-void main(){vec2 uv=v;float ca=uA.z;vec2 A=vec2(ca,1.);
- float big=fb(uv*A*2.6+uB.z)-.5,fine=fb(uv*A*12.+uB.z*2.)-.5,str=fb(vec2(uv.x*ca*16.+uB.z,uv.y*2.2-uA.w*.15))-.5;
- float dist=uB.w>.5?(1.-uv.y)*1.05+abs(uv.x-uB.x)*.12:length((uv-uB.xy)*A)/max(ca,1.);
- float e=uA.x*1.85-.18-dist+big*.55+fine*.12+str*(uB.w>.5?.34:.12);
- float body=smoothstep(0.,.025,e),tend=smoothstep(-.09,0.,e)*(1.-body)*smoothstep(.1,.45,fb(uv*A*7.+uB.z*3.));
- float dc=length((uv-vec2(.5,.5))*A)/max(ca,1.);
- float r=uA.y*1.95-.16-dc+big*.6+fine*.14;float hole=smoothstep(0.,.03,r),hf=smoothstep(-.08,0.,r)*(1.-hole);
- float a=max(body,tend*.6)*(1.-hole);
- float pool=fb(uv*A*4.+uB.z+vec2(uA.w*.03,0.));
- vec3 col=mix(vec3(.018,.014,.011),vec3(.12,.082,.05),smoothstep(.38,.78,pool)*.85);
- col+=vec3(.16,.12,.08)*(smoothstep(0.,.015,e)-smoothstep(.015,.07,e))*(1.-hole);
- col=mix(col,vec3(.2,.14,.08),hf*.6);a=max(a-hf*.25,0.);
+void main(){vec2 uv=v;float ca=uA.z,t=uA.w,s=uB.z;vec2 A=vec2(ca,1.);float X=uv.x*ca;
+ // viscous front: a few slow lobes, no cloud
+ float lob=.055*sin(X*4.3+s)+.035*sin(X*9.7+s*1.9+t*.35)+.06*(n(vec2(X*2.2,s))-.5)+.018*sin(X*23.+s*3.)+.03*(n(vec2(X*13.,uv.y*3.+s))-.5);
+ float base=uB.w>.5?(1.-uv.y):length((uv-uB.xy)*A)/max(ca,1.);
+ float e=uA.x*1.32-.12+lob-base;
+ // paper grain: long vertical fibres the ink wicks up
+ float f1=n(vec2(X*58.+s,uv.y*2.6)),f2=n(vec2(X*150.+s*2.,uv.y*5.5)),f3=n(vec2(X*9.+s,uv.y*1.4));
+ float reach=pow(f1,2.6)*.13+pow(f2,4.)*.1+pow(f3,2.)*.04;
+ float ou=max(-e,0.);
+ float tend=(1.-smoothstep(0.,reach+.001,ou))*step(e,0.)*smoothstep(.0,.05,reach);
+ float body=smoothstep(-.0015,.0015,e);
+ float halo=(1.-smoothstep(0.,.03+f1*.04,ou))*step(e,0.);
+ float rim=smoothstep(0.,.003,e)*(1.-smoothstep(.003,.016,e));
+ float hl=smoothstep(.016,.02,e)*(1.-smoothstep(.02,.03,e));
+ // hairline feeder veins just ahead of the front
+ float vn=1.-smoothstep(0.,.03,abs(n(vec2(X*5.,uv.y*16.)+s)-.5));vn*=step(e,0.)*(1.-smoothstep(0.,.11,ou))*smoothstep(.55,.9,f3+.3);
+ // spatters thrown ahead of the pool
+ vec2 cg=uv*A*16.;vec2 ci=floor(cg);float hs=h(ci+s);vec2 cp=vec2(h(ci+s+1.3),h(ci+s+2.7));float sp=step(.955,hs)*(1.-smoothstep(.06,.12+hs*.08,length(fract(cg)-cp)))*step(e,0.)*(1.-smoothstep(.05,.2,ou));
+ // drying: lifts from the centre, a tide line forms where it dries, a faint stain stays in the fibres
+ float dc=length((uv-vec2(.5,.52))*A)/max(ca,1.),lob2=.05*sin(atan(uv.y-.52,(uv.x-.5)*ca)*5.+s)+.04*(n(uv*A*3.+s)-.5);
+ float rec=min(uA.y,1.),dry=rec*1.95-.18-dc+lob2;float dried=smoothstep(0.,.012,dry);
+ float tide=smoothstep(-.02,0.,dry)*(1.-smoothstep(0.,.008,dry));
+ float wet=max(max(body,tend*.85),max(halo*.42,max(vn*.6,sp)));
+ float a=wet*(1.-dried);
+ float stain=dried*body*(.06+.07*f1+.05*f2)+dried*body*smoothstep(.75,1.,n(uv*A*6.+s))*.05;
+ float fade=1.-clamp(uA.y-1.,0.,1.);
+ a=max(a,stain*fade)+tide*.55*body*(1.-step(1.,uA.y)*0.);
+ a=min(a,1.);
+ vec3 ink=vec3(.022,.017,.012)+vec3(.05,.035,.02)*smoothstep(.4,.9,n(uv*A*90.+s))*.5;
+ ink+=vec3(.16,.13,.1)*.05*smoothstep(.0,.5,1.-abs(uv.y-.4-.08*sin(t*.4+X*2.))*6.);
+ vec3 col=ink;
+ col=mix(col,vec3(.012,.009,.006),rim);
+ col+=vec3(.28,.24,.19)*hl*.6*(1.-dried);
+ col=mix(col,vec3(.13,.09,.055),clamp(halo*(1.-body)*1.2,0.,1.));
+ col=mix(col,vec3(.07,.05,.03),tend*(1.-body)*.6);
+ col=mix(col,vec3(.16,.11,.06),dried);
+ col=mix(col,vec3(.09,.06,.035),tide);
  gl_FragColor=vec4(col*a,a);}`;
 const F={el:null,cv:null,gl:null,u:null,st:'idle',x:0,y:0,t0:0,hold:800,seed:0,mode:1,o:[.5,1],cb:null,keep:false,key:null,last:0};
 function mount(){if(F.el)return true;const el=D.createElement('div');el.className='flood';el.setAttribute('aria-hidden','true');
@@ -53,30 +78,31 @@ function mount(){if(F.el)return true;const el=D.createElement('div');el.classNam
     const mk=(ty,src)=>{const s=gl.createShader(ty);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(s);return s};
     const pr=gl.createProgram();gl.attachShader(pr,mk(gl.VERTEX_SHADER,'attribute vec2 a;varying vec2 v;void main(){v=vec2(a.x*.5+.5,.5-a.y*.5);gl_Position=vec4(a,0.,1.);}'));gl.attachShader(pr,mk(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);gl.useProgram(pr);
     const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);const al=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(al);gl.vertexAttribPointer(al,2,gl.FLOAT,false,0,0);
-    F.gl=gl;F.u={A:gl.getUniformLocation(pr,'uA'),B:gl.getUniformLocation(pr,'uB')}}catch(e){F.gl=null;F.x2=F.cv.getContext('2d')}
+    F.gl=gl;F.u={A:gl.getUniformLocation(pr,'uA'),B:gl.getUniformLocation(pr,'uB')}}catch(e){console.warn('pdw flood',e);F.gl=null;const c2=D.createElement('canvas');F.cv.replaceWith(c2);F.cv=c2;F.x2=F.cv.getContext('2d')}
   size();addEventListener('resize',size);return true}
 function size(){if(!F.cv)return;const s=MOBILE?.5:.6;F.cv.width=Math.ceil(innerWidth*s);F.cv.height=Math.ceil(innerHeight*s);if(F.gl)F.gl.viewport(0,0,F.cv.width,F.cv.height)}
 function draw(rise,rec,tn){const W=F.cv.width,H=F.cv.height;
   if(F.gl){const gl=F.gl;gl.uniform4f(F.u.A,rise,rec,W/H,tn/1000);gl.uniform4f(F.u.B,F.o[0],F.o[1],F.seed,F.mode);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.drawArrays(gl.TRIANGLES,0,3);return}
-  const x=F.x2;x.clearRect(0,0,W,H);x.fillStyle='#0d0a08';const a=1-eio(rec);x.globalAlpha=a;x.beginPath();const y0=H*(1-rise*1.25);x.moveTo(0,H);
+  const x=F.x2;x.clearRect(0,0,W,H);x.fillStyle='#0d0a08';const a=rec>1?0:1-eio(rec);x.globalAlpha=a;x.beginPath();const y0=H*(1-rise*1.25);x.moveTo(0,H);
   for(let i=0;i<=40;i++){const px=i/40*W;x.lineTo(px,y0+Math.sin(i*1.7+F.seed)*H*.04+Math.sin(i*.6+F.seed*2)*H*.06)}x.lineTo(W,H);x.fill();x.globalAlpha=1}
 function setTitle(t,k,h){const H=$('.ft-h',F.el),K=$('.ft-k',F.el);if(H.dataset.t===t)return;H.dataset.t=t;
-  H.removeAttribute('data-split');H.className='ft-h';H.textContent=t||'';K.textContent=k||'';
+  H.removeAttribute('data-split');delete H.dataset.dh;H.removeAttribute('aria-label');H.className='ft-h';H.textContent=t||'';K.textContent=k||'';
   if(t){hand(H,h||'pen');void H.offsetWidth;H.classList.add('lit')}F.el.classList.toggle('has-t',!!t)}
-function flood(o){if(reduce){o.onCover&&o.onCover();return}mount();
+function flood(o){if(reduce){o.onCover&&o.onCover();return}mount();C.drawPreload&&o.hand&&C.drawPreload(o.hand);
   const tn=now();F.cb=o.onCover||null;F.keep=!!o.keep;F.hold=o.hold||(o.keep?820:640);
-  if(F.st==='idle'||F.st==='rec'){
-    if(F.st==='rec'){F.st='rise';F.t0=tn-(1-F.rec)*560}else{F.st='rise';F.t0=tn;F.seed=Math.random()*50;F.mode=o.mode==null?1:o.mode;F.o=o.from||[.5,1]}
-    setTitle('', '', '');F.title=[o.title,o.kicker,o.hand];F.el.classList.add('on');C.sfx('flood');requestAnimationFrame(tick)}
+  if(F.st==='idle'||F.st==='rec'||F.st==='stain'){const running=F.st!=='idle';
+    if(F.st==='stain')F.st='idle';F.el.classList.remove('rec');if(F.st==='rec'){F.st='rise';F.t0=tn-(1-F.rec)*560}else{F.st='rise';F.t0=tn;F.seed=Math.random()*50;F.mode=o.mode==null?1:o.mode;F.o=o.from||[.5,1]}
+    setTitle('', '', '');F.title=[o.title,o.kicker,o.hand];F.el.classList.add('on');C.sfx('flood');if(!running)requestAnimationFrame(tick)}
   else{F.title=[o.title,o.kicker,o.hand];if(F.st==='hold'){setTitle(o.title,o.kicker,o.hand);F.t1=tn;F.cb&&F.cb()}}}
 function tick(tn){const k=clamp((tn-F.t0)/560);
   if(F.st==='rise'){draw(eio(k),0,tn);if(k>=1){F.st='hold';F.t1=tn;const T=F.title||[];setTitle(T[0],T[1],T[2]);F.cb&&F.cb();if(F.keep){F.el.classList.add('kept');return}}}
   else if(F.st==='hold'){draw(1,0,tn);if(tn-F.t1>F.hold){F.st='rec';F.t2=tn;F.el.classList.add('rec');C.sfx('recede')}}
-  else if(F.st==='rec'){F.rec=clamp((tn-F.t2)/900);draw(1,eio(F.rec),tn);if(F.rec>=1){F.st='idle';F.el.classList.remove('on','rec','has-t');setTitle('','','');draw(0,0,tn);return}}
+  else if(F.st==='rec'){F.rec=clamp((tn-F.t2)/1000);draw(1,eio(F.rec),tn);if(F.rec>=1){F.st='stain';F.t3=tn;F.el.classList.remove('rec','has-t');setTitle('','','')}}
+  else if(F.st==='stain'){const k2=clamp((tn-F.t3)/1600);draw(1,1+k2,tn);if(k2>=1){F.st='idle';F.el.classList.remove('on');draw(0,0,tn);return}}
   requestAnimationFrame(tick)}
 function arrive(t,k,h){mount();F.st='hold';F.t1=now()+260;F.hold=820;F.seed=Math.random()*50;F.mode=1;F.title=[t,k,h];F.el.classList.add('on');draw(1,0,now());
   setTimeout(()=>{setTitle(t,k,h);html.classList.remove('pdw-inkin')},30);requestAnimationFrame(tick)}
-C.flood=flood;C.fst=()=>F.st;
+C.flood=flood;C.fst=()=>F.st;C._fd=(r,c,tn,t)=>{mount();F.el.classList.add('on');if(t){setTitle(t[0],t[1],t[2])}draw(r,c,tn||0)};
 
 /* page to page: the flood rises from where you touched, prints where you are going, then the new page drains out of it */
 D.addEventListener('click',e=>{if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;const a=e.target.closest('a[href]');if(!a)return;
@@ -122,7 +148,7 @@ function boot(){
   if(reduce){html.classList.remove('pdw-inkin');return}
   // hands on every title
   $$('.band').forEach(b=>{const h=$('.band-h',b);if(h)hand(h,C.HAND[b.dataset.band]||PAGEHAND[PAGE])});
-  const hl=$('.hero .hl');if(hl)hand(hl,'pen');
+  const hl=$('.hero .hl');if(hl)hand(hl,'quill');
   $$('#plates .plate').forEach(pl=>{const k=(pl.className.match(/plate-([a-z-]+)/)||[])[1];hand($('h2',pl),C.HAND[k]||'pen');['.hd','.bd','.who','blockquote','cite'].forEach(s=>inkLines($(s,pl)))});
   const ph=PAGEHAND[PAGE]||'pen';
   const heads=$$('main h2.big, main .d-h, main .book-h, main .room-t h3, main .seams h2, main .cast h2');heads.forEach(h=>hand(h,ph));

@@ -32,22 +32,35 @@ function card(face,suit,rank){const k=face+suit+rank;if(cache[k])return cache[k]
     x.lineWidth=1.2;x.strokeRect(11,11,W-22,H-22)}
   x.restore();rr(4,4,W-8,H-8,9);x.lineWidth=1.8;x.strokeStyle=INK;x.stroke();return cache[k]=s}
 const SUITS=['♥','♠','♦','♣'],RANKS=['A','K','Q','J','10','7','3','2'];
+// Wonderland's gusts: logic gives way in bursts, shared by the cards and the clocks
+const GU={g:0,next:2,dir:1,lt:-1,fl:null};
+function gust(ts,dt){if(ts===GU.lt)return GU;GU.lt=ts;GU.g*=Math.exp(-dt*1.6);if(ts>GU.next){GU.g=.7+R()*.5;GU.dir=R()<.5?-1:1;GU.next=ts+1.6+R()*4.6;GU.fl=R()<.55?{k:0}:null}return GU}
 X.cards=(W,H,o)=>{const n=Math.round((o.n||16)*Math.min(1.2,W/1300+.35));
   const mk=(init)=>{const z=.35+R()*.75,sz=Math.min(W,H)*(.045+.07*z);
     return{x:R()*W,y:init?R()*H:-sz*2,z,sz,vy:(26+R()*40)*z,sw:20+R()*50,ph:R()*TAU,rot:R()*TAU,vr:(R()-.5)*.9,fl:R()*TAU,vf:(.7+R()*1.6)*(R()<.5?-1:1),
       f:card(1,SUITS[(R()*4)|0],RANKS[(R()*RANKS.length)|0]),b:card(0,'','')}};
   const p=[...Array(n)].map(()=>mk(1)).sort((a,b)=>a.z-b.z);
-  return{draw(c,dt,t){for(let i=0;i<p.length;i++){const q=p[i];q.y+=q.vy*dt;q.rot+=q.vr*dt;q.fl+=q.vf*dt;
+  const fc={f:card(1,SUITS[(R()*4)|0],RANKS[(R()*RANKS.length)|0]),b:card(0,'','')};
+  return{draw(c,dt,t){const G=gust(t/1000,dt),g=G.g;for(let i=0;i<p.length;i++){const q=p[i];
+      // in a gust the pack is thrown: faster fall, a shove sideways, wild spin and flips
+      q.y+=q.vy*dt*(1+g*3.2)-(g>.4?Math.sin(q.ph+t*.004)*g*90*dt:0);q.x+=G.dir*g*W*(.25+.5*q.z)*dt;q.rot+=q.vr*dt*(1+g*7);q.fl+=q.vf*dt*(1+g*5);
+      if(q.x>W+q.sz*2)q.x-=W+q.sz*4;if(q.x<-q.sz*2)q.x+=W+q.sz*4;
       const x=q.x+Math.sin(t*.0007+q.ph)*q.sw;if(q.y>H+q.sz*2){Object.assign(q,mk(0))}
       const cf=Math.cos(q.fl),img=cf>=0?q.f:q.b,w=q.sz,h=q.sz*1.4;
       c.save();c.globalAlpha=(.5+.45*q.z)*(o.a||1);c.translate(x,q.y);c.rotate(q.rot+Math.sin(t*.0021+q.ph)*.35);c.transform(cf,Math.sin(q.fl)*.18,Math.sin(t*.0017+q.ph)*.12,1,0,0);
       c.drawImage(img,-w/2,-h/2,w,h);
       // the far side of a turning card darkens like paper turned from the lamp
       if(Math.abs(cf)<.5){c.globalAlpha=(1-Math.abs(cf)*2)*.35;c.fillStyle='#000';c.fillRect(-w/2,-h/2,w,h)}
-      c.restore()}c.globalAlpha=1}}};
+      c.restore()}
+    // now and then one card flicks right past the lens
+    if(G.fl){const F=G.fl;F.k+=dt/.75;if(F.k>=1)G.fl=null;else{if(F.k-dt/.75<=0){F.y=H*(.2+R()*.6);F.r=(R()-.5)*1.2;F.sz=Math.min(W,H)*(.32+R()*.18)}
+      const x=G.dir>0?lerpx(-F.sz,W+F.sz,F.k):lerpx(W+F.sz,-F.sz,F.k),w=F.sz,h=F.sz*1.4,cf=Math.cos(F.k*9);
+      c.save();c.globalAlpha=.88*Math.sin(Math.PI*F.k)*(o.a||1);c.translate(x,F.y+Math.sin(F.k*3)*H*.05);c.rotate(F.r+F.k*2.4*G.dir);c.transform(cf,.2,0,1,0,0);c.drawImage(cf>=0?fc.f:fc.b,-w/2,-h/2,w,h);c.restore()}}
+    c.globalAlpha=1}}};
+const lerpx=(a,b,k)=>a+(b-a)*k;
 function watch(c,R0,t,q){c.save();c.translate(q.x,q.y);
   // the chain swings from the bow like a pendulum
-  const sw=Math.sin(t*1.3+q.h0)*.5;c.strokeStyle='rgba(31,25,18,.8)';c.lineWidth=Math.max(.8,R0*.03);
+  const sw=Math.sin(t*1.3+q.h0)*(.5+GU.g*.9)+Math.sin(t*4.1+q.m0)*GU.g*.35;c.strokeStyle='rgba(31,25,18,.8)';c.lineWidth=Math.max(.8,R0*.03);
   let px=0,py=-R0*1.3;for(let i=0;i<7;i++){const a=-Math.PI/2+sw*(i/7)+Math.sin(t*1.1+i*.6+q.m0)*.08;const nx=px+Math.cos(a)*R0*.22,ny=py+Math.sin(a)*R0*.22;c.beginPath();c.ellipse((px+nx)/2,(py+ny)/2,R0*.12,R0*.05,a,0,TAU);c.stroke();px=nx;py=ny}
   c.rotate(q.rot+sw*.25);c.scale(1,Math.max(.3,Math.abs(Math.cos(q.tilt))));c.lineCap='round';
   c.beginPath();c.arc(0,-R0*1.18,R0*.16,0,TAU);c.lineWidth=R0*.05;c.strokeStyle=INK;c.stroke();
@@ -62,7 +75,7 @@ function watch(c,R0,t,q){c.save();c.translate(q.x,q.y);
   c.strokeStyle=INK;for(let i=0;i<12;i++){const a=i*TAU/12,l=i%3?.08:.15;c.lineWidth=i%3?.9:1.6;c.beginPath();c.moveTo(Math.cos(a)*R0*(.8-l),Math.sin(a)*R0*(.8-l));c.lineTo(Math.cos(a)*R0*.8,Math.sin(a)*R0*.8);c.stroke()}
   if(R0>24){c.fillStyle=INK;c.font=`${Math.round(R0*.17)}px Georgia, serif`;c.textAlign='center';c.textBaseline='middle';['XII','III','VI','IX'].forEach((s,i)=>{const a=i*Math.PI/2-Math.PI/2;c.fillText(s,Math.cos(a)*R0*.56,Math.sin(a)*R0*.56)})}
   // it ticks: the second hand jumps, the others creep, some run backwards
-  const hm=q.h0+t*q.vh,mm=q.m0+t*q.vm,sm=q.s0+Math.floor(t*Math.abs(q.vs)*1.6)/9.55*Math.sign(q.vs);
+  const tt=q.tau==null?t:q.tau,hm=q.h0+tt*q.vh,mm=q.m0+tt*q.vm,sm=q.s0+Math.floor(tt*Math.abs(q.vs)*1.6)/9.55*Math.sign(q.vs);
   c.lineWidth=Math.max(1.4,R0*.055);c.beginPath();c.moveTo(0,0);c.lineTo(Math.sin(hm)*R0*.42,-Math.cos(hm)*R0*.42);c.stroke();
   c.lineWidth=Math.max(1,R0*.032);c.beginPath();c.moveTo(0,0);c.lineTo(Math.sin(mm)*R0*.66,-Math.cos(mm)*R0*.66);c.stroke();
   c.strokeStyle='#7a2a1c';c.lineWidth=.9;c.beginPath();c.moveTo(-Math.sin(sm)*R0*.12,Math.cos(sm)*R0*.12);c.lineTo(Math.sin(sm)*R0*.72,-Math.cos(sm)*R0*.72);c.stroke();
@@ -71,7 +84,12 @@ X.clocks=(W,H,o)=>{const n=o.n||5;
   const mk=(init)=>{const z=.4+R()*.7,up=R()<.3;return{x:R()*W,y:init?R()*H:(up?H+90:-90),z,R0:Math.min(W,H)*(.028+.05*z),vy:(up?-1:1)*(10+R()*16)*z,vx:(R()-.5)*14,rot:(R()-.5)*.6,vr:(R()-.5)*.25,tilt:R()*TAU,vt:(R()-.5)*.6,
     h0:R()*TAU,m0:R()*TAU,s0:R()*TAU,vh:(R()<.5?-1:1)*(.05+R()*.08),vm:(R()<.5?-1:1)*(.4+R()*.9),vs:(R()<.4?-1:1)*(2+R()*3)}};
   const p=[...Array(n)].map(()=>mk(1));
-  return{draw(c,dt,t){const ts=t/1000;for(const q of p){q.y+=q.vy*dt;q.x+=q.vx*dt+Math.sin(ts*.4+q.h0)*.3;q.rot+=q.vr*dt;q.tilt+=q.vt*dt;
+  return{draw(c,dt,t){const ts=t/1000;const G=gust(ts,dt);for(const q of p){
+      // each watch keeps its own mad time: it races, stalls, stutters back and forth, then pretends to be sensible
+      if(q.tau==null){q.tau=ts;q.rate=1;q.rn=ts+1+R()*3}
+      if(ts>q.rn||(G.g>.9&&R()<.05)){const r=R();q.mode=r<.3?'race':r<.5?'stall':r<.75?'stutter':r<.85?'back':'calm';q.rn=ts+.8+R()*2.6}
+      const md=q.mode||'calm';q.rate=md==='race'?7+R()*3:md==='stall'?0:md==='stutter'?(Math.sin(ts*26+q.h0)>0?9:-6):md==='back'?-3:1;q.tau+=dt*q.rate;
+      q.y+=q.vy*dt*(1+G.g*1.5);q.x+=G.dir*G.g*60*dt;q.rot+=G.g*q.vr*dt*4;q.x+=q.vx*dt+Math.sin(ts*.4+q.h0)*.3;q.rot+=q.vr*dt;q.tilt+=q.vt*dt;
       if(q.y>H+120||q.y<-140)Object.assign(q,mk(0));c.globalAlpha=(.55+.4*q.z)*(o.a||1);watch(c,q.R0,ts,q)}c.globalAlpha=1}}};
 X.grin=(W,H,o)=>{let st=0,ph=-4-R()*4,x=0,y=0,s=0;
   return{draw(c,dt){ph+=dt;if(ph<0)return;if(st===0){st=1;x=W*(.3+R()*.4);y=H*(.38+R()*.2);s=Math.min(W,H)*(.09+R()*.05)}
