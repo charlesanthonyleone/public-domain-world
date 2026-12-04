@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en" data-base="../" data-page="forge">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The hearth and the forge · Public Domain World</title>
+<meta name="description" content="A concept for an MMORPG in which the great public-domain universes are stitched into one traversable earth, and the engine is unlocked so players can forge worlds of their own. No game exists yet.">
+<meta name="theme-color" content="#0c0b0a">
+<meta name="view-transition" content="same-origin">
+<meta property="og:title" content="Public Domain World">
+<meta property="og:description" content="The books, at last, can touch. A concept for an MMORPG built from the public domain, with the engine unlocked.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://charlesanthonyleone.github.io/public-domain-world/art/hero-stitched-world-wide.webp">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/Cinzel.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/Cormorant.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="../art/olympus-wide.webp" media="(min-aspect-ratio: 1/1)" fetchpriority="high">
+<link rel="preload" as="image" href="../art/olympus-tall.webp" media="(max-aspect-ratio: 1/1)" fetchpriority="high">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<canvas id="grain" aria-hidden="true"></canvas>
+<header class="bar" id="bar">
+  <a class="mark" href="../" aria-label="Public Domain World, home">
+    <svg viewBox="0 0 40 28" aria-hidden="true"><path d="M2 4c6-2 12-2 18 2v18c-6-4-12-4-18-2z M38 4c-6-2-12-2-18 2v18c6-4 12-4 18-2z" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M20 7v3M20 12v3M20 17v3M20 22v2" stroke="currentColor" stroke-width="1.6"/></svg>
+    <span>Public Domain World</span>
+  </a>
+  <nav class="nav" aria-label="Pages"><a href="../worlds/">The worlds</a><a href="../atlas/">Atlas and seams</a><a href="../people/">The people</a><a href="../journeys/">Journeys</a><a href="../forge/" aria-current="page">The forge</a><a href="../unlock/">Unlock Day</a><a href="../ledger/">The ledger</a></nav>
+  <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu"><span class="mb-l">Menu</span><i aria-hidden="true"></i></button>
+</header>
+<nav class="menu" id="menu" aria-label="Pages" hidden>
+  <ol>
+    <li><a href="../"><span>·</span>Home</a></li>
+    <li><a href="../worlds/"><span>I</span>The worlds</a></li><li><a href="../atlas/"><span>II</span>Atlas and seams</a></li><li><a href="../people/"><span>III</span>The people</a></li><li><a href="../journeys/"><span>IV</span>Journeys</a></li><li><a href="../forge/" aria-current="page"><span>V</span>The forge</a></li><li><a href="../unlock/"><span>VI</span>Unlock Day</a></li><li><a href="../ledger/"><span>VII</span>The ledger</a></li>
+  </ol>
+  <p class="menu-foot">A concept. The game is not built.</p>
+</nav>
+<main id="main">
+<section class="band " data-band="olympus">
+  <div class="band-art"><img data-art="olympus" alt="" fetchpriority="high"></div>
+  <canvas class="fx band-fx" data-fx="olympus" aria-hidden="true"></canvas>
+  <div class="band-scrim"></div>
+  <div class="band-copy wrap">
+    <p class="kicker" data-r>The hearth and the forge</p>
+    <h1 class="band-h" data-r>Forge a world. Do not lock one.</h1>
+    
+  </div>
+</section>
+<section class="forge">
+  <div class="wrap forge-grid">
+    <div class="forge-text"><p data-r data-copy="sections.housing"></p><p data-r data-copy="sections.forging"></p></div>
+    <figure class="plate-fig" id="hearth" data-r>
+      <div class="pf-in"><img id="hearthImg" loading="lazy" alt="An engraved architect’s plate of a hearth-and-workshop house: its front elevation with a great chimney, workshop wing, hoist beam and lantern post, beside its ground plan with a central hearth, benches and stair."><span class="hn" style="left:73%;top:62%">i. the first room, kept warm</span><span class="hn" style="left:19%;top:76%">ii. the workshop, where things are cut and dressed</span><span class="hn" style="left:47%;top:84%">iii. the door that opens on walked worlds</span></div>
+      <figcaption>Plate of a hearth, in elevation and plan. A first lodging is small on purpose; what it holds is up to you.</figcaption>
+    </figure>
+  </div>
+  <div class="wrap curator">
+    <div class="cur-text"><p class="kicker" data-r>The Curator</p><h2 class="mid" data-r data-copy="sections.curator.headline"></h2><p class="lede" data-r data-copy="sections.curator"></p></div>
+    <div class="slip" id="console" aria-live="polite" aria-label="An example exchange with the Curator"></div>
+  </div>
+  <div class="wrap shop"><div><h2 class="mid" data-r data-copy="sections.tools.headline"></h2><p data-r data-copy="sections.tools"></p></div><div><h2 class="mid" data-r data-copy="sections.community.headline"></h2><p data-r data-copy="sections.community"></p></div></div>
+</section>
+
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <a class="next" href="../unlock/"><span>Next</span><b>Unlock Day</b></a>
+    <div class="foot-grid">
+      <div><div class="foot-mark">Public Domain World</div><p class="foot-body" data-copy="footer"></p></div>
+      <p class="fine">Realm plates are painted for this concept with AI image tools, from descriptions in each book, in the manner of period illustration, then chosen and graded by hand. Every quoted line is from a public-domain text on Project Gutenberg. This site collects nothing from you.</p>
+    </div>
+  </div>
+</footer>
+<div class="sheet" id="sheet" hidden><div class="sheet-panel" role="dialog" aria-modal="true" aria-label="Details"><button class="sheet-x" id="shX">Close</button><div id="shBody"></div></div></div>
+<script src="../data.js"></script>
+<script src="../fx.js"></script>
+<script src="../main.js"></script>
+</body>
+</html>

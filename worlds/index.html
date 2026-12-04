@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en" data-base="../" data-page="worlds">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The worlds · Public Domain World</title>
+<meta name="description" content="A concept for an MMORPG in which the great public-domain universes are stitched into one traversable earth, and the engine is unlocked so players can forge worlds of their own. No game exists yet.">
+<meta name="theme-color" content="#0c0b0a">
+<meta name="view-transition" content="same-origin">
+<meta property="og:title" content="Public Domain World">
+<meta property="og:description" content="The books, at last, can touch. A concept for an MMORPG built from the public domain, with the engine unlocked.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://charlesanthonyleone.github.io/public-domain-world/art/hero-stitched-world-wide.webp">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/Cinzel.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/Cormorant.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="../art/treasure-island-wide.webp" media="(min-aspect-ratio: 1/1)" fetchpriority="high">
+<link rel="preload" as="image" href="../art/treasure-island-tall.webp" media="(max-aspect-ratio: 1/1)" fetchpriority="high">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<canvas id="grain" aria-hidden="true"></canvas>
+<header class="bar" id="bar">
+  <a class="mark" href="../" aria-label="Public Domain World, home">
+    <svg viewBox="0 0 40 28" aria-hidden="true"><path d="M2 4c6-2 12-2 18 2v18c-6-4-12-4-18-2z M38 4c-6-2-12-2-18 2v18c6-4 12-4 18-2z" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M20 7v3M20 12v3M20 17v3M20 22v2" stroke="currentColor" stroke-width="1.6"/></svg>
+    <span>Public Domain World</span>
+  </a>
+  <nav class="nav" aria-label="Pages"><a href="../worlds/" aria-current="page">The worlds</a><a href="../atlas/">Atlas and seams</a><a href="../people/">The people</a><a href="../journeys/">Journeys</a><a href="../forge/">The forge</a><a href="../unlock/">Unlock Day</a><a href="../ledger/">The ledger</a></nav>
+  <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu"><span class="mb-l">Menu</span><i aria-hidden="true"></i></button>
+</header>
+<nav class="menu" id="menu" aria-label="Pages" hidden>
+  <ol>
+    <li><a href="../"><span>·</span>Home</a></li>
+    <li><a href="../worlds/" aria-current="page"><span>I</span>The worlds</a></li><li><a href="../atlas/"><span>II</span>Atlas and seams</a></li><li><a href="../people/"><span>III</span>The people</a></li><li><a href="../journeys/"><span>IV</span>Journeys</a></li><li><a href="../forge/"><span>V</span>The forge</a></li><li><a href="../unlock/"><span>VI</span>Unlock Day</a></li><li><a href="../ledger/"><span>VII</span>The ledger</a></li>
+  </ol>
+  <p class="menu-foot">A concept. The game is not built.</p>
+</nav>
+<main id="main">
+<section class="band " data-band="treasure-island">
+  <div class="band-art"><img data-art="treasure-island" alt="" fetchpriority="high"></div>
+  <canvas class="fx band-fx" data-fx="treasure-island" aria-hidden="true"></canvas>
+  <div class="band-scrim"></div>
+  <div class="band-copy wrap">
+    <p class="kicker" data-r>The worlds</p>
+    <h1 class="band-h" data-r>Ten of the fifteen lands, painted.</h1>
+    <p class="lede band-lede" data-r>Each plate is drawn from what its book actually says, and carries a few lines of the original text with the chapter, so you can check us. Scroll, or use the arrow keys, to cross.</p>
+  </div>
+</section>
+<section class="journey" id="journey" role="region" aria-label="The ten painted worlds. Use the left and right arrow keys to move between plates.">
+  <div class="stage" id="stage" tabindex="0">
+    <div class="scenes" id="scenes"></div>
+    <canvas class="veil" id="veil" aria-hidden="true"></canvas>
+    <div class="shade"></div>
+    <div class="plates" id="plates"></div>
+    <ol class="rail" id="rail" aria-label="Plates"></ol>
+    <div class="hint" id="hint">Keep scrolling <i></i></div>
+  </div>
+</section>
+<section class="after wrap"><p class="kicker" data-r>Five lands are on the atlas without a plate</p><p class="lede" data-r>Barsoom, the City of a Thousand and One Nights, Seeonee, the Latter Day of Science and River Heights are mapped and sourced, and are painted next. <a class="link" href="../atlas/">See them on the atlas</a></p></section>
+
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <a class="next" href="../atlas/"><span>Next</span><b>Atlas and seams</b></a>
+    <div class="foot-grid">
+      <div><div class="foot-mark">Public Domain World</div><p class="foot-body" data-copy="footer"></p></div>
+      <p class="fine">Realm plates are painted for this concept with AI image tools, from descriptions in each book, in the manner of period illustration, then chosen and graded by hand. Every quoted line is from a public-domain text on Project Gutenberg. This site collects nothing from you.</p>
+    </div>
+  </div>
+</footer>
+<div class="sheet" id="sheet" hidden><div class="sheet-panel" role="dialog" aria-modal="true" aria-label="Details"><button class="sheet-x" id="shX">Close</button><div id="shBody"></div></div></div>
+<script src="../data.js"></script>
+<script src="../fx.js"></script>
+<script src="../main.js"></script>
+</body>
+</html>
