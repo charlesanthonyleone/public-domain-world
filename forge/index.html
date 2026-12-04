@@ -14,8 +14,8 @@
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../fonts/Cinzel.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/Cormorant.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="../art/olympus-wide.webp" media="(min-aspect-ratio: 1/1)" fetchpriority="high">
-<link rel="preload" as="image" href="../art/olympus-tall.webp" media="(max-aspect-ratio: 1/1)" fetchpriority="high">
+<link rel="preload" as="image" href="../art/olympus-w1280.webp" media="(min-aspect-ratio: 1/1)" fetchpriority="high">
+<link rel="preload" as="image" href="../art/olympus-t540.webp" media="(max-aspect-ratio: 1/1)" fetchpriority="high">
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
@@ -47,19 +47,47 @@
     
   </div>
 </section>
-<section class="forge">
-  <div class="wrap forge-grid">
-    <div class="forge-text"><p data-r data-copy="sections.housing"></p><p data-r data-copy="sections.forging"></p></div>
-    <figure class="plate-fig" id="hearth" data-r>
-      <div class="pf-in"><img id="hearthImg" loading="lazy" alt="An engraved architect’s plate of a hearth-and-workshop house: its front elevation with a great chimney, workshop wing, hoist beam and lantern post, beside its ground plan with a central hearth, benches and stair."><span class="hn" style="left:73%;top:62%">i. the first room, kept warm</span><span class="hn" style="left:19%;top:76%">ii. the workshop, where things are cut and dressed</span><span class="hn" style="left:47%;top:84%">iii. the door that opens on walked worlds</span></div>
-      <figcaption>Plate of a hearth, in elevation and plan. A first lodging is small on purpose; what it holds is up to you.</figcaption>
-    </figure>
+<section class="fscene hearth" id="hearth" aria-label="The hearth plate">
+  <div class="fs-art" id="hearthArt"><div class="fs-pan" id="hearthPan">
+    <div class="fs-paper"></div>
+    <img id="hearthImg" class="fs-img" alt="An engraved architect’s plate of a hearth-and-workshop house: front elevation with a great chimney, workshop wing, hoist beam and lantern post, beside its ground plan with a central hearth, benches and stair.">
+    <div class="fs-glow" id="hearthGlow"></div>
+    <div class="fs-dim l" id="dimL"></div><div class="fs-dim r" id="dimR"></div>
+    <canvas class="fs-fx" id="hearthFx" aria-hidden="true"></canvas>
+    <svg class="fs-rule" viewBox="0 0 1600 900" preserveAspectRatio="none" aria-hidden="true"><rect x="38" y="38" width="1524" height="824" pathLength="1"/><line x1="800" y1="38" x2="800" y2="862" pathLength="1"/></svg>
+    <span class="hn" style="left:21%;top:20%">the great chimney, drawn to carry smoke</span>
+    <span class="hn" style="left:11%;top:79%">hoist beam and lantern post</span>
+    <span class="hn" style="left:73%;top:56%">the hearth: the first room, kept warm</span>
+    <span class="hn" style="left:74%;top:93%">benches along the wall, a stair to the loft</span>
+  </div></div>
+  <div class="wrap fs-notes">
+    <div class="fs-copy"><p class="kicker" data-r>The hearth</p><p data-r data-copy="sections.housing"></p></div>
+    <div class="margin" id="console" aria-live="polite" aria-label="An example exchange with the Curator"></div>
   </div>
-  <div class="wrap curator">
-    <div class="cur-text"><p class="kicker" data-r>The Curator</p><h2 class="mid" data-r data-copy="sections.curator.headline"></h2><p class="lede" data-r data-copy="sections.curator"></p></div>
-    <div class="slip" id="console" aria-live="polite" aria-label="An example exchange with the Curator"></div>
-  </div>
-  <div class="wrap shop"><div><h2 class="mid" data-r data-copy="sections.tools.headline"></h2><p data-r data-copy="sections.tools"></p></div><div><h2 class="mid" data-r data-copy="sections.community.headline"></h2><p data-r data-copy="sections.community"></p></div></div>
+</section>
+<section class="fscene workshop" id="workshop" aria-label="The workshop plate" hidden>
+  <div class="fs-art" id="workshopArt"><div class="fs-pan" id="workshopPan">
+    <div class="fs-paper"></div>
+    <img id="workshopImg" class="fs-img" alt="An engraved architect’s plate of a workshop: the elevation shows a long bench with a lathe head and a wall of hung tools beneath a window, the plan shows the bench, a stone block, shelves and a stair.">
+    <div class="fs-dim l" id="workshopDimL"></div><div class="fs-dim r" id="workshopDimR"></div>
+    <canvas class="fs-fx" id="workshopFx" aria-hidden="true"></canvas>
+    <svg class="fs-rule" viewBox="0 0 1600 900" preserveAspectRatio="none" aria-hidden="true"><rect x="38" y="38" width="1524" height="824" pathLength="1"/><line x1="800" y1="38" x2="800" y2="862" pathLength="1"/></svg>
+    <span class="hn" style="left:23%;top:93%">tools hung where the hand expects them</span>
+    <span class="hn" style="left:74%;top:77%">a bench, a block, and room to turn a wheel</span>
+  </div></div>
+  <div class="wrap fs-notes two"><div class="fs-copy"><p class="kicker" data-r>Tools and forging</p><h2 class="mid" data-r data-copy="sections.tools.headline"></h2><p data-r data-copy="sections.tools"></p></div><div class="fs-copy"><p data-r data-copy="sections.forging"></p></div></div>
+</section>
+<section class="fscene gate" id="gate" aria-label="The gate plate" hidden>
+  <div class="fs-art" id="gateArt"><div class="fs-pan" id="gatePan">
+    <div class="fs-paper"></div>
+    <img id="gateImg" class="fs-img" alt="An engraved architect’s plate of a garden gate: the elevation shows two stone piers with ball finials, a timber gable over an iron gate and ivy on the wall, the plan shows the piers, the wall and a gate leaf swinging on its arc.">
+    <div class="fs-dim l" id="gateDimL"></div><div class="fs-dim r" id="gateDimR"></div>
+    <canvas class="fs-fx" id="gateFx" aria-hidden="true"></canvas>
+    <svg class="fs-rule" viewBox="0 0 1600 900" preserveAspectRatio="none" aria-hidden="true"><rect x="38" y="38" width="1524" height="824" pathLength="1"/><line x1="800" y1="38" x2="800" y2="862" pathLength="1"/></svg>
+    <span class="hn" style="left:74%;top:73%">a gate opens only to worlds you have walked</span>
+    <span class="hn" style="left:74%;top:92%">the leaf swings on its own arc, and no wider</span>
+  </div></div>
+  <div class="wrap fs-notes two"><div class="fs-copy"><p class="kicker" data-r>The gate</p><h2 class="mid" data-r data-copy="sections.community.headline"></h2><p data-r data-copy="sections.community"></p></div><div class="fs-copy"><p class="curator-line" data-r>Between the hearth and the gate sits <a class="link" href="../atlas/">the atlas</a>: every door you build is sewn to a seam on it.</p></div></div>
 </section>
 
 </main>

@@ -92,27 +92,38 @@ function batFrames(){
 }
 E.bats=(W,H,o)=>{
   const imgs=(o.imgs||[]).filter(i=>i&&i.naturalWidth);
-  const sets=imgs.length>=2?[{frames:[imgs[0],imgs[1],imgs[2]||imgs[1],imgs[1]],img:true}]:[{frames:batFrames()}];
+  const frames=imgs.length>=2?imgs:batFrames(),isImg=imgs.length>=2;
   const big=W>900?1:.62,n=o.n||4;
-  const mk=(moon)=>{const z=moon?1.25:.35+R()*.85,dir=R()<.5?1:-1,set=sets[(R()*sets.length)|0];
-    return{z,dir,set,x:dir>0?-120-R()*W*.5:W+120+R()*W*.5,y:H*(.08+R()*.4),v:(70+R()*60)*(.5+z),ph:R()*TAU,fl:(5.5+R()*2.5)/(.6+z*.5),wob:R()*TAU,wing:(o.size||150)*big*z,moon:false}};
-  const p=[...Array(n)].map(()=>mk());let moonT=o.first!=null?o.first:5+R()*6,mb=null;
-  function frame(q,t){const ph=(t*.001*q.fl+q.ph)%TAU,u=(ph/TAU+1)%1;return u}
-  function drawBat(c,q,t,alpha){const u=frame(q,t),s=q.set,w=q.wing,h=w*.62;
+  const mk=(moon)=>{const z=moon?1.25:.35+R()*.85,dir=R()<.5?1:-1;
+    return{z,dir,x:dir>0?-120-R()*W*.5:W+120+R()*W*.5,y:H*(.08+R()*.4),v:(70+R()*60)*(.5+z),ph:R()*TAU,fl:(4.6+R()*2)/(.6+z*.5),wob:R()*TAU,wing:(o.size||150)*big*z}};
+  const p=[...Array(n)].map(()=>mk());let moonT=o.first!=null?o.first:5+R()*6,mb=null,M=null;
+  // wing-beat by frame: the sprites are engraved poses, played up-and-down, never squashed
+  const tri=u=>1-Math.abs(2*u-1);
+  function pick(q,t){const u=(((t*.001*q.fl+q.ph)/TAU)%1+1)%1,k=frames.length;return frames[Math.min(k-1,Math.floor(tri(u)*(k-1)+.5))]}
+  function drawBat(c,q,t,alpha,moon){const fr=pick(q,t),w=q.wing,k=isImg?w/Math.max(380,fr.naturalWidth):1,fw=isImg?fr.naturalWidth*k:w,fh=isImg?fr.naturalHeight*k:w*.62;
+    let near=0;if(M){const d=Math.hypot(q.x-M.x,q.y-M.y);near=Math.max(0,1-d/((M.r||40)*4.5))}
     c.save();c.translate(q.x,q.y);c.rotate(Math.sin(t*.0011+q.wob)*.12*q.dir);c.scale(q.dir,1);
-    for(let g=3;g>=0;g--){ // motion blur: ghosts trail behind the direction of travel
-      const off=-g*q.v*.012,ga=g?alpha*(.16/g):alpha;c.globalAlpha=ga;
-      if(s.frames){const fr=s.frames[Math.floor(u*s.frames.length)%s.frames.length],fh=s.img?w*fr.naturalHeight/fr.naturalWidth:h;c.drawImage(fr,off-w/2,-fh*.47,w,fh)}
-      else if(s.n>1){const k=Math.floor(u*s.n)%s.n,fw=s.im.naturalWidth/s.n;c.drawImage(s.im,k*fw,0,fw,s.im.naturalHeight,off-w/2,-h/2,w,w*s.im.naturalHeight/fw)}
-      else{const sy=.45+.55*Math.abs(Math.cos(u*Math.PI)),ih=w*s.im.naturalHeight/s.im.naturalWidth;c.save();c.scale(1,sy);c.drawImage(s.im,off-w/2,-ih/2,w,ih);c.restore()}}
+    if(moon||near>.05){c.globalAlpha=.28*Math.max(near,moon?.6:0);c.shadowColor='rgba(6,6,10,1)';c.shadowBlur=34;c.shadowOffsetY=fh*.55;c.shadowOffsetX=-q.dir*fw*.1;c.drawImage(fr,-fw/2,-fh/2,fw,fh);c.shadowColor='transparent';c.shadowBlur=0;c.shadowOffsetY=0;c.shadowOffsetX=0}
+    for(let g=3;g>=0;g--){const off=-g*q.v*.012,ga=g?alpha*(.16/g):alpha;c.globalAlpha=ga;
+      if(g===0&&near>.05){c.shadowColor='rgba(255,236,200,.85)';c.shadowBlur=26*near}
+      c.drawImage(fr,off-fw/2,-fh/2,fw,fh);c.shadowBlur=0;c.shadowColor='transparent'}
     c.restore()}
-  return{draw(c,dt,t){
-    for(const q of p){q.x+=q.dir*q.v*dt;q.y+=Math.sin(t*.0012+q.wob)*24*q.z*dt;if((q.dir>0&&q.x>W+160)||(q.dir<0&&q.x<-160))Object.assign(q,mk());
-      drawBat(c,q,t,.35+.55*Math.min(1,q.z))}
-    moonT-=dt;const M=o.moon&&o.moon();
-    if(moonT<=0&&!mb&&M){mb=mk(true);const dir=M.x>W/2?-1:1;mb.dir=dir;const span=Math.max(W*.6,600);mb.x0=M.x-dir*span*.55;mb.x1=M.x+dir*span*.55;mb.ty=0;mb.dur=2.8;mb.yM=M.y;mb.wing=Math.max(70,Math.min(260,(M.r||40)*2.6));moonT=(o.every?o.every[0]:25)+R()*((o.every?o.every[1]:40)-(o.every?o.every[0]:25))}
-    if(mb){mb.ty+=dt/mb.dur;const k=mb.ty;mb.x=mb.x0+(mb.x1-mb.x0)*k;mb.y=mb.yM+Math.pow(k-.5,2)*-160;mb.v=Math.abs(mb.x1-mb.x0)/mb.dur;drawBat(c,mb,t,.95);if(k>=1)mb=null}
+  return{draw(c,dt,t){M=o.moon&&o.moon();
+    for(const q of p){q.x+=q.dir*q.v*dt;q.y+=Math.sin(t*.0012+q.wob)*24*q.z*dt;if((q.dir>0&&q.x>W+200)||(q.dir<0&&q.x<-200))Object.assign(q,mk());drawBat(c,q,t,.35+.55*Math.min(1,q.z))}
+    moonT-=dt;
+    if(moonT<=0&&!mb&&M){mb=mk(true);const dir=M.x>W/2?-1:1;mb.dir=dir;const span=Math.max(W*.6,600);mb.x0=M.x-dir*span*.55;mb.x1=M.x+dir*span*.55;mb.ty=0;mb.dur=3.2;mb.yM=M.y+(M.r||40)*.1;mb.wing=Math.max(110,Math.min(300,(M.r||40)*3.6));moonT=(o.every?o.every[0]:25)+R()*((o.every?o.every[1]:40)-(o.every?o.every[0]:25))}
+    if(mb){mb.ty+=dt/mb.dur;const k=mb.ty;mb.x=mb.x0+(mb.x1-mb.x0)*k;mb.y=mb.yM+Math.pow(k-.5,2)*-200;mb.v=Math.abs(mb.x1-mb.x0)/mb.dur;mb.fl=4;drawBat(c,mb,t,.97,true);if(k>=1)mb=null}
     c.globalAlpha=1}};
+};
+/* smoke from a drawn chimney: grey-brown wash puffs that rise, widen and thin, leaning with a slow wind */
+E.smoke=(W,H,o)=>{
+  const sp=fogSprite(o.c||'96,84,70'),ox=(o.x||.3)*W,oy=(o.y||.16)*H,n=o.n||16,p=[];let acc=0;
+  const spawn=()=>({x:ox+(R()-.5)*W*.008,y:oy,s:W*(.018+R()*.012),v:(22+R()*16)*(H/700),a:0,life:0,max:7+R()*4,dx:(8+R()*10)*(W/1200),ph:R()*TAU});
+  for(let i=0;i<n;i++){const q=spawn();q.life=R()*q.max;q.y-=q.life*q.v;q.x+=q.life*q.dx;q.s*=1+q.life*.22;p.push(q)}
+  return{draw(c,dt,t){for(const q of p){q.life+=dt;q.y-=q.v*dt;q.x+=(q.dx+Math.sin(t*.0007+q.ph)*7)*dt;q.s+=W*.0036*dt;
+    if(q.life>q.max){Object.assign(q,spawn());}
+    const k=q.life/q.max,a=(o.a||.2)*Math.sin(Math.PI*Math.min(1,k*1.15))*(1-k*.4);
+    c.globalAlpha=Math.max(0,a);c.drawImage(sp,q.x-q.s,q.y-q.s*.5,q.s*2,q.s)}c.globalAlpha=1}};
 };
 E.birds=(W,H,o)=>{
   const n=o.n||5,p=[...Array(n)].map(()=>nb());

@@ -14,8 +14,8 @@
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../fonts/Cinzel.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/Cormorant.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="../art/lovecraft-wide.webp" media="(min-aspect-ratio: 1/1)" fetchpriority="high">
-<link rel="preload" as="image" href="../art/lovecraft-tall.webp" media="(max-aspect-ratio: 1/1)" fetchpriority="high">
+<link rel="preload" as="image" href="../art/atlas-base-w1280.webp" media="(min-aspect-ratio: 1/1)" fetchpriority="high">
+<link rel="preload" as="image" href="../art/atlas-base-t540.webp" media="(max-aspect-ratio: 1/1)" fetchpriority="high">
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
@@ -37,9 +37,9 @@
   <p class="menu-foot">A concept. The game is not built.</p>
 </nav>
 <main id="main">
-<section class="band " data-band="lovecraft">
-  <div class="band-art"><img data-art="lovecraft" alt="" fetchpriority="high"></div>
-  <canvas class="fx band-fx" data-fx="lovecraft" aria-hidden="true"></canvas>
+<section class="band band-ledger" data-band="atlas-base">
+  <div class="band-art"><img data-art="atlas-base" alt="" fetchpriority="high"></div><div class="lg-rules" aria-hidden="true"></div>
+  <canvas class="fx band-fx" data-fx="atlas-base" aria-hidden="true"></canvas>
   <div class="band-scrim"></div>
   <div class="band-copy wrap">
     <p class="kicker" data-r>The ledger</p>
@@ -48,11 +48,12 @@
   </div>
 </section>
 <section class="ledger">
-  <div class="wrap">
-    <p class="lede" data-r data-copy="legal.body"></p>
+  <div class="wrap"><p class="lede" data-r data-copy="legal.body"></p></div>
+  <div class="wrap ledger-grid">
+    <div class="l-art" id="lArt" aria-hidden="true"></div>
     <div class="rows" id="rows"></div>
-    <div class="sources" id="sources"></div>
   </div>
+  <div class="wrap"><div class="sources" id="sources"></div></div>
 </section>
 
 </main>

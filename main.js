@@ -11,8 +11,13 @@ const realm=id=>C.realms.find(r=>r.id===id);
 const sec=id=>C.sections.find(s=>s.id===id);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const portrait=()=>matchMedia('(max-aspect-ratio: 1/1)').matches;
-const artSrc=(a,tall)=>`${BASE}art/${a}-${(tall||portrait())?'tall':'wide'}.webp`;
-const ALT=D.alt||{};
+const VW=()=>innerWidth*Math.min(devicePixelRatio||1,1.5);
+const AV=D.avail||{};
+function artSet(a,tall,sm){const b=BASE+'art/'+a;
+  if(tall&&!sm)return{src:`${b}-${VW()>640?'tall':'t540'}.webp`,srcset:`${b}-t540.webp 540w, ${b}-tall.webp 810w`,sizes:'100vw'};
+  return{src:sm?`${b}-w720.webp`:`${b}-${VW()>1500?'wide':'w1280'}.webp`,srcset:`${b}-w720.webp 720w, ${b}-w1280.webp 1280w, ${b}-wide.webp 1920w`,sizes:sm?'(min-width:900px) 720px, 100vw':'(min-width:1700px) 1920px, 1280px'}}
+const artSrc=(a,tall)=>artSet(a,tall||portrait()).src;
+const ALT=Object.assign({},D.alt||{},{'atlas-base':(AV.plateAlt||{})['atlas-base']||''});
 const NAME={oz:'Oz',miskatonic:'Miskatonic Shore',wonderland:'Wonderland',baker_street:'Baker Street',carpathians:'Carpathian March',nautilus:'Nautilus Reach',wells:'Latter Day of Science',olympus:'Olympus',barsoom:'Barsoom',nights:'Thousand and One Nights',neverland:'Neverland',seeonee:'Seeonee',camelot:'Camelot',hispaniola:'The Hispaniola’s Sea',river_heights:'River Heights',flyleaf:'The Flyleaf'};
 
 /* ---------- copy fill ---------- */
@@ -23,7 +28,8 @@ $$('[data-copy]').forEach(el=>{const k=el.dataset.copy.split('.');let v;
   if(v!=null)el.textContent=v});
 
 /* ---------- art images ---------- */
-function fillArt(){$$('img[data-art]').forEach(im=>{const a=im.dataset.art,src=artSrc(a,im.dataset.tall);if(im.getAttribute('src')!==src)im.src=src;if(!im.alt&&ALT[a])im.alt=ALT[a]})}
+function fillArt(){$$('img[data-art]').forEach(im=>{const a=im.dataset.art,sm=!!im.dataset.sz,set=artSet(a,im.dataset.tall||(!sm&&portrait()),sm),key=set.srcset+set.sizes;
+  if(im.dataset.k!==key){im.dataset.k=key;im.sizes=set.sizes;im.srcset=set.srcset;im.src=set.src}if(!im.alt&&ALT[a]&&!im.hasAttribute('data-deco'))im.alt=ALT[a]})}
 fillArt();
 
 /* ---------- header, menu ---------- */
@@ -59,7 +65,10 @@ let mx=0,my=0,tmx=0,tmy=0;addEventListener('pointermove',e=>{tmx=e.clientX/inner
 
 /* bat sprites (art/sprites/) and the moon they cross */
 const BATS=[];
-{let n=0;const ims=[1,2,3].map(k=>{const im=new Image();im.onload=()=>{if(++n===3){BATS.push(...ims);rebuildFx()}};im.src=BASE+'art/sprites/bat-'+k+'.png';return im})}
+{const load=(names,done)=>{const ims=[];let left=names.length;names.forEach((nm,i)=>{const im=new Image();im.onload=()=>{ims[i]=im;if(!--left)done(ims.filter(Boolean))};im.onerror=()=>{if(!--left)done(ims.filter(Boolean))};im.src=BASE+'art/sprites/'+nm});};
+  const warm=(AV.warm&&AV.warm.length>=2)?AV.warm:null;
+  if(warm)load(warm,ims=>{if(ims.length>=2){BATS.push(...ims);rebuildFx()}});
+  else load(['bat-1.png','bat-2.png','bat-3.png'],ims=>{if(ims.length>=2){BATS.push(...ims);rebuildFx()}})}
 const moonCache={};
 function findMoon(img){const k=img.currentSrc||img.src;if(moonCache[k]!==undefined)return moonCache[k];if(!img.naturalWidth)return null;
   try{const w=160,h=Math.round(160*img.naturalHeight/img.naturalWidth),cv=document.createElement('canvas');cv.width=w;cv.height=h;const c=cv.getContext('2d');c.drawImage(img,0,0,w,h);
@@ -104,8 +113,9 @@ Object.keys(AMB).forEach(k=>{const host=$('section.'+k);if(!host)return;let cv=h
 function buildAmbs(){ambs.forEach(a=>{a.L=layer(a.cv,a.defs)})}
 
 /* parallax figures */
-const pins=$$('.pin img,.pf-in img,.road-art,.strip img');
+let pins=[];
 
+const TICKS=[],rebuilders=[];
 /* ---------- reveal on scroll ---------- */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
 function watch(root){$$('[data-r]',root).forEach(el=>io.observe(el))}
@@ -121,7 +131,7 @@ if(PAGE==='home'){
    ['forge/','V','The forge','A house to keep, a workshop, and a curator that tells you what is truly free.','olympus'],
    ['unlock/','VI','Unlock Day','Every 1 January, more of the library opens. The next door is counted below.','neverland'],
    ['ledger/','VII','The ledger','What is free, why, and what we leave alone.','lovecraft']];
-  $('#doors').innerHTML=DOORS.map(([h,n,t,p,a])=>`<li data-r><a href="${h}"><div class="d-art"><img data-art="${a}" loading="lazy" alt=""></div><span class="d-n">${n}</span><span class="d-t">${t}</span><span class="d-p">${p}</span></a></li>`).join('');
+  $('#doors').innerHTML=DOORS.map(([h,n,t,p,a])=>`<li data-r><a href="${h}"><div class="d-art"><img data-art="${a}" data-sz="sm" data-deco loading="lazy" alt=""></div><span class="d-n">${n}</span><span class="d-t">${t}</span><span class="d-p">${p}</span></a></li>`).join('');
   fillArt();
   const tIo=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('lit')}),{rootMargin:'-38% 0px -38% 0px'});$$('#turn p').forEach(p=>tIo.observe(p));
 }
@@ -141,7 +151,7 @@ if(PAGE==='worlds'){
     const s=document.createElement('div');s.className='scene';const misk=p.art==='lovecraft';if(misk)s.classList.add('misk');s.innerHTML=`<div class="a">${misk?'<div class="tilt">':''}<img alt="${esc(ALT[p.art]||'')}" decoding="async">${misk?'</div>':''}</div><canvas aria-hidden="true"></canvas>`;scenesEl.appendChild(s);
     const w=WAVE[p.art];if(w){const wv=document.createElement('div');wv.className='wv';wv.setAttribute('aria-hidden','true');wv.innerHTML='<img alt="">';const m=`linear-gradient(180deg,transparent ${w.from*100-4}%,#000 ${w.from*100+9}%)`;wv.style.webkitMaskImage=wv.style.maskImage=m;($('.tilt',s)||$('.a',s)).appendChild(wv)}
     scenes.push({el:s,art:$('.a',s),img:$('.a img',s),wv:$('.wv',s),cv:$('canvas',s),loaded:false,L:null,r:i===0?1:0,wave:w,key:p.art});
-    const el=document.createElement('article');el.className='plate';el.setAttribute('aria-label',`Plate ${p.numeral}: ${r.name}`);
+    const el=document.createElement('article');el.className='plate plate-'+p.art;el.setAttribute('aria-label',`Plate ${p.numeral}: ${r.name}`);
     el.innerHTML=`<div class="t"><div class="num" aria-hidden="true">Plate ${p.numeral}</div><h2>${esc(r.name)}</h2><p class="hd">${esc(r.headline)}</p><p class="bd">${esc(r.body)}</p><p class="who"><b>Who walks here</b>${esc(r.npcs)}</p><button class="btn" data-sheet="${r.id}">What is free, and what is not</button></div>
     <div class="q"><blockquote>${esc(p.quote)}</blockquote><cite><b>${esc(p.who)}</b>${esc(p.work)}, ${esc(p.where)}. <a href="https://www.gutenberg.org/ebooks/${p.pg}" target="_blank" rel="noopener">Read the text</a></cite></div>`;
     platesEl.appendChild(el);plates.push(el);
@@ -197,7 +207,7 @@ if(PAGE==='worlds'){
       if(i>0&&r>0&&r<1)trans=Math.sin(Math.PI*r);
       const pl=plates[i],tin=i===0?1:clamp((p-(i-.12))/.3),tout=i===N-1?0:clamp((p-(i+.58))/.3),a=Math.min(ease(tin),1-ease(tout));
       pl.style.opacity=a.toFixed(3);pl.style.transform=`translate3d(0,${((1-a)*(tout>0?-26:30)).toFixed(1)}px,0)`;pl.classList.toggle('on',a>.6);pl.style.visibility=a<=.001?'hidden':'visible';pl.inert=a<.5}
-    const cur=clamp(Math.round(p-.15),0,N-1);if(cur!==activeNow||force){activeNow=cur;$$('button',railEl).forEach((b,i)=>{b.classList.toggle('on',i===cur);b.setAttribute('aria-current',i===cur?'step':'false')})}
+    const cur=clamp(Math.round(p-.15),0,N-1);if(cur!==activeNow||force){activeNow=cur;$$('button',railEl).forEach((b,i)=>{b.classList.toggle('on',i===cur);i===cur?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current')})}
     hint.style.opacity=p<.12?1:0;
     if(veil.c){const c=veil.c;c.clearRect(0,0,veil.W,veil.H);
       if(trans>.01&&!reduce){for(const q of veil.p){q.x+=q.v*dt;if(q.x>1.3)q.x=-.4;if(q.x<-.5)q.x=1.3;const w=veil.W*q.s*1.1;c.globalAlpha=trans*.5;c.drawImage(veil.sprite,q.x*veil.W-w*.2,q.y*veil.H-w*.25,w,w*.5)}c.globalAlpha=1}
@@ -294,25 +304,38 @@ if(PAGE==='atlas'){
 
 /* ========== PEOPLE: cast with engraved busts ========== */
 if(PAGE==='people'){
-  const SAY=[['The Cheshire Cat','“We’re all mad here.”','Lewis Carroll, Alice’s Adventures in Wonderland, chapter VI, “Pig and Pepper”','cheshire-cat','wonderland'],
-   ['The Hatter','“Why is a raven like a writing-desk?”','Lewis Carroll, Alice’s Adventures in Wonderland, chapter VII, “A Mad Tea-Party”','mad-hatter','wonderland'],
-   ['Sherlock Holmes','“You see, but you do not observe.”','Arthur Conan Doyle, “A Scandal in Bohemia,” The Adventures of Sherlock Holmes','sherlock-holmes','sherlock'],
-   ['Count Dracula','“I am Dracula; and I bid you welcome, Mr. Harker, to my house.”','Bram Stoker, Dracula, chapter II','count-dracula','dracula'],
-   ['Captain Nemo','“The sea is everything.”','Jules Verne, Twenty Thousand Leagues under the Sea, part I, chapter X','captain-nemo','verne'],
-   ['Peter','“Second to the right, and then straight on till morning.”','J. M. Barrie, Peter and Wendy, chapter III','peter','neverland']];
-  const bust=$('#bust'),spWho=$('#spWho'),spLine=$('#spLine'),spSrc=$('#spSrc'),spTabs=$('#spTabs');
-  bust.innerHTML=SAY.map((s,i)=>`<div class="b" data-i="${i}"><img alt="An engraved bust of ${esc(s[0])}." loading="${i<2?'eager':'lazy'}" data-k="${s[3]}" data-f="${s[4]}"></div>`).join('')+'<figcaption id="bustCap"></figcaption>';
-  const CA=D.castAlt||{};
-  $$('img',bust).forEach(im=>{const k=im.dataset.k;if(CA[k])im.alt=CA[k];im.onerror=()=>{im.onerror=null;im.src=artSrc(im.dataset.f,true);im.parentNode.classList.add('fallback')};im.src=BASE+'art/cast/'+k+'-paper.webp'});
+  const SAY=[['The Cheshire Cat','“We’re all mad here.”','Lewis Carroll, Alice’s Adventures in Wonderland, chapter VI, “Pig and Pepper”','cheshire-cat','wonderland',
+     ['It remembers which fork you took, and does not say whether it was the wrong one.','It fades from the tail first, and comes back from the smile.','It will answer anything, once, and mean it exactly.']],
+   ['The Hatter','“Why is a raven like a writing-desk?”','Lewis Carroll, Alice’s Adventures in Wonderland, chapter VII, “A Mad Tea-Party”','mad-hatter','wonderland',
+     ['It is always tea-time, so he keeps your seat warm and moves the cups along.','He remembers every riddle you failed to answer, and forgives you for it.','He still owes ten and sixpence, and will not say for what.']],
+   ['Sherlock Holmes','“You see, but you do not observe.”','Arthur Conan Doyle, “A Scandal in Bohemia,” The Adventures of Sherlock Holmes','sherlock-holmes','sherlock',
+     ['He knows where you have been by the mud on your left boot.','He keeps a note of what you did not mention.','He will trust you with a case, and never with a guess.']],
+   ['Count Dracula','“I am Dracula; and I bid you welcome, Mr. Harker, to my house.”','Bram Stoker, Dracula, chapter II','count-dracula','dracula',
+     ['He remembers the hour you arrived, and that you were made welcome.','He asks after your journey, and listens to the answer twice.','His house keeps your name in a room you were not shown.']],
+   ['Captain Nemo','“The sea is everything.”','Jules Verne, Twenty Thousand Leagues under the Sea, part I, chapter X','captain-nemo','verne',
+     ['He remembers the depth at which you first looked out through the glass.','He does not ask where you come from, only where you will not go.','The ship keeps your berth, and the sea keeps the rest.']],
+   ['Peter','“Second to the right, and then straight on till morning.”','J. M. Barrie, Peter and Wendy, chapter III','peter','neverland',
+     ['He remembers your name for exactly as long as you are in the room.','He has not forgotten you; he has only gone on to being someone else.','He will take you second to the right, and not look back to see if you follow.']]];
+  const bust=$('#bust'),spWho=$('#spWho'),spLine=$('#spLine'),spSrc=$('#spSrc'),spTabs=$('#spTabs'),spMem=$('#spMem');
+  const CA=D.castAlt||{},cart=!!AV.cartouche;
+  if(cart)bust.classList.add('framed');
+  bust.innerHTML=SAY.map((s,i)=>`<div class="b" data-i="${i}"><img alt="${esc(CA[s[3]]||'An engraved bust of '+s[0]+'.')}" data-k="${s[3]}" data-f="${s[4]}" decoding="async"></div>`).join('')+(cart?`<img class="frame" alt="" aria-hidden="true" src="${BASE}art/cartouche.png">`:'');
+  const loadBust=i=>{const im=$$('img',bust)[i%SAY.length];if(!im||im.getAttribute('src'))return;const k=im.dataset.k;im.onerror=()=>{im.onerror=null;im.src=artSrc(im.dataset.f,true);im.parentNode.classList.add('fallback')};
+    im.srcset=`${BASE}art/cast/${k}-paper-w560.webp 560w, ${BASE}art/cast/${k}-paper.webp 864w`;im.sizes='(min-width:900px) 560px, 80vw';im.src=`${BASE}art/cast/${k}-paper-w560.webp`};
   spTabs.innerHTML=SAY.map((s,i)=>`<button role="tab" aria-selected="false" data-i="${i}">${esc(s[0])}</button>`).join('');
   let sayI=0,sayTimer=null,sayVis=false;
-  function say(i){clearTimeout(sayTimer);sayI=i;const [w,l,s]=SAY[i];spWho.textContent=w;spSrc.textContent=s;
+  function say(i){clearTimeout(sayTimer);sayI=i;const [w,l,s,,,mem]=SAY[i];spWho.textContent=w;spSrc.textContent=s;loadBust(i);loadBust(i+1);
+    spMem.innerHTML=mem.map(m=>`<li>${esc(m)}</li>`).join('');spMem.classList.remove('on');
     $$('button',spTabs).forEach((b,k)=>{b.classList.toggle('on',k===i);b.setAttribute('aria-selected',k===i)});
     $$('.b',bust).forEach((b,k)=>b.classList.toggle('on',k===i));
-    if(reduce){spLine.textContent=l;return}let typed=0;spLine.textContent='';
-    (function step(){typed++;spLine.textContent=l.slice(0,typed);if(typed<l.length)sayTimer=setTimeout(step,38+Math.random()*30);else sayTimer=setTimeout(()=>say((sayI+1)%SAY.length),5600)})()}
+    const done=()=>{spMem.classList.add('on');sayTimer=setTimeout(()=>say((sayI+1)%SAY.length),reduce?9000:7600)};
+    if(reduce){spLine.textContent=l;done();return}let typed=0;spLine.textContent='';
+    (function step(){typed++;spLine.textContent=l.slice(0,typed);if(typed<l.length)sayTimer=setTimeout(step,38+Math.random()*30);else sayTimer=setTimeout(done,500)})()}
   spTabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)say(+b.dataset.i)});
   new IntersectionObserver(es=>{if(es[0].isIntersecting&&!sayVis){sayVis=true;say(0)}}).observe($('#speaker'));
+  const ROOMS=[['wonderland','The Cheshire Cat and the Hatter','wonderland'],['baker_street','Sherlock Holmes','sherlock'],['carpathians','Count Dracula','dracula'],['nautilus','Captain Nemo','verne'],['neverland','Peter','neverland']];
+  $('#roomList').innerHTML=ROOMS.map(([id,who,art],i)=>{const r=realm(id);return`<article class="room ${i%2?'r':'l'}" data-r><div class="room-art"><img data-art="${art}" data-sz="sm" data-deco loading="lazy" alt=""></div><div class="room-t wrap"><p class="kicker">${esc(who)}</p><h3>${esc(r.name)}</h3><p>${esc(r.headline)}</p><a class="link" href="../worlds/#plate-${(PLATES.findIndex(p=>p.realm===id)>=0?['I','II','III','IV','V','VI','VII','VIII','IX','X'][PLATES.findIndex(p=>p.realm===id)]:'I')}">See the plate <span aria-hidden="true">→</span></a></div></article>`}).join('');
+  fillArt();
 }
 
 /* ========== JOURNEYS ========== */
@@ -321,40 +344,130 @@ if(PAGE==='journeys'){
   const STRIP={tide_table:['lovecraft'],silver_shoe:['sherlock','oz'],wine_dark:['verne','olympus'],grammar:['camelot','wonderland'],lychgate:['dracula','neverland']};
   const SN={lovecraft:'Miskatonic Shore',sherlock:'Baker Street',oz:'Oz',verne:'Nautilus Reach',olympus:'Olympus',camelot:'Camelot',wonderland:'Wonderland',dracula:'Carpathian March',neverland:'Neverland'};
   $('#routes').innerHTML=C.journeys.filter(j=>STRIP[j.id]).map((j,n)=>{const r=ROUTES[j.id],a=STRIP[j.id];
-    const fig=a.length===2?`<figure class="strip"><div class="l"><img loading="lazy" alt="${esc(ALT[a[0]]||'')}" data-art="${a[0]}"></div><div class="r"><img loading="lazy" alt="${esc(ALT[a[1]]||'')}" data-art="${a[1]}"></div><i class="thread"></i><span class="nm a">${SN[a[0]]}</span><span class="nm b">${SN[a[1]]}</span></figure>`
-      :`<figure class="strip one"><div class="l"><img loading="lazy" alt="${esc(ALT[a[0]]||'')}" data-art="${a[0]}"></div><span class="nm b">${SN[a[0]]}, where the River Heights trail ends</span></figure>`;
+    const fig=a.length===2?`<figure class="strip"><div class="l"><img loading="lazy" decoding="async" alt="${esc(ALT[a[0]]||'')}" data-sz="sm" data-art="${a[0]}"></div><div class="r"><img loading="lazy" decoding="async" alt="${esc(ALT[a[1]]||'')}" data-sz="sm" data-art="${a[1]}"></div><i class="thread"></i><span class="nm a">${SN[a[0]]}</span><span class="nm b">${SN[a[1]]}</span></figure>`
+      :`<figure class="strip one"><div class="l"><img loading="lazy" decoding="async" alt="${esc(ALT[a[0]]||'')}" data-sz="sm" data-art="${a[0]}"></div><span class="nm b">${SN[a[0]]}, where the River Heights trail ends</span></figure>`;
     return`<li data-r>${fig}<div class="rt"><span class="rn">${['I','II','III','IV','V'][n]}</span><h2>${esc(j.headline)}</h2><div class="path"><span>${r[0]}</span><i></i><span>${r[1]}</span></div></div><p>${esc(j.body)}</p></li>`}).join('');
   fillArt();$$('.routes li').forEach(el=>io.observe(el));
 }
 
 /* ========== FORGE ========== */
 if(PAGE==='forge'){
-  const hImg=$('#hearthImg');hImg.onerror=()=>{hImg.onerror=null;hImg.src=artSrc('camelot');$('#hearth').classList.add('fallback')};hImg.src=BASE+'art/hearth-plate.webp';
+  const PA=AV.plateAlt||{};
+  const mask=`url(${BASE}art/ink-wipe.png)`;
+  /* one engine for the three plates: ink draws on, the lit half follows the scroll, each plate has its own small weather */
+  function plateScene(id,nm,cfg){
+    const el=$('#'+id);if(!el)return;if(el.hidden){if(!AV[id==='hearth'?'hearth':id])return;el.hidden=false}
+    const art=$('#'+id+'Art'),pan=$('#'+id+'Pan'),im=$('#'+id+'Img'),dimL=$('#'+id+'DimL')||$('#dimL'),dimR=$('#'+id+'DimR')||$('#dimR'),hn=$$('.hn',pan),rule=$$('.fs-rule rect,.fs-rule line',pan);
+    im.srcset=`${BASE}art/${nm}-w1280.webp 1280w, ${BASE}art/${nm}.webp 1920w`;im.sizes='100vw';im.src=BASE+'art/'+nm+(VW()>1500?'.webp':'-w1280.webp');if(id!=='hearth')im.loading='lazy';if(PA[nm])im.alt=PA[nm];
+    im.style.webkitMaskImage=im.style.maskImage=mask;im.style.webkitMaskSize=im.style.maskSize='250% 100%';im.style.webkitMaskRepeat=im.style.maskRepeat='no-repeat';
+    let ink=reduce?1:0,started=reduce,t0=0,L=null;
+    const setInk=k=>{const e=1-Math.pow(1-k,2.2);im.style.webkitMaskPosition=im.style.maskPosition=`${(1-e)*100}% 0`;rule.forEach(r=>r.style.strokeDashoffset=String(1-clamp(k*2.2)));hn.forEach((h,i)=>h.classList.toggle('on',k>.55+i*.1))};
+    setInk(ink);
+    const build=()=>{L=layer($('#'+id+'Fx'),cfg.fx||[]);cfg.init&&cfg.init(L)};
+    rebuilders.push(build);build();
+    TICKS.push((dt,now)=>{const r=art.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;
+      if(!started&&r.top<innerHeight*.7){started=true;t0=now}
+      if(started&&ink<1){ink=clamp((now-t0)/4600);setInk(ink)}
+      const pw=pan.offsetWidth,aw=art.clientWidth,prog=clamp((innerHeight*.9-r.top)/(r.height+innerHeight*.5));
+      pan.style.transform=reduce?'none':`translate3d(${-(pw-aw)*clamp(prog*1.25)}px,0,0)`;
+      dimL.style.opacity=(clamp((prog-.45)/.3)*.55).toFixed(2);dimR.style.opacity=((1-clamp((prog-.2)/.3))*.55).toFixed(2);
+      if(L){if(!reduce){runLayer(L,dt,now);cfg.draw&&cfg.draw(L,dt,now,ink)}}
+      cfg.frame&&cfg.frame(dt,now,ink)})}
+  const glow=$('#hearthGlow');let sparks=[];
+  plateScene('hearth','hearth-plate',{
+    fx:[['smoke',{x:.298,y:.165,n:15,a:.3,c:'92,80,66'}],['smoke',{x:.302,y:.172,n:6,a:.18,c:'60,52,44'}]],
+    init:()=>{sparks=[...Array(14)].map(()=>({x:.73+(Math.random()-.5)*.05,y:.47,v:.02+Math.random()*.04,ph:Math.random()*6.28,l:Math.random()}))},
+    frame:(dt,now,ink)=>{const f=.62+.2*Math.sin(now*.011)+.12*Math.sin(now*.027+1.3)+.06*Math.sin(now*.061);glow.style.opacity=(ink>.5?clamp(f)*clamp((ink-.5)*3):0).toFixed(3);glow.style.transform=`translate(-50%,-50%) scale(${(.96+f*.07).toFixed(3)})`},
+    draw:(L,dt,now)=>{const c=L.c;c.save();for(const q of sparks){q.l+=dt*.4;q.y-=q.v*dt;q.x+=Math.sin(now*.002+q.ph)*.0006;if(q.l>1){q.l=0;q.y=.47;q.x=.73+(Math.random()-.5)*.05}c.globalAlpha=Math.sin(Math.PI*q.l)*glow.style.opacity*.8;c.fillStyle='#d9742a';c.fillRect(q.x*L.W,q.y*L.H,1.8,1.8)}c.restore();c.globalAlpha=1}});
+  /* workshop: window light with dust turning in it, and an occasional spark off the lathe head */
+  let motes=[],bursts=[],nextSpark=2;
+  plateScene('workshop','workshop-plate',{
+    init:()=>{motes=[...Array(34)].map(()=>({u:Math.random(),v:Math.random(),s:.5+Math.random()*1.4,ph:Math.random()*6.28}));bursts=[];nextSpark=1.5},
+    draw:(L,dt,now,ink)=>{if(ink<.7)return;const c=L.c,W=L.W,H=L.H,k=clamp((ink-.7)*3),fl=.85+.15*Math.sin(now*.0007);
+      const P=[[.088,.33],[.124,.36],[.31,.76],[.168,.76]];c.save();c.globalAlpha=.2*k*fl;const g=c.createLinearGradient(.1*W,.33*H,.25*W,.76*H);g.addColorStop(0,'rgba(255,214,140,.9)');g.addColorStop(1,'rgba(255,214,140,0)');c.fillStyle=g;c.beginPath();P.forEach((p,i)=>i?c.lineTo(p[0]*W,p[1]*H):c.moveTo(p[0]*W,p[1]*H));c.closePath();c.fill();c.restore();
+      for(const m of motes){m.u+=(Math.sin(now*.0004+m.ph)*.004)*dt+dt*.002;m.v+=(Math.cos(now*.0005+m.ph)*.004+.003)*dt;if(m.v>1){m.v=0;m.u=Math.random()}
+        const t=m.v,x=lerp(.098,.24,t)+m.u*lerp(.03,.15,t),y=lerp(.34,.75,t);c.globalAlpha=.6*k*Math.sin(Math.PI*clamp(t))*(.5+.5*Math.sin(now*.002+m.ph));c.fillStyle='#fff0c8';c.beginPath();c.arc(x*W,y*H,m.s,0,6.28);c.fill()}
+      nextSpark-=dt;if(nextSpark<=0){nextSpark=3+Math.random()*4;for(let i=0;i<9;i++)bursts.push({x:.168,y:.53,vx:(Math.random()-.2)*.14,vy:-(.05+Math.random()*.12),l:0,m:.5+Math.random()*.5})}
+      for(let i=bursts.length-1;i>=0;i--){const q=bursts[i];q.l+=dt;q.vy+=.35*dt;q.x+=q.vx*dt;q.y+=q.vy*dt;if(q.l>q.m){bursts.splice(i,1);continue}c.globalAlpha=1-q.l/q.m;c.fillStyle='#e0802e';c.fillRect(q.x*W,q.y*H,2,2)}c.globalAlpha=1}});
+  /* gate: ivy leaves let go and drift down; a pen-dot walks the leaf's arc on the plan */
+  let leaves=[];
+  const mkLeaf=(first)=>{const left=Math.random()<.5;return{x:(left?.04+Math.random()*.1:.33+Math.random()*.07),y:first?.45+Math.random()*.45:.45+Math.random()*.1,v:.018+Math.random()*.02,ph:Math.random()*6.28,r:Math.random()*6.28,vr:(Math.random()-.5)*1.4,s:5+Math.random()*4}};
+  plateScene('gate','gate-plate',{
+    init:()=>{leaves=[...Array(9)].map(()=>mkLeaf(true))},
+    draw:(L,dt,now,ink)=>{if(ink<.7)return;const c=L.c,W=L.W,H=L.H,k=clamp((ink-.7)*3);
+      for(const q of leaves){q.y+=q.v*dt;q.x+=Math.sin(now*.0009+q.ph)*.012*dt;q.r+=q.vr*dt;if(q.y>.93){Object.assign(q,mkLeaf(false))}
+        c.save();c.translate(q.x*W,q.y*H);c.rotate(q.r);c.scale(1,.55+.45*Math.abs(Math.sin(now*.002+q.ph)));c.globalAlpha=.8*k*clamp((.93-q.y)*10);c.fillStyle='#4a4a28';c.strokeStyle='#26261a';c.lineWidth=.8;
+        c.beginPath();c.moveTo(-q.s,0);c.quadraticCurveTo(0,-q.s*.8,q.s,0);c.quadraticCurveTo(0,q.s*.8,-q.s,0);c.fill();c.beginPath();c.moveTo(-q.s,0);c.lineTo(q.s,0);c.stroke();c.restore()}
+      const T=(now*.00016)%1,u=clamp(T*1.5),a=u*Math.PI/2,x=(960+402+93*Math.sin(a))/1920,y=(378-118*Math.cos(a))/1080;
+      c.save();c.globalAlpha=k*Math.sin(Math.PI*u)*.9;c.fillStyle='#2a1a0c';for(let i=0;i<6;i++){const b=Math.max(0,a-i*.05);c.globalAlpha*=.72;c.beginPath();c.arc((960+402+93*Math.sin(b))/1920*W,(378-118*Math.cos(b))/1080*H,3.2-i*.4,0,6.28);c.fill()}c.restore();c.globalAlpha=1}});
   const CON=[['you','I want a lighthouse on a seam, where the lamp keeps Neverland’s time.'],
    ['cur','A lighthouse is plain masonry; it belongs to nobody. Neverland’s clock is another matter. Barrie gave it to a crocodile, so I can set your lamp ticking on that rule and cite the passage when you want it. Which seam should it stand on?','Sources: Barrie, Peter and Wendy, 1911.'],
    ['you','Between the Hispaniola’s coast and the Miskatonic Shore.'],
    ['cur','Two weathers meet there: a schooner’s sea, and a sea that will not keep its geometry. I have kept the keeper’s tools to what Stevenson and Lovecraft actually describe, and left out any later franchise look. Shall I place the lamp, and write the plaque with its source?','Sources: Stevenson, 1883; Lovecraft, 1928. Nothing here is a protected design.']];
   const con=$('#console');let conVis=false;
-  function runCon(){con.innerHTML='<p class="slip-h">From the Curator’s day-book</p>';let i=0;(function next(){if(i>=CON.length){setTimeout(()=>{if(conVis)runCon()},9000);return}
-    const [k,t,sm]=CON[i++];const d=document.createElement('p');d.className='t '+k;const who=document.createElement('b');who.textContent=k==='you'?'You':'Curator';const sp=document.createElement('span');d.append(who,sp);con.appendChild(d);
+  function runCon(){con.innerHTML='<svg class="brace" viewBox="0 0 30 400" preserveAspectRatio="none" aria-hidden="true"><path d="M26 2C8 2 18 90 6 120C-2 150 12 190 4 200C12 210 -2 250 6 280C18 310 8 398 26 398" pathLength="1"/></svg><p class="mn-h">In the margin, in the Curator’s hand</p>';con.classList.remove('drawn');requestAnimationFrame(()=>con.classList.add('drawn'));let i=0;
+    (function next(){if(i>=CON.length){setTimeout(()=>{if(conVis)runCon()},11000);return}
+    const [k,t,sm]=CON[i++];const d=document.createElement('p');d.className='m '+k;const who=document.createElement('b');who.textContent=k==='you'?'you asked':'the Curator';const sp=document.createElement('span');d.append(who,sp);con.appendChild(d);
     const fin=()=>{if(sm){const s=document.createElement('small');s.textContent=sm;d.appendChild(s)}};
-    if(reduce){sp.textContent=t;fin();return next()}d.classList.add('caret');let n=0;(function ty(){n+=k==='you'?2:3;sp.textContent=t.slice(0,n);if(n<t.length)setTimeout(ty,24);else{d.classList.remove('caret');fin();setTimeout(next,k==='you'?900:1400)}})()})()}
+    if(reduce){sp.textContent=t;fin();return next()}d.classList.add('caret');let n=0;(function ty(){n+=k==='you'?2:2;sp.textContent=t.slice(0,n);if(n<t.length)setTimeout(ty,k==='you'?30:38);else{d.classList.remove('caret');fin();setTimeout(next,k==='you'?900:1500)}})()})()}
   new IntersectionObserver(es=>{conVis=es[0].isIntersecting;if(conVis&&!con.dataset.run){con.dataset.run=1;runCon()}}).observe(con);
 }
 
 /* ========== UNLOCK ========== */
 if(PAGE==='unlock'){
-  $('#opens').innerHTML=C.public_domain_day_2027.items.map(i=>`<li data-r><b>${esc(i.title)}</b><em>${esc(i.credit)}</em><span>${esc(i.note)}</span></li>`).join('');
+  const items=C.public_domain_day_2027.items;
+  $('#opens').innerHTML=items.map(i=>`<li data-r><b>${esc(i.title)}</b><em>${esc(i.credit)}</em><span>${esc(i.note)}</span></li>`).join('');
   $('#phases').innerHTML=C.roadmap.map(p=>`<li data-r><h3>${esc(p.headline)}</h3><p>${esc(p.body)}</p></li>`).join('');
   const RA=['camelot','sherlock','verne','olympus','neverland'];
-  $('#roadArt').innerHTML=RA.map((a,i)=>`<img alt="" loading="lazy" data-art="${a}"${i===0?' class="on"':''}>`).join('');fillArt();
+  $('#roadArt').innerHTML=RA.map((a,i)=>`<img alt="" data-art="${a}" data-sz="sm" data-deco loading="lazy"${i===0?' class="on"':''}>`).join('');fillArt();
   const ph=[...$('#phases').children];
   const phIo=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const i=ph.indexOf(e.target);$$('#roadArt img').forEach((m,k)=>m.classList.toggle('on',k===i));ph.forEach((l,k)=>l.classList.toggle('cur',k===i))}}),{rootMargin:'-42% 0px -42% 0px'});ph.forEach(l=>phIo.observe(l));
+  /* a dial whose lamp keeps the seconds */
+  const tk=$('#ticks');let h='';for(let i=0;i<60;i++){const a=i*Math.PI/30,r0=i%5?238:226,r1=252;h+=`<line class="tk${i%5?'':' mj'}" x1="${(Math.cos(a)*r0).toFixed(1)}" y1="${(Math.sin(a)*r0).toFixed(1)}" x2="${(Math.cos(a)*r1).toFixed(1)}" y2="${(Math.sin(a)*r1).toFixed(1)}"/>`}tk.innerHTML=h;
+  const tks=$$('.tk',tk),lamp=$('#lampDot'),candle=$('#candle'),dial=$('#dial');
+  TICKS.push((dt,now)=>{if(!vis(dial))return;const d=new Date(),sec=d.getSeconds()+d.getMilliseconds()/1000,ang=sec/60*Math.PI*2-Math.PI/2,fl=.85+.1*Math.sin(now*.013)+.05*Math.sin(now*.031);
+    lamp.setAttribute('cx',Math.cos(ang)*245);lamp.setAttribute('cy',Math.sin(ang)*245);lamp.setAttribute('opacity',fl.toFixed(2));
+    tks.forEach((e,i)=>{const a=i/60*Math.PI*2-Math.PI/2;let da=Math.abs(a-ang);da=Math.min(da,Math.PI*2-da);e.style.opacity=(.22+.78*Math.max(0,1-da/.75)).toFixed(2)});
+    candle.style.transform=`translate(calc(-50% + ${(Math.cos(ang)*34).toFixed(1)}px),calc(-50% + ${(Math.sin(ang)*22).toFixed(1)}px))`;candle.style.opacity=(.8+.2*Math.sin(now*.009)).toFixed(2)});
+  /* an engraved calendar whose leaves are torn away, day by day, until the morning */
+  const MON=['January','February','March','April','May','June','July','August','September','October','November','December'],WD=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  const END=new Date(2027,0,1,12),stack=$('#leafStack');
+  const day0=()=>{const d=new Date();d.setHours(12,0,0,0);return d};
+  const leaf=(d)=>{const left=Math.round((END-d)/864e5),fin=left<=0;return`<div class="leaf${fin?' fin':''}"><div class="lf-top"><span>${MON[d.getMonth()]}</span><span>${d.getFullYear()}</span></div><div class="lf-day">${d.getDate()}</div><div class="lf-wd">${WD[d.getDay()]}</div><div class="lf-foot">${fin?'Public Domain Day':(left===1?'one day remains':left+' days remain')}</div></div>`};
+  let cur=day0(),busy=false,timer=null,torn=0,lv=false;
+  const mk=d=>{const w=document.createElement('div');w.className='lf-slot';w.innerHTML=leaf(d);w._d=new Date(d);return w};
+  const nextD=d=>{const n=new Date(d);n.setDate(n.getDate()+1);return n};
+  const fill=()=>{stack.innerHTML='';let d=new Date(cur);const ws=[];for(let k=0;k<3;k++){ws.push(mk(d));d=nextD(d)}ws.reverse().forEach(w=>stack.appendChild(w));layout()};
+  const layout=()=>{[...stack.children].forEach((w,i,a)=>{const k=a.length-1-i;w.style.zIndex=10-k;w.style.setProperty('--k',k)})};
+  function tear(){const top=stack.lastElementChild;if(!top)return;top.classList.add('tear');torn++;const nd=nextD(top._d);
+    setTimeout(()=>{top.remove();cur=new Date(nd);const n=new Date(cur);n.setDate(n.getDate()+2);if(n<=END||true){const w=mk(n);stack.insertBefore(w,stack.firstChild)}layout()},1000)}
+  function loop(){clearTimeout(timer);if(!lv)return;const left=Math.round((END-cur)/864e5);
+    if(left<=0){timer=setTimeout(()=>{cur=day0();torn=0;fill();timer=setTimeout(loop,3200)},12000);return}
+    tear();timer=setTimeout(loop,left>24||torn<3?4200:Math.max(520,Math.min(4200,left>8?680:1400)))}
+  fill();
+  new IntersectionObserver(es=>{lv=es[0].isIntersecting;if(lv&&!timer&&!reduce){timer=setTimeout(loop,2600)}if(!lv){clearTimeout(timer);timer=null}}).observe($('#leafWrap'));
+  /* the 1931 title pages, drifting past like pages laid on a table */
+  const U=AV.unlock||[];
+  if(U.length){const nrm=x=>String(x).toLowerCase().replace(/[^a-z0-9]/g,'');
+    const figs=U.map((u,i)=>{const key=nrm(u.file.replace(/\.webp$/,'')),it=items.find(t=>{const n=nrm(t.title);return n.includes(key)||key.includes(n)||key.includes(nrm(t.title.replace(/^The /,'')))});
+      const title=u.title||(it?it.title:(u.file.replace(/\.webp$/,'').replace(/[-_]+/g,' ').replace(/\b\w/g,c=>c.toUpperCase())));
+      const base=BASE+'art/unlock/'+u.file;const au=u.author||(it&&it.credit)||'';return`<figure class="tp" style="--rot:${(((i*37)%7)-3)*.55}deg;--dy:${((i*53)%5-2)*14}px"><img src="${base.replace('.webp','-w560.webp')}" srcset="${base.replace('.webp','-w560.webp')} 560w, ${base} 1000w" sizes="(min-width:900px) 420px, 70vw" loading="lazy" decoding="async" alt="${esc(u.alt||('Title page of '+title+', 1931'))}"><figcaption><b>${esc(title)}</b>${au?'<em>'+esc(au)+', 1931</em>':''}</figcaption></figure>`});
+    const trk=$('#tTrack');trk.innerHTML=figs.join('')+figs.join('').replace(/loading="lazy"/g,'loading="lazy" aria-hidden="true"').replace(/alt="[^"]*"/g,'alt=""');$('#titles').hidden=false;
+    let x=0,hov=false;trk.addEventListener('pointerenter',()=>hov=true);trk.addEventListener('pointerleave',()=>hov=false);
+    const all=$$('.tp',trk);all.forEach(f=>{f.dataset.dy=parseFloat(f.style.getPropertyValue('--dy'));f.dataset.rot=parseFloat(f.style.getPropertyValue('--rot'))});
+    TICKS.push((dt)=>{if(!vis($('#titles')))return;const half=trk.scrollWidth/2;if(!reduce&&!hov)x=(x+dt*26)%half;trk.style.transform=`translate3d(${-x}px,0,0)`;
+      const cx=innerWidth/2;all.forEach(f=>{const r=f.getBoundingClientRect();if(r.right<-50||r.left>innerWidth+50)return;const c=((r.left+r.width/2)-cx)/innerWidth;f.style.setProperty('--dy',((+f.dataset.dy||0)+Math.sin(c*3.2)*22).toFixed(1)+'px');f.style.setProperty('--rot',((+f.dataset.rot||0)+c*2.2).toFixed(2)+'deg')})})}
 }
 
 /* ========== LEDGER ========== */
 if(PAGE==='ledger'){
-  $('#rows').innerHTML=C.realms.map(r=>`<div class="row" data-r><h3>${esc(r.name)}<small>${esc(r.headline)}</small></h3><p><b>Free, and why</b>${esc(r.basis)}</p><p><b>Not free, and not used</b>${esc(r.caution)}</p></div>`).join('');
+  const RN=['I','II','III','IV','V','VI','VII','VIII','IX','X'];
+  $('#rows').innerHTML=C.realms.map((r,i)=>{const pi=PLATES.findIndex(p=>p.realm===r.id),art=pi>=0?PLATES[pi].art:'atlas-base';
+    return`<div class="row" data-r data-want="${art}"><h3><span class="nm">${esc(r.name)}</span><i class="lead"></i><span class="pl">${pi>=0?'Plate '+RN[pi]:'mapped, not yet painted'}</span></h3><p class="rh">${esc(r.headline)}</p><div class="cols"><p><b>Free, and why</b>${esc(r.basis)}</p><p><b>Not free, and not used</b>${esc(r.caution)}</p></div></div>`}).join('');
+  const arts=[...new Set($$('#rows .row').map(r=>r.dataset.want))],lArt=$('#lArt');
+  lArt.innerHTML=arts.map(a=>`<img data-want="${a}" data-sz="sm" data-deco alt="">`).join('');
+  const on=a=>{$$('img',lArt).forEach(im=>{const m=im.dataset.want===a;if(m&&!im.dataset.art){im.dataset.art=a;fillArt()}im.classList.toggle('on',m)})};on(arts[0]);
+  {const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)on(e.target.dataset.want)}),{rootMargin:'-45% 0px -50% 0px'});$$('#rows .row').forEach(r=>o.observe(r))}
   $('#sources').innerHTML=`<h3>Where this was checked</h3><ul>
 <li><a href="https://campuspress.yale.edu/copyrightconversations/2026/01/">Yale Library, Public Domain Day 2026</a>: 1930 works free from 1 January 2026, including the first four Nancy Drew novels.</li>
 <li><a href="https://www.latimes.com/business/story/2025-12-30/cartoons-in-public-domain-blondie-dagwood-copyright-what-to-know">Los Angeles Times, 30 December 2025</a>: what the 1930 entries do and do not free.</li>
@@ -366,11 +479,12 @@ if(PAGE==='ledger'){
 <li>Quoted passages: <a href="https://www.gutenberg.org/ebooks/55">Oz</a>, <a href="https://www.gutenberg.org/ebooks/11">Alice</a>, <a href="https://www.gutenberg.org/ebooks/2350">His Last Bow</a>, <a href="https://www.gutenberg.org/ebooks/68283">The Call of Cthulhu</a>, <a href="https://www.gutenberg.org/ebooks/345">Dracula</a>, <a href="https://www.gutenberg.org/ebooks/164">Twenty Thousand Leagues</a>, <a href="https://www.gutenberg.org/ebooks/1727">the Odyssey</a>, <a href="https://www.gutenberg.org/ebooks/1251">Le Morte d’Arthur</a>, <a href="https://www.gutenberg.org/ebooks/120">Treasure Island</a>, <a href="https://www.gutenberg.org/ebooks/16">Peter and Wendy</a>.</li></ul>`;
 }
 
+pins=$$('.pin img,.room-art img,.road-art,.strip img');
 watch(document);
 
 /* ---------- layout + loop ---------- */
 function rebuildFx(){buildBands();if(J)J.size()}
-function layoutAll(){grainSize();fillArt();buildBands();buildAmbs();if(J){J.size();J.update(performance.now(),0,true)}}
+function layoutAll(){grainSize();fillArt();buildBands();buildAmbs();rebuilders.forEach(f=>f());if(J){J.size();J.update(performance.now(),0,true)}}
 let last=performance.now(),gAcc=0,rzT=null,lastW=innerWidth;
 addEventListener('resize',()=>{clearTimeout(rzT);rzT=setTimeout(()=>{if(Math.abs(innerWidth-lastW)<2&&J){J.size();return}lastW=innerWidth;layoutAll()},200)});
 function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;
@@ -378,9 +492,10 @@ function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;
   if(!reduce){gAcc+=dt;if(gAcc>.085){gAcc=0;grainFrame()}
     for(const o of bands){if(!vis(o.b))continue;if(o.L)runLayer(o.L,dt,now);const r=o.b.getBoundingClientRect();o.box.style.transform=`translate3d(${(-mx*18).toFixed(1)}px,${(-my*10-r.top*.32).toFixed(1)}px,0) scale(1.06)`;
       const cp=$('.band-copy,.hero-copy',o.b);if(cp)cp.style.transform=`translate3d(0,${(-r.top*.12).toFixed(1)}px,0)`;cp&&(cp.style.opacity=clamp(1+r.top/(r.height*.75)).toFixed(3))}
-    for(const a of ambs)if(a.L&&vis(a.host))runLayer(a.L,dt,now);
+    for(const a of ambs)if(a.L&&vis(a.host)){runLayer(a.L,dt,now);if(a.px&&a.img){const r=a.host.getBoundingClientRect();a.img.style.transform=`translate3d(${(-mx*14).toFixed(1)}px,${(-r.top*.14).toFixed(1)}px,0) scale(1.06)`}}
     for(const el of pins){if(!vis(el))continue;const r=el.getBoundingClientRect(),c=(r.top+r.height/2-innerHeight/2)/innerHeight;el.style.transform=`translate3d(0,${(c*-36).toFixed(1)}px,0) scale(1.08)`}
     if(MAP&&vis(MAP.el))MAP.shipDraw(dt,now)}
+  if(!reduce||true)for(const f of TICKS)f(dt,now);
   if(J)J.update(now,dt,false);
   const phases=$('#phases');if(phases){const pr=phases.getBoundingClientRect();phases.style.setProperty('--p',clamp((innerHeight*.75-pr.top)/pr.height).toFixed(3))}
   requestAnimationFrame(frame)}

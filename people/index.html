@@ -14,8 +14,8 @@
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../fonts/Cinzel.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/Cormorant.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="../art/sherlock-wide.webp" media="(min-aspect-ratio: 1/1)" fetchpriority="high">
-<link rel="preload" as="image" href="../art/sherlock-tall.webp" media="(max-aspect-ratio: 1/1)" fetchpriority="high">
+<link rel="preload" as="image" href="../art/sherlock-w1280.webp" media="(min-aspect-ratio: 1/1)" fetchpriority="high">
+<link rel="preload" as="image" href="../art/sherlock-t540.webp" media="(max-aspect-ratio: 1/1)" fetchpriority="high">
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
@@ -55,12 +55,17 @@
         <div class="who" id="spWho"></div>
         <blockquote id="spLine"></blockquote>
         <div class="src" id="spSrc"></div>
+        <ul class="mem" id="spMem" aria-label="What they would remember about you"></ul>
       </div>
       <div class="tabs" id="spTabs" role="tablist" aria-label="Characters"></div>
-      <p class="fine" data-r>Every line is the author’s own. In the game an NPC would be seeded from text like this, and the Curator would keep what they say in the grain of their book.</p>
+      <p class="fine" data-r>Every quoted line is the author’s own. The lines of memory are a design sketch: how an NPC seeded from the book might keep you, in the grain of its prose.</p>
     </div>
     <figure class="bust" id="bust" aria-live="polite"></figure>
   </div>
+</section>
+<section class="rooms" aria-label="The rooms where they keep you">
+  <div class="wrap"><p class="kicker" data-r>Where they keep you</p><h2 class="big" data-r>Six rooms, six memories.</h2></div>
+  <div class="room-list" id="roomList"></div>
 </section>
 
 </main>
