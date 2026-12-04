@@ -102,12 +102,12 @@ const FX={
  dracula:[['rain',{n:220,a:.22,c:'200,205,220',angle:.3,len:28,speed:1.25}],['fog',{n:8,c:'165,160,175',a:.14,y:[.45,1],speed:1.4}],['bats',{n:3}],['batstream',{key:'dracula',from:[.7,.1],fromM:[.72,.07],n:18}],['snow',{n:34,vx:-80,vy:14,c:'226,232,242',s:[.6,1.6]}],['leaves',{n:10,c:'rgba(40,36,34,.7)',vx:60}],['lightning',{every:8,a:.32,c:'255,240,235',x:[.1,.6],bolt:.6}]],
  verne:[['shaft',{a:.12}],['snow',{n:140}],['bubbles',{n:40}]],
  olympus:[['fog',{n:10,c:'255,250,240',a:.15,y:[.3,1],speed:1.3}],['birds',{n:5,y:[.12,.35]}],['dust',{n:50,c:'255,236,190',vy:-5}],['lightning',{every:9,a:.14,c:'255,236,200',x:[.02,.3],bolt:.55}]],
- camelot:[['fog',{n:9,c:'245,240,222',a:.15,y:[.45,.9],speed:.8}],['fog',{n:6,c:'238,234,220',a:.13,y:[.06,.36],speed:1.15}],['dust',{n:44,c:'255,236,190',vy:-3}],['birds',{n:3,y:[.12,.3]}],['flies',{n:10,c:'255,240,190',y:[.55,.95]}]],
- 'treasure-island':[['glints',{box:[0,.52,.65,.95],n:60}],['gulls',{c:[.56,.28],cM:[.55,.22],n:9}],['fog',{n:5,c:'240,240,235',a:.1,y:[.55,.8],speed:2}],['dust',{n:24,c:'255,225,160',vy:-3}]],
+ camelot:[['fog',{n:9,c:'245,240,222',a:.15,y:[.45,.9],speed:.8}],['fog',{n:6,c:'238,234,220',a:.13,y:[.06,.36],speed:1.15}],['dust',{n:44,c:'255,236,190',vy:-3}],['birds',{n:3,y:[.12,.3],zb:.12}],['flies',{n:10,c:'255,240,190',y:[.55,.95]}]],
+ 'treasure-island':[['glints',{box:[0,.6,1,.95],n:70}],['gulls',{c:[.5,.24],cM:[.45,.2],n:10}],['rain',{n:110,a:.13,c:'205,210,212',angle:.32,len:30,speed:1.15,x:[0,.55]}],['fog',{n:5,c:'240,240,235',a:.1,y:[.55,.8],speed:2}],['dust',{n:24,c:'255,225,160',vy:-3}]],
  neverland:[['flies',{n:36,c:'255,228,150',y:[.45,.95]}],['shooting',{every:6}],['fog',{n:6,c:'200,205,230',a:.1,y:[.55,1],speed:1}],['dust',{n:36,c:'235,235,255',vy:-4}]],
  'hero-stitched-world':[['fog',{n:6,c:'220,205,175',a:.1,y:[.5,1],speed:.8}],['pages',{n:22}],['embers',{n:34,vy:-18,vx:9}],['dust',{n:60,c:'255,230,180',vy:-4,vx:12}]]
 };
-function fxDefs(art,img,box){return(FX[art]||[]).map(([k,o])=>k==='bats'?[k,Object.assign({},o,{imgs:BATS,moon:img?moonFn(img,box):null,every:[25,40]})]:[k,o])}
+function fxDefs(art,img,box){return(FX[art]||[]).map(([k,o])=>{o=Object.assign({key:art},o);return k==='bats'?[k,Object.assign({},o,{imgs:BATS,moon:img?moonFn(img,box):null,every:[25,40]})]:[k,o]})}
 const WAVE={};
 
 /* ---------- generic bands (every page opens on a painted plate) ---------- */

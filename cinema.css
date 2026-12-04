@@ -415,10 +415,16 @@ html.pdw-intro-done .hero-copy>*,html.pdw-intro-done .bar{transition:opacity 1.4
 
 /* Nautilus: a riveted brass maker's plate, the letters cut with a burin and filled black, sea-light rippling across */
 .dh-brass{position:relative;isolation:isolate}
-.dh-brass .bplate{position:absolute;z-index:-1;pointer-events:none;opacity:0;transform:scale(.97);transform-origin:50% 50%;filter:drop-shadow(0 6px 14px rgba(0,0,0,.55))}
+.dh-brass{transform:perspective(1100px) rotateY(-8deg) rotateX(3deg);transform-origin:0 60%}
+.dh-brass .bplate{position:absolute;z-index:-1;pointer-events:none;opacity:0;transform:scale(.97);transform-origin:50% 50%}
 .dh-brass .bplate svg{display:block}
 .dh-brass .bplate .cau{fill:#e8fff4;opacity:0;mix-blend-mode:screen}
-.dh-brass .bplate .cau ellipse{animation:dhCauE var(--cd) var(--cdl) ease-in-out infinite alternate}
+.dh-brass .bplate .cau rect{will-change:transform}
+:is(.dh-brass.lit,.plate.on .dh-brass) .bplate .cau .c1{animation:dhCau1 19s linear infinite alternate}
+:is(.dh-brass.lit,.plate.on .dh-brass) .bplate .cau .c2{animation:dhCau2 13s linear infinite alternate}
+@keyframes dhCau1{from{transform:translate(0,0)}to{transform:translate(9%,6%)}}
+@keyframes dhCau2{from{transform:translate(0,0)}to{transform:translate(-7%,8%)}}
+@media (prefers-reduced-motion:reduce){.dh-brass .bplate .cau rect{animation:none!important}}
 .dh-brass .f{fill:#1b1207;opacity:0}
 .dh-brass .hl{fill:#f6dc98;opacity:0;transform:translate(4px,6px)}
 .dh-brass .s{fill:none;stroke:#2a1b08;stroke-width:6;stroke-dasharray:1;stroke-dashoffset:1}
@@ -428,13 +434,13 @@ html.pdw-intro-done .hero-copy>*,html.pdw-intro-done .bar{transition:opacity 1.4
 :is(.dh-brass.lit,.plate.on .dh-brass) .f{animation:dhFade .7s calc(var(--d) + .35s) forwards}
 :is(.dh-brass.lit,.plate.on .dh-brass) .hl{--o:.7;animation:dhFade .9s calc(var(--d) + .5s) forwards}
 @keyframes dhPlate{to{opacity:1;transform:none}}
-@keyframes dhCaus{0%{opacity:.14}50%{opacity:.32}100%{opacity:.18}}
+@keyframes dhCaus{0%{opacity:.16}50%{opacity:.34}100%{opacity:.2}}
 @keyframes dhCauE{from{transform:translate(0,0) scale(1)}to{transform:translate(var(--cx),var(--cy)) scale(1.35,.8)}}
 
 /* Olympus: a cut Greek inscription; the chisel opens the groove, gold floods it, and the strike makes it blaze */
-.dh-inscr .gl{fill:#d2c6a5;stroke:#d2c6a5;stroke-width:70;stroke-linejoin:round;opacity:0;transform:translate(6px,8px);filter:url(#hChip)}
-.dh-inscr .gv{fill:#241a0d;stroke:#241a0d;stroke-width:50;stroke-linejoin:round;opacity:0}
-.dh-inscr .af{fill:url(#hAu);stroke:url(#hAu);stroke-width:30;stroke-linejoin:round}
+.dh-inscr .gl{fill:#e4d9bb;stroke:#e4d9bb;stroke-width:92;stroke-linejoin:round;opacity:0;transform:translate(9px,11px);filter:url(#hChip)}
+.dh-inscr .gv{fill:#1d1409;stroke:#1d1409;stroke-width:84;stroke-linejoin:round;opacity:0}
+.dh-inscr .af{fill:url(#hAu);stroke:url(#hAu);stroke-width:8;stroke-linejoin:round}
 .dh-inscr .au{filter:url(#hVcut)}
 .dh-inscr .au{clip-path:inset(100% 0 0 0)}
 .dh-inscr .s{fill:none;stroke:#fff3d0;stroke-width:6;stroke-dasharray:1;stroke-dashoffset:1}
@@ -442,7 +448,7 @@ html.pdw-intro-done .hero-copy>*,html.pdw-intro-done .bar{transition:opacity 1.4
 .dh-inscr .sheen{opacity:.9}
 :is(.dh-inscr.lit,.plate.on .dh-inscr) .s{animation:dhDraw .7s var(--d) cubic-bezier(.6,0,.4,1) forwards,dhOut .6s calc(var(--d) + .9s) forwards}
 :is(.dh-inscr.lit,.plate.on .dh-inscr) .gv{animation:dhFade .6s calc(var(--d) + .3s) forwards}
-:is(.dh-inscr.lit,.plate.on .dh-inscr) .gl{--o:.42;animation:dhFade .8s calc(var(--d) + .4s) forwards}
+:is(.dh-inscr.lit,.plate.on .dh-inscr) .gl{--o:.62;animation:dhFade .8s calc(var(--d) + .4s) forwards}
 :is(.dh-inscr.lit,.plate.on .dh-inscr) .au{animation:dhFlood 1s calc(var(--d) + .9s) cubic-bezier(.3,0,.2,1) forwards}
 :is(.dh-inscr.lit,.plate.on .dh-inscr) .du{animation:dhDust 1.4s calc(var(--d) + .2s + var(--dd)) cubic-bezier(.5,0,.9,.6) both}
 :is(.dh-inscr.lit,.plate.on .dh-inscr) .sheen{animation:dhSheen 9s var(--sd) ease-in-out infinite}
@@ -462,3 +468,8 @@ html.pdw-intro-done .hero-copy>*,html.pdw-intro-done .bar{transition:opacity 1.4
 .plate .who b{font-size:12.5px;letter-spacing:.24em;color:#e3c98f}
 @media (max-width:860px){.plate .who{display:block!important;font-size:15.5px;line-height:1.45;max-width:36ch;margin:0 0 14px;display:-webkit-box!important;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}}
 @media (prefers-reduced-motion: reduce){.dh-brass .bplate{opacity:1;transform:none}.dh-inscr .au{clip-path:none}}
+/* Miskatonic, mobile: the bright shore sits right behind "Who walks here"; a feathered pool of shadow under the words (no edge, no box) */
+@media (max-width:860px){
+ .plate-lovecraft .who{background:radial-gradient(ellipse 72% 92% at 42% 52%,rgba(5,8,9,.7) 0%,rgba(5,8,9,.5) 42%,rgba(5,8,9,.18) 68%,rgba(5,8,9,0) 86%);padding:0 14px 0 10px;margin-left:-10px;color:#f7f0de;text-shadow:0 1px 3px rgba(0,0,0,.95),0 0 14px rgba(3,5,6,.9)}
+ .plate-lovecraft .who b{color:#f0d79d}
+}

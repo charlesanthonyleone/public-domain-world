@@ -35,27 +35,41 @@ const SUITS=['♥','♠','♦','♣'],RANKS=['A','K','Q','J','10','7','3','2'];
 // Wonderland's gusts: logic gives way in bursts, shared by the cards and the clocks
 const GU={g:0,next:2,dir:1,lt:-1,fl:null};
 function gust(ts,dt){if(ts===GU.lt)return GU;GU.lt=ts;GU.g*=Math.exp(-dt*1.6);if(ts>GU.next){GU.g=.7+R()*.5;GU.dir=R()<.5?-1:1;GU.next=ts+1.6+R()*4.6;GU.fl=R()<.55?{k:0}:null}return GU}
+/* a card turning in real 3D: rotate its corners, project them with perspective, and paint the face in two triangles */
+function rot3(v,a,ang){const c=Math.cos(ang),s=Math.sin(ang),d=a[0]*v[0]+a[1]*v[1]+a[2]*v[2];
+  return[v[0]*c+(a[1]*v[2]-a[2]*v[1])*s+a[0]*d*(1-c),v[1]*c+(a[2]*v[0]-a[0]*v[2])*s+a[1]*d*(1-c),v[2]*c+(a[0]*v[1]-a[1]*v[0])*s+a[2]*d*(1-c)]}
+function tri(c,img,s0,s1,s2,d0,d1,d2){const den=(s1[0]-s0[0])*(s2[1]-s0[1])-(s2[0]-s0[0])*(s1[1]-s0[1]);if(Math.abs(den)<1e-6)return;
+  const a=((d1[0]-d0[0])*(s2[1]-s0[1])-(d2[0]-d0[0])*(s1[1]-s0[1]))/den,b=((d1[1]-d0[1])*(s2[1]-s0[1])-(d2[1]-d0[1])*(s1[1]-s0[1]))/den,
+   cc=((d2[0]-d0[0])*(s1[0]-s0[0])-(d1[0]-d0[0])*(s2[0]-s0[0]))/den,dd=((d2[1]-d0[1])*(s1[0]-s0[0])-(d1[1]-d0[1])*(s2[0]-s0[0]))/den;
+  const e=d0[0]-a*s0[0]-cc*s0[1],f=d0[1]-b*s0[0]-dd*s0[1];
+  const mx=(d0[0]+d1[0]+d2[0])/3,my=(d0[1]+d1[1]+d2[1])/3,g=p=>[p[0]+(p[0]-mx)*.03,p[1]+(p[1]-my)*.03];
+  c.save();c.beginPath();const q0=g(d0),q1=g(d1),q2=g(d2);c.moveTo(q0[0],q0[1]);c.lineTo(q1[0],q1[1]);c.lineTo(q2[0],q2[1]);c.closePath();c.clip();
+  c.transform(a,b,cc,dd,e,f);c.drawImage(img,0,0);c.restore()}
+function card3(c,F,B,x,y,w,h,ax,ang,al){const f=Math.max(600,w*9),P=[[-w/2,-h/2,0],[w/2,-h/2,0],[w/2,h/2,0],[-w/2,h/2,0]].map(v=>{const r=rot3(v,ax,ang),k=f/(f+r[2]);return[x+r[0]*k,y+r[1]*k]});
+  const n=rot3([0,0,1],ax,ang),front=n[2]<=0,img=front?F:B,iw=img.width,ih=img.height;
+  // the face goes to the far side when the card turns away; a mirrored back keeps the pack's back right way round
+  const Q=front?P:[P[1],P[0],P[3],P[2]];c.globalAlpha=al;
+  tri(c,img,[0,0],[iw,0],[0,ih],Q[0],Q[1],Q[3]);tri(c,img,[iw,0],[iw,ih],[0,ih],Q[1],Q[2],Q[3]);
+  // light falls off as the card turns edge-on, and its lit side catches the lamp
+  const lit=Math.abs(n[2]);c.globalAlpha=al*(1-lit)*.55;c.fillStyle='#0b0907';c.beginPath();c.moveTo(P[0][0],P[0][1]);for(let i=1;i<4;i++)c.lineTo(P[i][0],P[i][1]);c.closePath();c.fill();
+  const sh=Math.max(0,-n[1]*.6+n[0]*.3)*lit;if(sh>.05){c.globalAlpha=al*sh*.25;c.fillStyle='#fff6dc';c.fill()}c.globalAlpha=1}
 X.cards=(W,H,o)=>{const n=Math.round((o.n||16)*Math.min(1.2,W/1300+.35));
   const mk=(init)=>{const z=.35+R()*.75,sz=Math.min(W,H)*(.045+.07*z);
-    return{x:R()*W,y:init?R()*H:-sz*2,z,sz,vy:(26+R()*40)*z,sw:20+R()*50,ph:R()*TAU,rot:R()*TAU,vr:(R()-.5)*.9,fl:R()*TAU,vf:(.7+R()*1.6)*(R()<.5?-1:1),
+    const ax=[R()-.5,R()-.5,(R()-.5)*.6],al=Math.hypot(...ax)||1;
+    return{x:R()*W,y:init?R()*H:-sz*2,z,sz,vy:(26+R()*40)*z,sw:20+R()*50,ph:R()*TAU,ax:ax.map(v=>v/al),ang:R()*TAU,va:(.9+R()*1.8)*(R()<.5?-1:1),
       f:card(1,SUITS[(R()*4)|0],RANKS[(R()*RANKS.length)|0]),b:card(0,'','')}};
   const p=[...Array(n)].map(()=>mk(1)).sort((a,b)=>a.z-b.z);
   const fc={f:card(1,SUITS[(R()*4)|0],RANKS[(R()*RANKS.length)|0]),b:card(0,'','')};
   return{draw(c,dt,t){const G=gust(t/1000,dt),g=G.g;for(let i=0;i<p.length;i++){const q=p[i];
       // in a gust the pack is thrown: faster fall, a shove sideways, wild spin and flips
-      q.y+=q.vy*dt*(1+g*3.2)-(g>.4?Math.sin(q.ph+t*.004)*g*90*dt:0);q.x+=G.dir*g*W*(.25+.5*q.z)*dt;q.rot+=q.vr*dt*(1+g*7);q.fl+=q.vf*dt*(1+g*5);
+      q.y+=q.vy*dt*(1+g*3.2)-(g>.4?Math.sin(q.ph+t*.004)*g*90*dt:0);q.x+=G.dir*g*W*(.25+.5*q.z)*dt;q.ang+=q.va*dt*(1+g*5);if(g>.3){const k=g*dt*1.5;q.ax=[q.ax[0]+(R()-.5)*k,q.ax[1]+(R()-.5)*k,q.ax[2]+(R()-.5)*k*.5];const l=Math.hypot(...q.ax)||1;q.ax=q.ax.map(v=>v/l)}
       if(q.x>W+q.sz*2)q.x-=W+q.sz*4;if(q.x<-q.sz*2)q.x+=W+q.sz*4;
       const x=q.x+Math.sin(t*.0007+q.ph)*q.sw;if(q.y>H+q.sz*2){Object.assign(q,mk(0))}
-      const cf=Math.cos(q.fl),img=cf>=0?q.f:q.b,w=q.sz,h=q.sz*1.4;
-      c.save();c.globalAlpha=(.5+.45*q.z)*(o.a||1);c.translate(x,q.y);c.rotate(q.rot+Math.sin(t*.0021+q.ph)*.35);c.transform(cf,Math.sin(q.fl)*.18,Math.sin(t*.0017+q.ph)*.12,1,0,0);
-      c.drawImage(img,-w/2,-h/2,w,h);
-      // the far side of a turning card darkens like paper turned from the lamp
-      if(Math.abs(cf)<.5){c.globalAlpha=(1-Math.abs(cf)*2)*.35;c.fillStyle='#000';c.fillRect(-w/2,-h/2,w,h)}
-      c.restore()}
+      const w=q.sz,h=q.sz*1.4;card3(c,q.f,q.b,x,q.y,w,h,q.ax,q.ang,(.5+.45*q.z)*(o.a||1))}
     // now and then one card flicks right past the lens
     if(G.fl){const F=G.fl;F.k+=dt/.75;if(F.k>=1)G.fl=null;else{if(F.k-dt/.75<=0){F.y=H*(.2+R()*.6);F.r=(R()-.5)*1.2;F.sz=Math.min(W,H)*(.32+R()*.18)}
-      const x=G.dir>0?lerpx(-F.sz,W+F.sz,F.k):lerpx(W+F.sz,-F.sz,F.k),w=F.sz,h=F.sz*1.4,cf=Math.cos(F.k*9);
-      c.save();c.globalAlpha=.88*Math.sin(Math.PI*F.k)*(o.a||1);c.translate(x,F.y+Math.sin(F.k*3)*H*.05);c.rotate(F.r+F.k*2.4*G.dir);c.transform(cf,.2,0,1,0,0);c.drawImage(cf>=0?fc.f:fc.b,-w/2,-h/2,w,h);c.restore()}}
+      const x=G.dir>0?lerpx(-F.sz,W+F.sz,F.k):lerpx(W+F.sz,-F.sz,F.k),w=F.sz,h=F.sz*1.4;F.ax=F.ax||[.3,1,.25];
+      card3(c,fc.f,fc.b,x,F.y+Math.sin(F.k*3)*H*.05,w,h,F.ax,F.r+F.k*7*G.dir,.88*Math.sin(Math.PI*F.k)*(o.a||1))}}
     c.globalAlpha=1}}};
 const lerpx=(a,b,k)=>a+(b-a)*k;
 function watch(c,R0,t,q){c.save();c.translate(q.x,q.y);
@@ -118,12 +132,12 @@ X.leaves=(W,H,o)=>{const n=Math.round((o.n||14)*Math.min(1.2,W/1300+.4));
 /* r14: bats pour off the battlements on each flash of lightning (Dracula, ch. 3: the Count's castle) */
 X.batstream=(W,H,o)=>{const fr=PDWFX.batFrames(),M=W<760,src=M?(o.fromM||o.from):o.from,big=W>900?1:.7;let bats=[],fb=8+R()*6;
   const burst=()=>{const n=(o.n||16);for(let i=0;i<n;i++){const a=-Math.PI/2+(R()-.5)*2.2;const v=(90+R()*170)*big;
-    bats.push({x:W*src[0]+(R()-.5)*W*.05,y:H*src[1]+(R()-.5)*H*.03,vx:Math.cos(a)*v+(o.drift||-40)*big,vy:Math.sin(a)*v*.6-30,z:.35+R()*.8,ph:R()*TAU,fl:9+R()*6,l:0,d:-i*.06-R()*.25,wx:R()*TAU})}};
+    bats.push({x:W*src[0]+(R()-.5)*W*.05,y:H*src[1]+(R()-.5)*H*.03,vx:Math.cos(a)*v+(o.drift||-40)*big,vy:Math.sin(a)*v*.6-30,z:.35+R()*.8,dz:(o.dz||.4)+R()*.12,ph:R()*TAU,fl:9+R()*6,l:0,d:-i*.06-R()*.25,wx:R()*TAU})}};
   const on=e=>{if(e.detail&&e.detail.key===o.key)burst()};addEventListener('pdw:flash',on);
   return{draw(c,dt,t){fb-=dt;if(fb<=0){fb=(o.every||14)*(.8+R()*.6);if(!document.documentElement.classList.contains('pdw-has-live'))burst()}
     for(const b of bats){b.d+=dt;if(b.d<0)continue;b.l+=dt;b.vy-=8*dt;b.vx+=Math.sin(t*.003+b.wx)*30*dt;b.x+=b.vx*dt*b.z;b.y+=b.vy*dt*b.z+Math.sin(b.l*7+b.ph)*12*dt;
       const k=Math.min(1,b.l/.3)*(b.l>4?Math.max(0,1-(b.l-4)/1.5):1);const f=fr[Math.floor((b.l*b.fl+b.ph)%fr.length)|0]||fr[0];const s=(16+22*b.z)*big;
-      c.globalAlpha=k*(.55+.45*b.z);c.drawImage(f,b.x-s,b.y-s*.62,s*2,s*1.25)}
+      const oc=PDWFX.occ(o,b.x,b.y,b.dz);if(oc<.03)continue;c.globalAlpha=k*oc*(.55+.45*b.z);c.drawImage(f,b.x-s,b.y-s*.62,s*2,s*1.25)}
     c.globalAlpha=1;bats=bats.filter(b=>b.d<0||(b.l<5.6&&b.y>-60&&b.x>-80&&b.x<W+80))}}};
 /* gulls wheeling over the island, engraved strokes (Treasure Island) */
 X.gulls=(W,H,o)=>{const M=W<760,cc=M?(o.cM||o.c):o.c,n=Math.round((o.n||7)*(M?.7:1)),big=W>900?1:.7;
@@ -132,7 +146,7 @@ X.gulls=(W,H,o)=>{const M=W<760,cc=M?(o.cM||o.c):o.c,n=Math.round((o.n||7)*(M?.7
     for(const q of g){q.a+=q.w*dt;q.cx+=q.dr*dt;if(q.cx<-W*.1)q.cx=W*1.05;if(q.cx>W*1.1)q.cx=-W*.05;
       const x=q.cx+Math.cos(q.a)*q.rx,y=q.cy+Math.sin(q.a)*q.ry,s=(7+9*q.z)*big,f=Math.sin(t*.001*q.fl*TAU/6+q.ph),gl=Math.cos(q.a*2)>.6;const up=gl?.15:f;
       const bank=Math.cos(q.a)*.35*Math.sign(q.w);
-      c.save();c.translate(x,y);c.rotate(bank);c.strokeStyle=o.ink||'rgba(30,30,32,.82)';c.lineWidth=Math.max(1,1.6*q.z*big);
+      const oc=PDWFX.occ(o,x,y,o.zg||.22);if(oc<.04)continue;c.save();c.globalAlpha=oc;c.translate(x,y);c.rotate(bank);c.strokeStyle=o.ink||'rgba(30,30,32,.82)';c.lineWidth=Math.max(1,1.6*q.z*big);
       c.beginPath();c.moveTo(-s,-up*s*.55);c.quadraticCurveTo(-s*.45,-s*.35-up*s*.25,0,0);c.quadraticCurveTo(s*.45,-s*.35-up*s*.25,s,-up*s*.55);c.stroke();
       c.fillStyle=o.belly||'rgba(245,244,238,.85)';c.beginPath();c.ellipse(0,s*.06,s*.18,s*.07,0,0,TAU);c.fill();c.restore()}}}};
 })();

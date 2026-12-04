@@ -51,10 +51,10 @@ function defs(){if(D.getElementById('pdw-hdefs'))return;const s=D.createElementN
     <feFlood flood-color="#dfe9dc" flood-opacity=".75" result="lf"/><feComposite in="lf" in2="ch" operator="out" result="linv"/><feOffset in="linv" dx="-9" dy="-12" result="lo"/><feGaussianBlur in="lo" stdDeviation="3" result="lb"/><feComposite in="lb" in2="ch" operator="in" result="lsh"/>
     <feMerge><feMergeNode in="ch"/><feMergeNode in="ish"/><feMergeNode in="lsh"/></feMerge></filter>
   <filter id="hChip" x="-6%" y="-22%" width="112%" height="144%"><feTurbulence type="turbulence" baseFrequency=".05" numOctaves="2" seed="8"/><feDisplacementMap in="SourceGraphic" scale="9" xChannelSelector="R" yChannelSelector="G"/></filter>
-  <filter id="hVcut" x="-10%" y="-20%" width="120%" height="140%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="9" result="b"/>
-    <feDiffuseLighting in="b" surfaceScale="-11" diffuseConstant="1.3" lighting-color="#ffffff" result="dl"><feDistantLight azimuth="225" elevation="34"/></feDiffuseLighting>
+  <filter id="hVcut" x="-10%" y="-20%" width="120%" height="140%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="7" result="b"/>
+    <feDiffuseLighting in="b" surfaceScale="-19" diffuseConstant="1.35" lighting-color="#ffffff" result="dl"><feDistantLight azimuth="225" elevation="34"/></feDiffuseLighting>
     <feComposite in="SourceGraphic" in2="dl" operator="arithmetic" k1="1.2" k2="0" k3="0" k4="0" result="m"/>
-    <feSpecularLighting in="b" surfaceScale="-11" specularConstant="1" specularExponent="16" lighting-color="#fff4cf" result="sp"><feDistantLight azimuth="225" elevation="34"/></feSpecularLighting>
+    <feSpecularLighting in="b" surfaceScale="-19" specularConstant="1" specularExponent="16" lighting-color="#fff4cf" result="sp"><feDistantLight azimuth="225" elevation="34"/></feSpecularLighting>
     <feComposite in="sp" in2="SourceAlpha" operator="in" result="spi"/><feComposite in="m" in2="spi" operator="arithmetic" k2="1" k3=".75" result="o"/><feComposite in="o" in2="SourceAlpha" operator="in"/></filter>
   <filter id="hFogC" x="-50%" y="-80%" width="200%" height="260%"><feGaussianBlur stdDeviation="22"/></filter>
   <linearGradient id="hAu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff0b8"/><stop offset=".45" stop-color="#e2b453"/><stop offset="1" stop-color="#a8761f"/></linearGradient>
@@ -136,35 +136,60 @@ function build(el,h,F,text){const s=CAP/(F.cap/1000)*(KADJ[HF[h]]||1)/1000;const
     const em=v=>(v*s).toFixed(4)+'em';
     out+=(wi?' ':'')+`<svg class="dw" xmlns="${NS}" viewBox="${-PAD} ${-F.asc-PAD} ${f1(W+PAD*2)} ${H}" style="width:${em(W+PAD*2)};height:${em(H)};vertical-align:${em(F.desc)};margin:${em(-PAD)}" aria-hidden="true" focusable="false"><defs>${grad}</defs>${pre}<g class="ink"${ink}>${body}</g>${post}</svg>`;
     acc+=ww[wi]});
-  el.innerHTML=out;if(h==='brass'){el._bf=F;requestAnimationFrame(()=>bplate(el,s))}
+  el.innerHTML=out;if(h==='brass'){el._bf=F;requestAnimationFrame(()=>{bplate(el);bpSoon()})}
   if(h==='gold'||h==='chisel'||h==='inscr'){$$('svg.dw',el).forEach(sv=>{const sh=sv.querySelector('.sheen');if(!sh)return;const m=D.createElementNS(NS,'mask');const id='hm'+(++uid);m.id=id;
     sv.querySelectorAll('g.l').forEach(g=>{const p=g.querySelector(h==='inscr'?'path.af':'path.f');if(p){const c=p.cloneNode();c.removeAttribute('class');c.setAttribute('fill','#fff');c.setAttribute('transform',g.parentNode.getAttribute('transform'));m.appendChild(c)}});
     sv.querySelector('defs').appendChild(m);const gg=D.createElementNS(NS,'g');gg.setAttribute('mask',`url(#${id})`);sh.replaceWith(gg);gg.appendChild(sh)})}
   el.style.setProperty('--n',gi)}
 const $$=(s,r)=>[...r.querySelectorAll(s)];
-/* Nautilus: a brass maker's plate behind the engraved line: brushed metal, a verdigris edge, four rivets, caustic light off the sea */
-function bplate(el,s){const old=el.querySelector('.bplate');if(old)old.remove();const sv=$$('svg.dw',el);if(!sv.length)return;const er=el.getBoundingClientRect();if(!er.width)return;
-  const F=el._bf||{asc:930,cap:650,desc:-287},fs=parseFloat(getComputedStyle(el).fontSize)||40,ins=PAD*s*fs;let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
-  sv.forEach(v=>{const r=v.getBoundingClientRect();x0=Math.min(x0,r.left+ins);y0=Math.min(y0,r.top+ins+(F.asc-F.cap)*s*fs);x1=Math.max(x1,r.right-ins);y1=Math.max(y1,r.top+ins+F.asc*s*fs)});
-  const px=fs*.38,py=fs*.2;x0-=px;x1+=px;y0-=py;y1+=py;const W=Math.round(x1-x0),H=Math.round(y1-y0);if(W<20||H<10)return;
-  const id='bp'+(++uid),rv=Math.max(4,Math.min(9,fs*.09)),ri=rv*2.4;
-  const riv=[[ri,ri],[W-ri,ri],[ri,H-ri],[W-ri,H-ri]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="${rv}" fill="url(#${id}r)"/><circle cx="${x}" cy="${y}" r="${rv}" fill="none" stroke="#3b2a10" stroke-width="1" opacity=".7"/>`).join('');
-  let cw='';for(let i=0;i<9;i++){cw+=`<ellipse cx="${f1(W*R())}" cy="${f1(H*R())}" rx="${f1(W*(.05+R()*.08))}" ry="${f1(H*(.08+R()*.12))}" style="--cx:${f1((R()-.5)*W*.25)}px;--cy:${f1((R()-.5)*H*.3)}px;--cd:${(4+R()*5).toFixed(1)}s;--cdl:${(R()*-6).toFixed(1)}s"/>`}
+/* Nautilus: a brass maker's plaque set into the sea: an irregular chamfered and bevelled frame, a cast shadow on the water,
+   turned a little in depth, its edges going soft in the underwater haze, caustic light crawling over it */
+function bplate(el){if(window.ResizeObserver&&!el._ro){el._ro=new ResizeObserver(()=>bpSoon());el._ro.observe(el)}el.querySelectorAll('.bplate').forEach(o=>o.remove());const gl=$$('svg.dw .f',el);if(!gl.length)return;
+  // measure in the title's own flat frame: the depth tilt is lifted for the reading and put back after
+  const tf0=el.style.transform;el.style.transform='none';const er=el.getBoundingClientRect();if(!er.width){el.style.transform=tf0;return}
+  const fs=parseFloat(getComputedStyle(el).fontSize)||40;let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
+  // bounds from the cut glyphs themselves, so the plaque hugs the lettering and no stray strip is left over
+  gl.forEach(g=>{const r=g.getBoundingClientRect();if(r.width<1||r.height<1)return;x0=Math.min(x0,r.left);y0=Math.min(y0,r.top);x1=Math.max(x1,r.right);y1=Math.max(y1,r.bottom)});
+  el.style.transform=tf0;if(x1<x0)return;const px=fs*.62,py=fs*.36;x0-=px;x1+=px;y0-=py;y1+=py;const W=Math.round(x1-x0),H=Math.round(y1-y0);if(W<20||H<10)return;
+  const id='bp'+(++uid),rv=Math.max(3.5,Math.min(8,fs*.08)),M=Math.round(fs*.9),c=Math.min(H*.22,fs*.3),bv=Math.max(3,fs*.085),j=()=>(R()-.5)*fs*.1;
+  // an irregular chamfered outline, hand-cut: corners clipped unevenly, edges not quite true
+  const pts=(o,cc)=>{const a=[[o+cc*(.8+R()*.5),o],[W*(.3+R()*.1),o+j()],[W*(.62+R()*.1),o+j()],[W-o-cc*(.8+R()*.5),o],[W-o,o+cc*(.7+R()*.5)],[W-o+j(),H*.5+j()],[W-o,H-o-cc*(.8+R()*.5)],[W-o-cc*(.7+R()*.5),H-o],[W*(.55+R()*.1),H-o+j()],[W*(.2+R()*.1),H-o+j()],[o+cc*(.8+R()*.5),H-o],[o,H-o-cc*(.7+R()*.5)],[o+j(),H*.5+j()],[o,o+cc*(.8+R()*.5)]];return a};
+  const P0=pts(0,c),dP=a=>'M'+a.map(([x,y])=>f1(x+M)+' '+f1(y+M)).join('L')+'Z';
+  // the inner face: the same outline pulled in by the bevel width
+  const cx=W/2,cy=H/2,P1=P0.map(([x,y])=>{const dx=x-cx,dy=y-cy,k=1-bv/Math.max(20,Math.hypot(dx*(H/W),dy)*1.0);return [cx+dx*(1-bv/(W/2)),cy+dy*(1-bv/(H/2))]}),P2=P0.map(([x,y])=>[cx+(x-cx)*(1-bv*2.1/(W/2)),cy+(y-cy)*(1-bv*2.1/(H/2))]);
+  const d0=dP(P0),d1=dP(P1),d2=dP(P2);
+  const riv=[[.07,.2],[.93,.2],[.07,.8],[.93,.8]].map(([u,v])=>{const x=f1(M+bv*1.2+u*(W-bv*2.4)),y=f1(M+v*H);return `<circle cx="${x}" cy="${y}" r="${rv}" fill="url(#${id}r)"/><circle cx="${x}" cy="${y}" r="${rv}" fill="none" stroke="#2d2009" stroke-width="1" opacity=".65"/>`}).join('');
+  const TW=W+M*2,TH=H+M*2,sx=fs*.22,sy=fs*.42;
   const b=D.createElement('span');b.className='bplate';b.setAttribute('aria-hidden','true');
-  b.style.cssText=`left:${f1(x0-er.left)}px;top:${f1(y0-er.top)}px;width:${W}px;height:${H}px`;
-  b.innerHTML=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><defs>
-   <linearGradient id="${id}g" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="#c7a965"/><stop offset=".35" stop-color="#9d7d3f"/><stop offset=".72" stop-color="#76592a"/><stop offset="1" stop-color="#55401c"/></linearGradient>
+  b.style.cssText=`left:${f1(x0-er.left-M)}px;top:${f1(y0-er.top-M)}px;width:${TW}px;height:${TH}px`;
+  b.innerHTML=`<svg width="${TW}" height="${TH}" viewBox="0 0 ${TW} ${TH}"><defs>
+   <linearGradient id="${id}g" x1="0" y1="0" x2=".4" y2="1"><stop offset="0" stop-color="#c3a560"/><stop offset=".38" stop-color="#977839"/><stop offset=".75" stop-color="#6c5124"/><stop offset="1" stop-color="#4a3817"/></linearGradient>
+   <linearGradient id="${id}e" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3dc9c"/><stop offset=".45" stop-color="#a5843f"/><stop offset=".55" stop-color="#5a421a"/><stop offset="1" stop-color="#2b1e09"/></linearGradient>
+   <linearGradient id="${id}i" x1="1" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#e6cb86"/><stop offset=".5" stop-color="#7a5c28"/><stop offset="1" stop-color="#33240c"/></linearGradient>
    <radialGradient id="${id}r" cx=".35" cy=".3"><stop offset="0" stop-color="#fff0c0"/><stop offset=".4" stop-color="#c9963f"/><stop offset="1" stop-color="#5a3d14"/></radialGradient>
+   <radialGradient id="${id}h" cx=".5" cy=".42" r=".62"><stop offset=".45" stop-color="#1d4148" stop-opacity="0"/><stop offset="1" stop-color="#1d4148" stop-opacity=".62"/></radialGradient>
    <filter id="${id}b" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".006 .55" numOctaves="2" seed="7" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 .1  0 0 0 0 .07  0 0 0 0 .03  0 0 0 .5 0" result="m"/><feComposite in="m" in2="SourceAlpha" operator="in" result="mm"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="mm"/></feMerge></filter>
-   <filter id="${id}p"><feGaussianBlur stdDeviation="${f1(fs*.12)}"/></filter><filter id="${id}c" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="${f1(fs*.16)}"/></filter><radialGradient id="${id}v" cx=".5" cy=".45" r=".75"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#1a1005" stop-opacity=".55"/></radialGradient>
-   <clipPath id="${id}k"><rect width="${W}" height="${H}" rx="${f1(fs*.06)}"/></clipPath></defs>
-   <g clip-path="url(#${id}k)"><rect width="${W}" height="${H}" fill="url(#${id}g)" filter="url(#${id}b)"/>
-   <rect x="0" y="0" width="${W}" height="${H}" fill="none" stroke="#4f8a70" stroke-width="${f1(fs*.34)}" opacity=".55" filter="url(#${id}p)"/>
-   <rect width="${W}" height="${H}" fill="url(#${id}v)"/><g class="cau" filter="url(#${id}c)">${cw}</g>
-   <rect x="2" y="2" width="${W-4}" height="${H-4}" fill="none" stroke="#fff0c4" stroke-width="1.6" opacity=".6"/><rect x="${f1(fs*.12)}" y="${f1(fs*.12)}" width="${f1(W-fs*.24)}" height="${f1(H-fs*.24)}" fill="none" stroke="#3b2a10" stroke-width="1.2" opacity=".55"/>
-   ${riv}</g></svg>`;
+   <filter id="${id}s" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="${f1(fs*.28)}"/></filter>
+   <filter id="${id}p"><feGaussianBlur stdDeviation="${f1(fs*.1)}"/></filter><filter id="${id}c"><feGaussianBlur stdDeviation="${f1(Math.max(.6,fs*.012))}"/></filter>
+   <filter id="${id}f" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="${f1(fs*.18)}"/></filter>
+   <pattern id="${id}t" width="${f1(fs*5.2)}" height="${f1(fs*4)}" patternUnits="userSpaceOnUse"><image href="${CB}art/caustic.webp" width="${f1(fs*5.2)}" height="${f1(fs*4)}" preserveAspectRatio="none"/></pattern><pattern id="${id}u" width="${f1(fs*4.4)}" height="${f1(fs*3.6)}" patternUnits="userSpaceOnUse" patternTransform="rotate(23)"><image href="${CB}art/caustic.webp" width="${f1(fs*4.4)}" height="${f1(fs*3.6)}" preserveAspectRatio="none"/></pattern>
+   <linearGradient id="${id}mg" x1="${f1(.85)}" y1="0" x2=".25" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".45" stop-color="#fff" stop-opacity=".35"/><stop offset=".8" stop-color="#fff" stop-opacity="0"/></linearGradient><mask id="${id}m" maskUnits="userSpaceOnUse" x="0" y="0" width="${TW}" height="${TH}"><rect width="${TW}" height="${TH}" fill="url(#${id}mg)"/></mask>
+   <clipPath id="${id}k"><path d="${d0}"/></clipPath><clipPath id="${id}q"><path d="${d2}"/></clipPath></defs>
+   <path class="csh" d="${d0}" transform="translate(${f1(sx)} ${f1(sy)})" fill="#020a0c" opacity=".62" filter="url(#${id}s)"/>
+   <g clip-path="url(#${id}k)">
+    <path d="${d0}" fill="url(#${id}e)"/>
+    <path d="${d1}" fill="url(#${id}i)"/>
+    <path d="${d2}" fill="url(#${id}g)" filter="url(#${id}b)"/>
+    <path d="${d2}" fill="none" stroke="#4f8a70" stroke-width="${f1(fs*.26)}" opacity=".5" filter="url(#${id}p)" clip-path="url(#${id}q)"/>
+    <path d="${d2}" fill="none" stroke="#2a1d08" stroke-width="1.3" opacity=".7"/><path d="${d1}" fill="none" stroke="#fff0c4" stroke-width="1" opacity=".35"/>
+    ${riv}<g class="cau" mask="url(#${id}m)" filter="url(#${id}c)"><rect class="c1" x="${-TW}" y="${-TH}" width="${TW*3}" height="${TH*3}" fill="url(#${id}t)"/><rect class="c2" x="${-TW}" y="${-TH}" width="${TW*3}" height="${TH*3}" fill="url(#${id}u)"/></g>
+    <rect width="${TW}" height="${TH}" fill="url(#${id}h)"/></g>
+   <path d="${d0}" fill="none" stroke="#173a40" stroke-width="${f1(fs*.32)}" opacity=".55" filter="url(#${id}f)"/></svg>`;
   el.insertBefore(b,el.firstChild)}
-let bpT=0;addEventListener('resize',()=>{clearTimeout(bpT);bpT=setTimeout(()=>$$('.dh-brass',D).forEach(el=>{if(el.querySelector('svg.dw'))bplate(el,CAP/(.65)*(KADJ.dipl)/1000)}),300)});
+const CB=D.documentElement.dataset.base||'';
+function bplateAll(){$$('.dh-brass',D).forEach(el=>{if(el.querySelector('svg.dw'))bplate(el)})}
+let bpT=0;const bpSoon=()=>{clearTimeout(bpT);bpT=setTimeout(bplateAll,250)};addEventListener('resize',bpSoon);
+if(D.fonts&&D.fonts.ready)D.fonts.ready.then(bpSoon);
 /* Olympus: when Zeus strikes, the bloom catches the gold laid in the cuts */
 addEventListener('pdw:flash',e=>{if(!e.detail||e.detail.key!=='olympus')return;$$('.dh-inscr',D).forEach(el=>{el.classList.remove('strike');void el.offsetWidth;el.classList.add('strike');setTimeout(()=>el.classList.remove('strike'),2600)})});
 
