@@ -50,7 +50,25 @@
 <section class="ledger">
   <div class="wrap"><p class="lede" data-r data-copy="legal.body"></p></div>
   <div class="wrap ledger-grid">
-    <div class="l-art" id="lArt" aria-hidden="true"></div>
+    <div class="book-hold">
+      <div class="book" id="ledgerBook" aria-label="An open ledger">
+        <div class="leaf left">
+          <div class="leaf-in">
+            <img id="bookPlate" alt="" decoding="async">
+            <span class="folio" id="bookFolio"></span>
+          </div>
+        </div>
+        <div class="leaf right" id="bookRight">
+          <div class="leaf-in" id="bookEntry">
+            <p class="book-run">The ledger · Public Domain World</p>
+            <h3 id="bookName"></h3>
+            <p class="book-h" id="bookHead"></p>
+            <p class="book-ink" id="bookInk"></p>
+          </div>
+          <div class="flip" id="bookFlip" aria-hidden="true"></div>
+        </div>
+      </div>
+    </div>
     <div class="rows" id="rows"></div>
   </div>
   <div class="wrap"><div class="sources" id="sources"></div></div>
@@ -67,6 +85,7 @@
   </div>
 </footer>
 <div class="sheet" id="sheet" hidden><div class="sheet-panel" role="dialog" aria-modal="true" aria-label="Details"><button class="sheet-x" id="shX">Close</button><div id="shBody"></div></div></div>
+<div id="wipe" hidden aria-hidden="true"></div>
 <script src="../data.js"></script>
 <script src="../fx.js"></script>
 <script src="../main.js"></script>
