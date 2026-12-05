@@ -516,11 +516,16 @@ void main(){
  c=1.-(1.-c)*(1.-clamp(eyeC,0.,1.));
  if(mono>0.){float l=dot(c,vec3(.299,.587,.114));c=mix(c,vec3(l)*vec3(1.06,.97,.82),mono);}
  if(rev<1.){vec2 q=(uv-uC.zw)*vec2(ca,1.);float dist=length(q)/max(ca,1.);
+  // on a tall phone frame the bloom fills the screen: a calmer edge, a lighter rim, and the map already ghosting through the page, so it reads as ink soaking in, never a burnt hole
+  float tl=smoothstep(1.1,.7,ca);
   float n=fbm(uv*vec2(ca,1.)*2.4+uC.zw*17.)-.5;float n2=fbm(uv*vec2(ca,1.)*11.+3.)-.5;
-  float e=rev*1.75-.12-dist+n*.46+n2*.1;float a=smoothstep(0.,.022,e);
+  float e=rev*mix(1.75,2.1,tl)-.12-dist+n*mix(.46,.24,tl)+n2*mix(.1,.045,tl);float a=smoothstep(0.,mix(.022,.05,tl),e);
   float fr=smoothstep(-.004,.02,e)-smoothstep(.03,.15,e);vec3 ink=vec3(.035,.03,.024);
-  c=mix(c,ink,fr*.9);float halo=smoothstep(-.07,0.,e)*(1.-a)*.85;float A=max(a,halo);
-  gl_FragColor=vec4(mix(ink,c,a)*A,A);return;}
+  float early=1.-smoothstep(.3,.85,rev);vec3 lift=1.-(1.-c)*.5;c=mix(c,lift,early*mix(.25,.6,tl));
+  c=mix(c,ink,fr*mix(.9,.5,tl));float halo=smoothstep(-.07,0.,e)*(1.-a)*mix(.85,.4,tl);float A=max(a,halo);
+  vec3 col=mix(ink,c,a);float gh=smoothstep(-.6,-.04,e)*mix(.1,.3,tl)*smoothstep(0.,.12,rev);
+  vec3 gc=mix(vec3(dot(lift,vec3(.333)))*vec3(1.04,.96,.8),lift,.4);float A2=max(A,gh);col=(col*A+gc*max(0.,A2-A))/max(A2,1e-3);
+  gl_FragColor=vec4(col*A2,A2);return;}
  gl_FragColor=vec4(c,1.);
 }`}
 function sh(gl,type,src){const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS)){console.warn('pdw shader',gl.getShaderInfoLog(s));return null}return s}
@@ -833,7 +838,7 @@ function intro(l){const tome=$('#tome'),h=$('#hero');const first=html.classList.
   let speed=1,T0=now(),done=false;const at=ms=>T0+ms/speed;
   l.zx=.2;l.mono=1;l.reveal=0;l.ign=0;l.road=0;l.roadA=.95;
   const bkt=tome&&$('.bk-t',tome);if(bkt)setTimeout(()=>{const C2=window.PDWC;if(C2&&C2.draw&&C2.draw(bkt,'quill'))bkt.classList.add('lit','vis')},0);
-  const steps=[[120,()=>tome&&tome.classList.add('open')],[900,()=>{tome&&tome.classList.add('turn');sfx('page')}],[1250,()=>{l.inkStart=now();l.inkDur=2500/speed;sfx('ink')}],[2850,()=>{l.strikeT=now();l.strikeP=l.inkO;sfx('thunder')}],
+  const steps=[[120,()=>tome&&tome.classList.add('open')],[900,()=>{tome&&tome.classList.add('turn');sfx('page')}],[1250,()=>{l.inkStart=now();l.inkDur=2500/speed;sfx('ink')}],[2950,()=>{l.strikeT=now();l.strikeP=l.inkO;sfx('thunder')}],
     [2050,()=>tome&&tome.classList.add('fade')],[2500,titleIn],[3300,()=>html.classList.add('pdw-intro-done')],[4300,finish]];
   let si=0;
   function finish(){if(done)return;done=true;const T2=now(),r0=l.road||0,g0=l.ign||0;(function rd(){const e=(now()-T2)/1000;l.road=Math.min(1.06,r0+e*.45);l.ign=g0+e*1.6;l.roadA=lerp(1,.6,clamp((e-2.5)/2));if(e<6)requestAnimationFrame(rd)})();html.classList.remove('pdw-intro');html.classList.add('pdw-intro-done');tome&&tome.remove();l.reveal=1;l.inkStart=null}

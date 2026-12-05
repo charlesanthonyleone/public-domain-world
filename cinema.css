@@ -26,11 +26,15 @@ img.live-img{opacity:0!important;transition:opacity .01s .45s!important}
 
 /* the book you step through (home, first visit of a session) */
 .tome{display:none}
-.pdw-intro .tome{display:block;position:fixed;inset:0;z-index:300;perspective:2400px;perspective-origin:50% 50%;cursor:pointer;transform:scale(.9);transition:transform 1.4s cubic-bezier(.2,.7,.2,1),opacity 1s ease}
-.pdw-intro .tome::before{content:"";position:absolute;inset:-10%;background:radial-gradient(70% 70% at 50% 50%,rgba(0,0,0,0),rgba(0,0,0,.85));pointer-events:none;z-index:3;transition:opacity 1.2s}
+.pdw-intro .tome{display:block;position:fixed;inset:0;z-index:300;perspective:2400px;perspective-origin:50% 50%;cursor:pointer;transform:scale(.955);transition:transform 1.4s cubic-bezier(.2,.7,.2,1),opacity .7s ease}
+.pdw-intro .tome::before{content:"";position:absolute;inset:-10%;background:radial-gradient(80% 80% at 50% 50%,rgba(40,26,12,0) 55%,rgba(40,26,12,.42));pointer-events:none;z-index:3;transition:opacity 1.2s}
 .pdw-intro .tome.open{transform:scale(1)}
 .pdw-intro .tome.open::before{opacity:.35}
 .pdw-intro .tome.fade{opacity:0}
+.pdw-intro .tome.fade .tleaf{opacity:0;transition:opacity .45s ease}
+/* the copy shade waits until the map is inked, so the bloom never sits in a dark frame and no shade edge crosses the strike */
+.hero-scrim{transition:opacity 1.6s ease}
+html.pdw-intro:not(.pdw-intro-done) .hero-scrim{opacity:0}
 .pdw-intro body{overflow:hidden}
 .pdw-intro .hero{background:#e7dbbf}
 html.pdw-intro:not(.pdw-intro-done) .hero-copy>*:not(h1),html.pdw-intro:not(.pdw-intro-done) .hero-copy h1 .wm,html.pdw-intro:not(.pdw-intro-done) .scroll-cue,html.pdw-intro:not(.pdw-intro-done) .bar{opacity:0!important;transition:none!important}
