@@ -48,11 +48,21 @@ function tri(c,img,s0,s1,s2,d0,d1,d2){const den=(s1[0]-s0[0])*(s2[1]-s0[1])-(s2[
 function card3(c,F,B,x,y,w,h,ax,ang,al){const f=Math.max(600,w*9),P=[[-w/2,-h/2,0],[w/2,-h/2,0],[w/2,h/2,0],[-w/2,h/2,0]].map(v=>{const r=rot3(v,ax,ang),k=f/(f+r[2]);return[x+r[0]*k,y+r[1]*k]});
   const n=rot3([0,0,1],ax,ang),front=n[2]<=0,img=front?F:B,iw=img.width,ih=img.height;
   // the face goes to the far side when the card turns away; a mirrored back keeps the pack's back right way round
+  // card stock has a body: the edge of the board shows as the card turns, darker on the side away from the lamp
+  {const th=Math.max(1.2,w*.045),k0=f/(f+(rot3([0,0,0],ax,ang)[2]||0)),sg=front?-1:1,ox=sg*n[0]*th*k0,oy=sg*n[1]*th*k0;
+   if(Math.hypot(ox,oy)>.4){c.globalAlpha=al;for(let i=0;i<4;i++){const a=P[i],b=P[(i+1)%4];const ex=b[0]-a[0],ey=b[1]-a[1];
+     const sh=.55+.45*Math.max(0,(-ey*.6+ex*.3)/(Math.hypot(ex,ey)||1));c.fillStyle=`rgb(${(150+70*sh)|0},${(138+64*sh)|0},${(110+52*sh)|0})`;
+     c.beginPath();c.moveTo(a[0],a[1]);c.lineTo(b[0],b[1]);c.lineTo(b[0]+ox,b[1]+oy);c.lineTo(a[0]+ox,a[1]+oy);c.closePath();c.fill();c.strokeStyle='rgba(40,30,18,.55)';c.lineWidth=.6;c.stroke()}}}
   const Q=front?P:[P[1],P[0],P[3],P[2]];c.globalAlpha=al;
   tri(c,img,[0,0],[iw,0],[0,ih],Q[0],Q[1],Q[3]);tri(c,img,[iw,0],[iw,ih],[0,ih],Q[1],Q[2],Q[3]);
   // light falls off as the card turns edge-on, and its lit side catches the lamp
   const lit=Math.abs(n[2]);c.globalAlpha=al*(1-lit)*.55;c.fillStyle='#0b0907';c.beginPath();c.moveTo(P[0][0],P[0][1]);for(let i=1;i<4;i++)c.lineTo(P[i][0],P[i][1]);c.closePath();c.fill();
-  const sh=Math.max(0,-n[1]*.6+n[0]*.3)*lit;if(sh>.05){c.globalAlpha=al*sh*.25;c.fillStyle='#fff6dc';c.fill()}c.globalAlpha=1}
+  const sh=Math.max(0,-n[1]*.6+n[0]*.3)*lit;if(sh>.05){c.globalAlpha=al*sh*.25;c.fillStyle='#fff6dc';c.fill()}
+  // a gloss streak slides across the face as it turns under the lamp
+  const gp=(.5+.5*Math.sin(ang*1.7+ax[0]*3))*1.4-.2;if(lit>.25){const g=c.createLinearGradient(P[0][0],P[0][1],P[2][0],P[2][1]);const a0=Math.max(0,gp-.12),a1=Math.min(1,gp+.12);
+   if(a1>a0){g.addColorStop(0,'rgba(255,248,226,0)');g.addColorStop(a0,'rgba(255,248,226,0)');g.addColorStop(Math.min(1,Math.max(0,gp)),'rgba(255,248,226,.5)');g.addColorStop(a1,'rgba(255,248,226,0)');g.addColorStop(1,'rgba(255,248,226,0)');
+    c.globalAlpha=al*lit*.6;c.fillStyle=g;c.fill()}}
+  c.strokeStyle='rgba(50,38,22,.6)';c.lineWidth=.7;c.globalAlpha=al;c.stroke();c.globalAlpha=1}
 X.cards=(W,H,o)=>{const n=Math.round((o.n||16)*Math.min(1.2,W/1300+.35));
   const mk=(init)=>{const z=.35+R()*.75,sz=Math.min(W,H)*(.045+.07*z);
     const ax=[R()-.5,R()-.5,(R()-.5)*.6],al=Math.hypot(...ax)||1;

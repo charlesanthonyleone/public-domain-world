@@ -51,7 +51,8 @@ const WORLD={
  wonderland:{par:.03,grade:[.98,.98,1.03,.95],
    fog:{c:[.9,.88,.96],d:.18,b:[.55,1],far:.7,s:.01},fx:{vert:.04},
    lights:[{p:[.24,.21],r:.035,fl:.25,c:[1,.84,.58],i:.6,br:.3},{p:[.355,.27],r:.024,fl:.25,c:[1,.84,.58],i:.55,br:.3},{p:[.497,.27],r:.03,fl:.25,c:[1,.84,.58],i:.6,br:.3},{p:[.61,.3],r:.024,fl:.25,c:[1,.84,.58],i:.55,br:.3},{p:[.735,.68],r:.035,fl:.05,c:[1,.96,.78],i:.45}],
-   sway:[{r:[.19,0,.3,.27],a:.006,f:2,s:.7,pv:-1},{r:[.32,0,.39,.33],a:.005,f:2,s:.95,pv:-1},{r:[.44,0,.55,.33],a:.006,f:2,s:.6,pv:-1},{r:[.58,0,.64,.34],a:.005,f:2,s:1.1,pv:-1},{r:[.65,0,.77,.31],a:.006,f:2,s:.75,pv:-1},{r:[.82,0,1,.96],a:.005,f:4,s:.5,pv:-1}],
+   sway:[{r:[.82,0,1,.96],a:.007,f:4,s:.5,pv:-1}],
+   art:[{r:[.19,0,.3,.29],pv:[.245,0]},{r:[.32,0,.39,.35],pv:[.355,0]},{r:[.44,0,.55,.35],pv:[.495,0]},{r:[.58,0,.64,.36],pv:[.61,0]},{r:[.65,0,.77,.33],pv:[.71,0]}],
    zm:{c:[.728,.72],r:.2}},
  sherlock:{par:.034,grade:[1,.96,.86,.95],
    sky:{th:.1,w:.004,s:.025,sh:.1},fog:{c:[.86,.78,.56],d:.75,b:[.3,.95],far:1.1,s:.02},
@@ -79,13 +80,13 @@ const WORLD={
    sky:{th:.5,w:.008,s:.03,sh:.16},fog:{c:[1,.97,.9],d:.42,b:[.6,1],far:.5,s:.026},
    water:[{r:[.1,.74,.38,.92],a:.002,f:80,s:1,h:0}],
    sway:[{r:[.39,.5,.418,.6],a:.0018,f:3,s:.5,pv:1},{r:[.433,.5,.46,.6],a:.0018,f:3,s:.43,pv:1},{r:[.645,.42,.69,.64],a:.0036,f:2.2,s:.62,pv:1},{r:[.66,.36,.698,.46],a:.0018,f:3,s:.9,pv:1}],
-   gest:{pv:[.646,.33],r:.3,ca:2.18,hw:.5,sf:.32,rest:.2},
-   art:[{r:[.632,.37,.705,.66],pv:[.665,.37],ramp:[.37,.66]}],
+   gest:{pv:[.646,.33],r:.3,ca:2.28,hw:.44,sf:.26,rest:.2},
+   art:[{r:[.628,.37,.71,.68],pv:[.665,.37],ramp:[.66,.4]}],
    lights:[{p:[.43,.12],r:.13,fl:.06,c:[1,.92,.72],i:.35,br:.3}],rays:{p:[.43,.1],s:.65,c:[1,.92,.74]},sweep:1,flash:{every:[9,14],p:[.602,.124],warm:1,kind:'bloom',a:.95}},
  camelot:{par:.032,grade:[1,.98,.92,1],
    sky:{th:.1,w:.005,s:.03,sh:.15},fog:{c:[.92,.9,.82],d:.6,b:[.3,.63],far:.55,s:.018},
-   water:[{r:[0,.6,1,1],a:.0018,f:80,s:1,h:.0008}],ring:[.548,.805,.008],art:[{r:[.515,.33,.578,.83],pv:[.546,.82],ramp:[.62,.82]},{r:[.755,.33,.86,.6],pv:[.805,.6],ramp:[.35,.59]},{r:[.86,.17,.985,.6],pv:[.92,.6],ramp:[.2,.59]},{r:[.42,.24,.505,.53],pv:[.46,.53],ramp:[.26,.52]},{r:[.6,.4,.7,.6],pv:[.65,.6],ramp:[.42,.59]}],
-   bob:[{r:[.15,.58,.43,.9],a:.0028,rot:.008,s:.7,g:0}],sway:[{r:[0,.35,.17,1],a:.006,f:8,s:1.1,pv:1},{r:[.52,.33,.578,.8],a:.0022,f:1.5,s:.5,pv:1},{r:[.6,.17,.99,.6],a:.0014,f:20,s:2.2,pv:1}],
+   water:[{r:[0,.6,1,1],a:.0018,f:80,s:1,h:.0008}],ring:[.548,.805,.008],pm:{r:[.145,.56,.44,.905],c:[.29,.84],g:.42},art:[{r:[.515,.33,.578,.83],pv:[.546,.82],ramp:[.62,.82]},{r:[.755,.33,.86,.6],pv:[.805,.6],ramp:[.35,.59]},{r:[.86,.17,.985,.6],pv:[.92,.6],ramp:[.2,.59]},{r:[.42,.24,.505,.53],pv:[.46,.53],ramp:[.26,.52]},{r:[.6,.4,.7,.6],pv:[.65,.6],ramp:[.42,.59]}],
+   sway:[{r:[0,.35,.17,1],a:.006,f:8,s:1.1,pv:1},{r:[.52,.33,.578,.8],a:.0022,f:1.5,s:.5,pv:1},{r:[.6,.17,.99,.6],a:.0014,f:20,s:2.2,pv:1}],
    lights:[{p:[.553,.39],r:.024,fl:.1,c:[1,1,.94],i:.7,gp:3.1}],rays:{p:[.2,-.05],s:.32,c:[1,.92,.7]}},
  'treasure-island':{par:.034,grade:[.98,1,1,1],pan:[.045,0],tpan:[0,-.05],
    sky:{th:.12,w:.006,s:.04,sh:.16},fog:{c:[.88,.89,.88],d:.32,b:[.4,.56],far:.3,s:.05},
@@ -112,15 +113,16 @@ function ev(S,k,t,lo,hi){const s=S[k]||(S[k]={n:t+lo*.35+Math.random()*(hi-lo)*.
 // a spring: follow-through. Things that are pushed overshoot and settle, a beat behind what pushed them
 function spr(S,k,target,dt,K,C){const o=S[k]||(S[k]={x:target,v:0});const h=Math.min(dt,.05);o.v+=(K*(target-o.x)-C*o.v)*h;o.x+=o.v*h;return o.x}
 // trees bend from the trunk in the wind, each on its own spring
-function trees(S,t,dt,g,list){return list.map((a,i)=>[spr(S,'tr'+i,g*a*(1+.35*Math.sin(t*(.9+i*.23)+i*1.7))+.25*a*Math.sin(t*(1.6+i*.31)+i),dt,7+i*1.3,2.1),0])}
+function trees(S,t,dt,g,list){return list.map((a,i)=>{const tr=spr(S,'tr'+i,g*a*(1+.4*Math.sin(t*(.9+i*.23)+i*1.7))+.3*a*Math.sin(t*(1.3+i*.31)+i),dt,3.6+i*.7,1.25);
+  const cn=spr(S,'cn'+i,tr,dt,9+i,1.6);return[cn+.12*a*g*Math.sin(t*(3.1+i*.7)+i*2.3),0]})}
 const BEATS={
  // a hansom at the kerb in the cold: the horse tosses its head hard, the cab lurches and settles on its springs, the wheels turn, the driver cracks the whip, the lamps swing
- sherlock(t,dt,S){const eh=ev(S,'h',t,3,5.5),toss=envl(eh,.2,.14,1.1)+.3*Math.exp(-eh*2.2)*Math.sin(eh*11)*(eh<2.2?1:0);
+ sherlock(t,dt,S){const eh=ev(S,'h',t,3,5.5),toss=envl(eh,.18,.16,1.1)+.42*Math.exp(-eh*2)*Math.sin(eh*11)*(eh<2.4?1:0);
   const er=ev(S,'r',t,5,9);if(S.rc!==S.r.c){S.rc=S.r.c;S.wb=(S.wb||0)+(S.wn||0);S.wn=Math.PI/2*(.7+Math.random()*.6)}const roll=(S.wb||0)+(S.wn||0)*smoothstep(0,1.6,er);
-  const rock=.026*Math.exp(-er*1.8)*Math.sin(er*6.4)*(er>0?1:0)+.004*Math.sin(t*.9);
-  const ew=ev(S,'w',t,5.5,10),crack=envl(ew,.28,.18,.9),arm=.58*crack+.12*Math.exp(-Math.max(0,ew-.46)*6)*Math.sin(Math.max(0,ew-.46)*22)*(ew>.46?1:0)+.05*Math.sin(t*1.6)+.03*Math.sin(t*.7);
-  const sw=Math.sin(t*1.85)*.12+rock*5;
-  return{art:[[-.27*toss+.02*Math.sin(t*1.3),-.004*toss],[rock,0],[roll*1.22,0],[roll,0],[-arm,0],[sw,0],[Math.sin(t*1.85+.6)*.12+rock*5,0]]}},
+  const rock=.045*Math.exp(-er*1.5)*Math.sin(er*6.4)*(er>0?1:0)+.006*Math.sin(t*.9);
+  const ew=ev(S,'w',t,5.5,10),crack=envl(ew,.28,.18,.9),arm=.85*crack+.2*Math.exp(-Math.max(0,ew-.46)*5)*Math.sin(Math.max(0,ew-.46)*22)*(ew>.46?1:0)+.07*Math.sin(t*1.6)+.04*Math.sin(t*.7);
+  const sw=Math.sin(t*1.85)*.17+rock*5;
+  return{art:[[-.4*toss+.03*Math.sin(t*1.3),-.006*toss],[rock,0],[roll*1.22,0],[roll,0],[-arm,0],[sw,0],[Math.sin(t*1.85+.6)*.17+rock*5,0]]}},
  // moonlight breaks over the castle; a window in the keep goes out; wolves howl and their eyes open in the trees, pair by pair
  dracula(t,dt,S,L){const em=ev(S,'m',t,11,19),k=envl(em,2.6,4.5,3.4);
   const ew=ev(S,'win',t,13,22);let wi=.95;if(S.win.c>0){if(ew<.9)wi=.95*((Math.sin(ew*60)>0)?1:.15);else if(ew<10)wi=0;else wi=.95*smoothstep(10,11,ew)}
@@ -133,15 +135,24 @@ const BEATS={
    const bk=S['bk'+j]||(S['bk'+j]={n:t+1+Math.random()*3});if(t>bk.n){bk.t0=t;bk.n=t+1.6+Math.random()*2.6}if(bk.t0!=null&&t-bk.t0<.15)o*=.05;
    o+=.5*envl(eh-.6-n*.5-9,.3,1.6,.6)*(j===ord[0]?1:0);
    Lo[P[j][0]]={i:2.6*o};Lo[P[j][1]]={i:2.6*o};Lo[12+j]={i:.5*o}});
-  const g=.4+1.1*envl(ev(S,'g',t,6,11),1.2,2.2,2.6);
-  return{moon:k,L:Lo,gust:g,art:trees(S,t,dt,g,[.035,.028,.03,.024,.026])}},
+  const g=.55+1.3*envl(ev(S,'g',t,6,11),1.2,2.2,2.6);
+  return{moon:k,L:Lo,gust:g,art:trees(S,t,dt,g,[.075,.06,.065,.05,.055])}},
+ // the hall breathes: five lamps swing on their chains, each on its own spring, a gust sets them going together; their light swings with them
+ wonderland(t,dt,S,L){const g=envl(ev(S,'g',t,7,12),.8,1.6,3.5);const ia=L.ia||1.78,PV=[[.245,0],[.355,0],[.495,0],[.61,0],[.71,0]],LP=[[.24,.21],[.355,.27],[.497,.27],[.61,.3]];
+  const an=PV.map((v,i)=>spr(S,'lp'+i,.05*g*(i%2?1:-1)*(1+.2*i)+.028*Math.sin(t*(.83+i*.11)+i*1.9),dt,2.6+i*.35,.35));
+  const Lo={};LP.forEach((q,i)=>{const pv=PV[i],a=an[i],qx=(q[0]-pv[0])*ia,qy=q[1]-pv[1];Lo[i]={p:[pv[0]+(qx*Math.cos(a)-qy*Math.sin(a))/ia,pv[1]+qx*Math.sin(a)+qy*Math.cos(a)],i:.6+.25*Math.sin(t*(2.1+i)+i)*.3+.15*g}});
+  Lo[4]={p:[.735+.03*an[4],.68],i:.45+.1*Math.sin(t*.7)};
+  return{art:an.map(a=>[a,0]),L:Lo}},
  // the hand in white samite lifts Excalibur, the blade catches a long glint, then sinks; rings spread; the wood answers the wind
  camelot(t,dt,S){const el=ev(S,'l',t,13,19),up=smoothstep(0,3,el)*(1-smoothstep(6.2,9.5,el));const dy=.032*up-.006*envl(el-9.5,.6,.6,1.2);
   const gl=envl(el-2.6,.35,1.1,1.6);const sink=envl(el-6.4,.8,2.4,3);const g=.5+.6*Math.pow(Math.max(0,Math.sin(t*.21)),3);
-  return{art:[[.004*Math.sin(t*.8)*up,dy],...trees(S,t,dt,g,[.022,.026,.02,.018])],L:{0:{p:[.553,.39-dy],i:.35+2.3*gl,r:.024+.03*gl}},ring:.008+.022*sink,gust:g}},
+  const bd=.0055*Math.sin(t*.62)+.0025*Math.sin(t*1.41+.7)+.004*sink*Math.sin(t*2.3),br=.016*Math.sin(t*.62+1.1)+.006*Math.sin(t*1.7)+.012*sink*Math.sin(t*2.3+.5);
+  return{pm:[0,-bd,br,0],art:[[.004*Math.sin(t*.8)*up,dy],...trees(S,t,dt,g,[.05,.056,.044,.04])],L:{0:{p:[.553,.39-dy],i:.35+2.3*gl,r:.024+.03*gl}},ring:.008+.022*sink,gust:g}},
  // the schooner pitches at anchor and her rigging swings; a squall goes through the palms
  'treasure-island'(t,dt,S,L){const eg=ev(S,'g',t,7,12),g=.35+1.5*envl(eg,1.4,2.6,3.2);
-  const rot=.026*Math.sin(t*.58)+.01*Math.sin(t*1.37+.4)+spr(S,'kick',.02*envl(eg,1.4,2.6,3.2),dt,5,1.4),dy=.0045*Math.sin(t*.58+1.3)+.002*Math.sin(t*1.1);
+  S.sw=(S.sw||0)+dt*(.55+.16*Math.sin(t*.083)+.08*Math.sin(t*.031));S.sw2=(S.sw2||0)+dt*(1.31+.3*Math.sin(t*.11+1));const sA=.75+.35*Math.sin(t*.047+.4);
+  const heel=envl(eg,.7,2.2,4.6),kick=spr(S,'kick',.03*heel,dt,eg<.9?14:2.2,eg<.9?3:1.1);
+  const rot=sA*(.024*Math.sin(S.sw)+.009*Math.sin(S.sw2+.4))+kick,dy=sA*(.0055*Math.sin(S.sw+1.3)+.0022*Math.sin(S.sw2*.8))-.0015*heel;
   const ia=L.ia||1.78,cx=.82,cy=.6,lp=(x,y)=>{const qx=(x-cx)*ia,qy=y-cy,a=rot;return[cx+(qx*Math.cos(a)-qy*Math.sin(a))/ia,cy+qx*Math.sin(a)+qy*Math.cos(a)+dy]};
   return{gust:g,pm:[0,-dy,rot,0],L:{0:{p:lp(.712,.535)}},art:trees(S,t,dt,g,[.045,.05,.04,.03,.012])}},
  // the Jolly Roger rolls at anchor, her lanterns swing; the crocodile crosses the lagoon; Tink leaves dust; the old trees creak
@@ -151,13 +162,13 @@ const BEATS={
   const ec=ev(S,'c',t,15,24);let wake=[0,0,1,0];if(S.c.c>0&&ec<15){const k=ec/15;wake=[.335+.29*k,.645+.008*Math.sin(k*5),1,envl(ec,1.5,11.5,2)];
     if(wake[3]>.3&&L.visible){S.tick=(S.tick||0)-dt;if(S.tick<=0){S.tick=.55;sfx('tick')}}}
   S.tr=S.tr||[];S.tt=(S.tt||0)-dt;if(L.tk&&S.tt<=0){S.tt=.09;S.tr.unshift([L.tk.x+(Math.random()-.5)*.004,L.tk.y+.004+Math.random()*.004,1]);S.tr.length=Math.min(6,S.tr.length)}
-  for(const q of S.tr){q[2]=Math.max(0,q[2]-dt*1.6);q[1]+=dt*.006}const g=.5+.5*Math.pow(Math.max(0,Math.sin(t*.17)),2);
-  return{L:{1:{p:l1},2:{p:l2}},wake,tk:S.tr,pm:[0,0,an,0],gust:g,art:trees(S,t,dt,g,[.012,.016,.018])}},
+  for(const q of S.tr){q[2]=Math.max(0,q[2]-dt*1.6);q[1]+=dt*.006}const g=.6+.9*Math.pow(Math.max(0,Math.sin(t*.17)),2);
+  return{L:{1:{p:l1},2:{p:l2}},wake,tk:S.tr,pm:[0,0,an,0],gust:g,art:trees(S,t,dt,g,[.034,.04,.046])}},
  // the Nautilus rides the deep: she rises and settles, noses down a little, turns, and her screw turns
- verne(t,dt,S){const dy=.011*Math.sin(t*.47)+.004*Math.sin(t*1.21+.6),rot=.016*Math.sin(t*.37+1)+.004*Math.sin(t*.9),yaw=.024*Math.sin(t*.19+.3);S.pa=(S.pa||0)+dt*(4.2+1.2*Math.sin(t*.3));
-  return{pm:[.004*Math.sin(t*.21),-dy,rot,yaw],prop:S.pa}},
+ verne(t,dt,S){const ph=t*.41+.4*Math.sin(t*.07),dy=.007*Math.sin(ph)+.0025*Math.sin(t*1.13+.6),rot=spr(S,'pt',.032*Math.cos(ph)+.008*Math.sin(t*.29+1),dt,2.2,1.1)+.004*Math.sin(t*.9),yaw=.04*Math.sin(t*.16+.3)+.012*Math.sin(t*.37);S.pa=(S.pa||0)+dt*(4.2+1.2*Math.sin(t*.3));
+  return{pm:[.007*Math.sin(t*.16+.3)+.002*Math.sin(ph),-dy,rot,yaw],prop:S.pa}},
  // Zeus lifts the bolt; the cloak on his arm follows a beat late and swings back
- olympus(t,dt,S,L){const k=L.gk||0;return{art:[[spr(S,'cl',-.06*k+.01*Math.sin(t*.9),dt,8,1.6),.003*k]]}}
+ olympus(t,dt,S,L){const k=L.gk||0,kv=spr(S,'kk',k,dt,30,8);return{art:[[spr(S,'cl',-.065*Math.min(kv,1.2)+.02*Math.sin(t*.9)+.008*Math.sin(t*2.3),dt,4.2,.9),.004*kv]]}}
 };
 /* depth planes per plate (layers.py): the four cuts between sky, far, mid, near and foreground, at the quietest depths */
 const LAYERS={"oz":{"w":[0.06,0.14,0.24,0.35],"t":[0.06,0.17,0.3,0.44]},"wonderland":{"w":[0.13,0.24,0.53,0.8],"t":[0.13,0.24,0.35,0.66]},"sherlock":{"w":[0.06,0.37,0.53,0.7],"t":[0.06,0.21,0.42,0.53]},"lovecraft":{"w":[0.06,0.14,0.24,0.49],"t":[0.06,0.14,0.22,0.44]},"dracula":{"w":[0.06,0.15,0.26,0.42],"t":[0.06,0.24,0.44,0.64]},"verne":{"w":[0.09,0.24,0.53,0.73],"t":[0.06,0.14,0.37,0.61]},"olympus":{"w":[0.24,0.39,0.55,0.75],"t":[0.06,0.18,0.44,0.7]},"camelot":{"w":[0.06,0.15,0.31,0.66],"t":[0.06,0.14,0.22,0.64]},"treasure-island":{"w":[0.06,0.14,0.31,0.66],"t":[0.06,0.17,0.37,0.66]},"neverland":{"w":[0.06,0.17,0.37,0.66],"t":[0.06,0.14,0.28,0.61]},"hero-stitched-world":{"w":[0.06,0.14,0.22,0.44],"t":[0.06,0.14,0.28,0.61]}};const MOBILE_NOLAY=false;
@@ -276,7 +287,7 @@ void main(){
  for(int i=0;i<NA;i++){vec4 r=uAr[i],s=uAp[i],g=uAq[i];float m;
   if(r.z<0.){vec2 qq=(p-r.xy)*vec2(ia,1.);m=1.-smoothstep(-r.z*.84,-r.z,length(qq));}
   else{const float e=.012;m=smoothstep(r.x-e,r.x+e,p.x)*smoothstep(r.z+e,r.z-e,p.x)*smoothstep(r.y-e,r.y+e,p.y)*smoothstep(r.w+e,r.w-e,p.y);}
-  if(g.y>g.x)m*=smoothstep(g.y,g.x,p.y);
+  if(g.y!=g.x)m*=smoothstep(g.y,g.x,p.y);
   if(m>0.){vec2 q=(p-s.xy)*vec2(ia,1.);float a=-s.z*m;float cs=cos(a),sn=sin(a);q=vec2(q.x*cs-q.y*sn,q.x*sn+q.y*cs);p=s.xy+vec2(q.x/ia,q.y);p.y+=s.w*m;}}
 #endif
 #if ZM
