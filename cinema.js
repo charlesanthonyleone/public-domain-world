@@ -46,7 +46,7 @@ const WORLD={
  oz:{par:.03,grade:[1.02,1.03,.95,1.06],
    sky:{th:.13,w:.004,s:.03,sh:.1},fog:{c:[1,.94,.78],d:.25,b:[.7,.9],far:.3,s:.018},
    sway:[{r:[0,.72,.32,1],a:.007,f:9,s:1.25,pv:1},{r:[.5,.7,1,1],a:.0065,f:10,s:1.1,pv:1},{r:[.28,.76,.55,.86],a:.0035,f:12,s:1.4,pv:1}],
-   fx:{shim:1},cyc:{x:.15,a:.6},ozroad:1,
+   fx:{shim:1},cyc:{x:.15,a:.6},ozroad:1,pan:[0,.1],
    lights:[{p:[.695,.06],r:.006,fl:0,c:[1,.97,.85],i:.9,gp:6.3},{p:[.795,.07],r:.006,fl:0,c:[1,.97,.85],i:.9,gp:7.9},{p:[.605,.135],r:.006,fl:0,c:[1,.97,.85],i:.85,gp:5.4},{p:[.537,.215],r:.006,fl:0,c:[1,.97,.85],i:.85,gp:8.6},{p:[.866,.115],r:.006,fl:0,c:[1,.97,.85],i:.85,gp:6.9},{p:[.913,.285],r:.005,fl:0,c:[1,.97,.85],i:.8,gp:9.4},{p:[.49,.345],r:.005,fl:0,c:[1,.97,.85],i:.8,gp:7.3},{p:[.68,.42],r:.34,fl:0,c:[.55,1,.6],i:.16,br:.55}],rays:{p:[.12,-.08],s:.42,c:[.86,1,.62]},flash:{every:[16,26],p:[.15,.4],warm:0,kind:'far',a:.25}},
  wonderland:{par:.03,grade:[.98,.98,1.03,.95],
    fog:{c:[.9,.88,.96],d:.18,b:[.55,1],far:.7,s:.01},fx:{vert:.04},
@@ -374,12 +374,22 @@ void main(){
 #endif
 #if OZR
  {// the brick road runs with light toward the gate; the city breathes green
-  float s=clamp((1.-p.y)/.2,0.,1.);float xl=mix(.12,.545,s),xr=mix(.44,.665,s);float rd=smoothstep(xl-.01,xl+.02,p.x)*smoothstep(xr+.01,xr-.02,p.x)*smoothstep(.79,.81,p.y);
-  float yel=smoothstep(.02,.12,c.r-c.b)*smoothstep(.25,.6,lum);float pu=pow(.5+.5*sin(s*13.-t*1.5),5.)+.6*pow(.5+.5*sin(s*31.-t*2.7+1.),9.);
-  c+=rd*yel*pu*vec3(1.,.82,.4)*.2;
-  // the running light also rides above the text shade, brightest where the road meets the gate
-  eyeC+=rd*pu*vec3(1.,.8,.36)*(.05+.16*yel)*(.35+.65*s);
-  float gr=smoothstep(.0,.07,c.g-max(c.r*.95,c.b))*step(p.y,.82);float br=.5+.5*sin(t*.62)*sin(t*.23+.7);c+=gr*vec3(.1,.28,.13)*(.25+.75*br)*.55;}
+  float s=clamp((1.-p.y)/.2,0.,1.);float xl=mix(.04,.5,s),xr=mix(.48,.665,s);float rd=smoothstep(xl-.01,xl+.03,p.x)*smoothstep(xr+.01,xr-.03,p.x)*smoothstep(.79,.815,p.y);
+  float yel=smoothstep(.02,.12,c.r-c.b)*smoothstep(.25,.6,lum)*smoothstep(.82,.98,c.r/max(c.g,.01));
+  // light pulses run up the bricks to the gate
+  float pu=pow(.5+.5*sin(s*11.-t*1.6),6.)+.55*pow(.5+.5*sin(s*27.-t*2.9+1.),10.);
+  float lane=1.-abs((p.x-mix(xl,xr,.5))/max(xr-xl,.01))*1.6;lane=clamp(lane,0.,1.);
+  c+=rd*yel*pu*vec3(1.,.82,.4)*.22;
+  // the road keeps its own yellow above the text shade, warming toward the gate, so it reads in the full plate
+  eyeC+=rd*yel*(c*vec3(1.1,.97,.58)*(.85+.3*s)+pu*lane*vec3(1.,.8,.36)*(.25+.3*s));
+  eyeC+=rd*smoothstep(.75,1.,s)*vec3(.5,.42,.16)*(.35+.65*pow(.5+.5*sin(s*11.-t*1.6),6.))*.35;
+  // the city lives: an emerald shimmer travels across its towers, window glints come and go, the walls pulse
+  float gr=smoothstep(.0,.07,c.g-max(c.r*.95,c.b))*step(p.y,.82);float br=.5+.5*sin(t*.62)*sin(t*.23+.7);
+  float band=exp(-pow((p.x*ia*.55+p.y*.35)-mod(t*.11,2.6)+.3,2.)*22.);
+  vec2 cell=floor(vec2(p.x*ia,p.y)*vec2(70.,70.));float hh=h21(cell);vec2 fc=fract(vec2(p.x*ia,p.y)*70.)-.5;
+  float gl=step(.93,hh)*pow(max(0.,sin(t*(.6+hh*1.3)+hh*60.)),24.)*exp(-dot(fc,fc)*18.);
+  c+=gr*vec3(.1,.28,.13)*(.25+.75*br)*.55+gr*band*vec3(.14,.42,.2)*.55;
+  c+=smoothstep(.55,.85,p.x)*step(p.y,.78)*smoothstep(.2,.5,gr)*gl*vec3(1.,.9,.55)*.8;}
 #endif
 #if CYC
  {float cx=uFx.y+sin(p.y*7.+t*.4)*.012+sin(t*.13)*.01;float y0=.3,y1=.8;float yy=clamp((y1-p.y)/(y1-y0),0.,1.);float w=mix(.006,.055,pow(yy,1.5));float dx=(p.x-cx)/w;
