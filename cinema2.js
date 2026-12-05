@@ -52,9 +52,13 @@ void main(){vec2 uv=v;float ca=uA.z,t=uA.w,s=uB.z;vec2 A=vec2(ca,1.);float X=uv.
  // spatters thrown ahead of the pool
  vec2 cg=uv*A*16.;vec2 ci=floor(cg);float hs=h(ci+s);vec2 cp=vec2(h(ci+s+1.3),h(ci+s+2.7));float sp=step(.955,hs)*(1.-smoothstep(.06,.12+hs*.08,length(fract(cg)-cp)))*step(e,0.)*(1.-smoothstep(.05,.2,ou));
  // drying: lifts from the centre, a tide line forms where it dries, a faint stain stays in the fibres
- float dc=length((uv-vec2(.5,.52))*A)/max(ca,1.),lob2=.05*sin(atan(uv.y-.52,(uv.x-.5)*ca)*5.+s)+.04*(n(uv*A*3.+s)-.5);
- float rec=min(uA.y,1.),dry=rec*1.95-.18-dc+lob2;float dried=smoothstep(0.,.012,dry);
- float tide=smoothstep(-.02,0.,dry)*(1.-smoothstep(0.,.008,dry));
+ // it dries from several wandering spots, not one centre, with a warped, fibre-led edge: no symmetry to read as a shape
+ vec2 w1=vec2(n(uv*A*2.1+s*.7),n(uv*A*2.1+s*1.3+5.))-.5;vec2 up=uv+w1*.34;
+ vec2 c1=vec2(.2+.6*h(vec2(s,1.)),.2+.6*h(vec2(s,2.))),c2=vec2(.2+.6*h(vec2(s,3.)),.2+.6*h(vec2(s,4.))),c3=vec2(.2+.6*h(vec2(s,5.)),.2+.6*h(vec2(s,6.)));
+ float d1=length((up-c1)*A),d2=length((up-c2)*A)*1.12,d3=length((up-c3)*A)*1.3;
+ float dc=min(d1,min(d2,d3))/max(ca,1.)*.82,lob2=.11*(n(up*A*4.+s)-.5)+.05*(n(uv*A*11.+s*2.)-.5)+.07*(f1-.5)+.04*(f3-.5);
+ float rec=min(uA.y,1.),dry=rec*1.95-.18-dc+lob2;float dried=smoothstep(0.,.03+.03*f2,dry);
+ float tide=smoothstep(-.035,0.,dry)*(1.-smoothstep(0.,.016,dry))*(.6+.4*f1);
  float wet=max(max(body,tend*.85),max(halo*.42,max(vn*.6,sp)));
  float a=wet*(1.-dried);
  float stain=dried*body*(.06+.07*f1+.05*f2)+dried*body*smoothstep(.75,1.,n(uv*A*6.+s))*.05;
@@ -102,7 +106,7 @@ function tick(tn){const k=clamp((tn-F.t0)/560);
   requestAnimationFrame(tick)}
 function arrive(t,k,h){mount();F.st='hold';F.t1=now()+260;F.hold=820;F.seed=Math.random()*50;F.mode=1;F.title=[t,k,h];F.el.classList.add('on');draw(1,0,now());
   setTimeout(()=>{setTitle(t,k,h);html.classList.remove('pdw-inkin')},30);requestAnimationFrame(tick)}
-C.flood=flood;C.fst=()=>F.st;C._fd=(r,c,tn,t)=>{mount();F.el.classList.add('on');if(t){setTitle(t[0],t[1],t[2])}draw(r,c,tn||0)};
+C.flood=flood;C.fst=()=>F.st;C._fs=v=>{F.seed=v};C._fd=(r,c,tn,t)=>{mount();F.el.classList.add('on');if(t){setTitle(t[0],t[1],t[2])}draw(r,c,tn||0)};
 
 /* page to page: the flood rises from where you touched, prints where you are going, then the new page drains out of it */
 D.addEventListener('click',e=>{if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;const a=e.target.closest('a[href]');if(!a)return;
