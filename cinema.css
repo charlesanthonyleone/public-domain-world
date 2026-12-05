@@ -439,21 +439,22 @@ html.pdw-intro-done .hero-copy>*,html.pdw-intro-done .bar{transition:opacity 1.4
 
 /* Olympus: a cut Greek inscription; the chisel opens the groove, gold floods it, and the strike makes it blaze */
 .dh-inscr .gl{fill:#e4d9bb;stroke:#e4d9bb;stroke-width:92;stroke-linejoin:round;opacity:0;transform:translate(9px,11px);filter:url(#hChip)}
-.dh-inscr .gv{fill:#1d1409;stroke:#1d1409;stroke-width:84;stroke-linejoin:round;opacity:0}
-.dh-inscr .af{fill:url(#hAu);stroke:url(#hAu);stroke-width:8;stroke-linejoin:round}
+.dh-inscr .gv{fill:#1d1409;stroke:#1d1409;stroke-width:76;stroke-linejoin:round;opacity:0}
+.dh-inscr .af{fill:url(#hAu);stroke:url(#hAu);stroke-width:16;stroke-linejoin:round}
 .dh-inscr .au{filter:url(#hVcut)}
 .dh-inscr .au{clip-path:inset(100% 0 0 0)}
 .dh-inscr .s{fill:none;stroke:#fff3d0;stroke-width:6;stroke-dasharray:1;stroke-dashoffset:1}
 .dh-inscr .du{fill:#e9dfc6;opacity:0}
 .dh-inscr .sheen{opacity:.9}
 :is(.dh-inscr.lit,.plate.on .dh-inscr) .s{animation:dhDraw .7s var(--d) cubic-bezier(.6,0,.4,1) forwards,dhOut .6s calc(var(--d) + .9s) forwards}
-:is(.dh-inscr.lit,.plate.on .dh-inscr) .gv{animation:dhFade .6s calc(var(--d) + .3s) forwards}
+:is(.dh-inscr.lit,.plate.on .dh-inscr) .gv{animation:dhFade .45s calc(var(--d) + .2s) forwards}
 :is(.dh-inscr.lit,.plate.on .dh-inscr) .gl{--o:.62;animation:dhFade .8s calc(var(--d) + .4s) forwards}
-:is(.dh-inscr.lit,.plate.on .dh-inscr) .au{animation:dhFlood 1s calc(var(--d) + .9s) cubic-bezier(.3,0,.2,1) forwards}
+:is(.dh-inscr.lit,.plate.on .dh-inscr) .au{animation:dhFlood .7s calc(var(--d) + .45s) cubic-bezier(.3,0,.2,1) forwards}
 :is(.dh-inscr.lit,.plate.on .dh-inscr) .du{animation:dhDust 1.4s calc(var(--d) + .2s + var(--dd)) cubic-bezier(.5,0,.9,.6) both}
 :is(.dh-inscr.lit,.plate.on .dh-inscr) .sheen{animation:dhSheen 9s var(--sd) ease-in-out infinite}
 .dh-inscr .ip{opacity:0}
-:is(.dh-inscr.lit,.plate.on .dh-inscr) .ip{animation:dhPop .5s calc(var(--d) + 1s) both}
+:is(.dh-inscr.lit,.plate.on .dh-inscr) .ip{animation:dhPop .5s calc(var(--d) + .6s) both}
+.dh-inscr.flooded:not(.strike) .au{animation:none!important;clip-path:none}
 .dh-inscr.strike .au{animation:dhBlaze 2.4s ease-out both!important;clip-path:none}
 @keyframes dhFlood{to{clip-path:inset(0 0 0 0)}}
 @keyframes dhBlaze{0%{filter:brightness(1)}12%{filter:brightness(2.1) drop-shadow(0 0 14px #ffe7a0)}100%{filter:brightness(1)}}

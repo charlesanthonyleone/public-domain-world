@@ -81,7 +81,7 @@ function star(x,y,s,d){return `<path class="st" d="M${x} ${y-s}L${f1(x+s*.22)} $
 function delay(h,gi,px,r){switch(h){
   case 'gold':return .1+gi*.07;case 'pen':return .1+gi*.085;case 'quill':return .1+gi*.06;case 'gas':return .1+r*.9+gi*.02;
   case 'stone':return .1+gi*.09;case 'moon':return .15+px*1.4;case 'tide':return .1+gi*.05+r*.12;case 'burin':return .12+gi*.08;
-  case 'press':return .1+px*1.15+r*.14;case 'chisel':return .15+gi*.11;case 'brass':return .75+gi*.07;case 'inscr':return .15+gi*.1;
+  case 'press':return .1+px*1.15+r*.14;case 'chisel':return .15+gi*.11;case 'brass':return .75+gi*.07;case 'inscr':return .1+gi*.05;
   case 'illum':return gi===0?.05:.5+gi*.06;case 'rope':return .1+gi*.06;case 'fairy':return .15+px*1.6;default:return .1+gi*.06}}
 
 function letter(h,L,id){const P=c=>`<path class="${c}" d="${L.d}" pathLength="1"/>`;const b=L.b;const bx=(b[0]+b[2])/2,by=b[3];let o='';
@@ -191,7 +191,7 @@ function bplateAll(){$$('.dh-brass',D).forEach(el=>{if(el.querySelector('svg.dw'
 let bpT=0;const bpSoon=()=>{clearTimeout(bpT);bpT=setTimeout(bplateAll,250)};addEventListener('resize',bpSoon);
 if(D.fonts&&D.fonts.ready)D.fonts.ready.then(bpSoon);
 /* Olympus: when Zeus strikes, the bloom catches the gold laid in the cuts */
-addEventListener('pdw:flash',e=>{if(!e.detail||e.detail.key!=='olympus')return;$$('.dh-inscr',D).forEach(el=>{el.classList.remove('strike');void el.offsetWidth;el.classList.add('strike');setTimeout(()=>el.classList.remove('strike'),2600)})});
+addEventListener('pdw:flash',e=>{if(!e.detail||e.detail.key!=='olympus')return;$$('.dh-inscr',D).forEach(el=>{el.classList.remove('strike');void el.offsetWidth;el.classList.add('strike','flooded');setTimeout(()=>el.classList.remove('strike'),2600)})});
 
 const MAXA=(C.MOBILE?4:8),ratio=new Map();let vio=null;
 // worlds plates are stacked in one sticky stage, so every title intersects; rank the shown plate first
