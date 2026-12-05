@@ -133,6 +133,9 @@ const TICKS=[],rebuilders=[];
 /* ---------- reveal on scroll ---------- */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
 function watch(root){$$('[data-r]',root).forEach(el=>io.observe(el))}
+// a jump (keys, rail, a fast fling) can carry a block past the viewport between observer ticks: anything already above the fold is shown
+{let rq=0;const sweep=()=>{rq=0;$$('[data-r]:not(.in)').forEach(el=>{const r=el.getBoundingClientRect();if(r.top<innerHeight*.94&&(r.width||r.height)){el.classList.add('in');io.unobserve(el)}})};
+ addEventListener('scroll',()=>{if(!rq)rq=setTimeout(sweep,180)},{passive:true});addEventListener('load',()=>setTimeout(sweep,600))}
 
 /* ========== HOME ========== */
 if(PAGE==='home'){
