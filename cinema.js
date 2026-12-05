@@ -227,7 +227,7 @@ uniform vec4 uLt;uniform sampler2D uBk;
 uniform vec4 uTk[6];
 #endif
 #if ROAD
-uniform sampler2D uR;
+uniform sampler2D uR;uniform vec4 uSt,uIg[6];
 #endif
 float h21(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h21(i),h21(i+vec2(1.,0.)),f.x),mix(h21(i+vec2(0.,1.)),h21(i+vec2(1.,1.)),f.x),f.y);}
@@ -491,6 +491,13 @@ void main(){
 #if ROAD
  {vec2 rp=vec2(uRd.z+p.x*uRd.w,p.y);vec4 rr=texture2D(uR,rp);float on=step(rr.g,uRd.x)*rr.r;float head=exp(-pow((rr.g-uRd.x)*18.,2.))*rr.r*step(uRd.x,1.02);
   vec3 Lc=vec3(1.,.78,.42)*(on*.5+head*1.7)*uRd.y;c=1.-(1.-c)*(1.-clamp(Lc,0.,1.));}
+ // the first strike: a burin-cut glory of rays and a shock ring thrown across the map, then each world catches with its own small ring
+ if(uSt.w>0.){float e=uSt.z;vec2 q=(p-uSt.xy)*vec2(ia,1.);float r=length(q);float rf=.03+e*.62;float fd=exp(-e*.85);
+  float ring=exp(-pow((r-rf)*34.,2.))*fd;float an=atan(q.y,q.x);float ry=pow(.5+.5*sin(an*150.+6.*h21(vec2(floor(an*26.),3.))),12.)*smoothstep(rf+.02,rf*.25,r)*exp(-r*2.2)*exp(-e*1.9);
+  float hat=.6+.4*sin((q.x+q.y)*900.);c*=1.-.45*exp(-pow((r-rf+.016)*80.,2.))*fd*uSt.w;
+  vec3 Ls=vec3(1.,.86,.56)*(ring*1.15*hat+ry*.75+exp(-r*r*60.)*exp(-e*4.)*.9)*uSt.w;c=1.-(1.-c)*(1.-clamp(Ls,0.,1.));}
+ for(int i=0;i<6;i++){vec4 k=uIg[i];if(k.w>0.){float r=length((p-k.xy)*vec2(ia,1.));float rf=.006+k.z*.16;float g=exp(-pow((r-rf)*110.,2.))*exp(-k.z*2.6)+exp(-r*r*9e3)*exp(-k.z*5.)*.8;
+  c=1.-(1.-c)*(1.-clamp(vec3(1.,.8,.46)*g*k.w,0.,1.));}}
 #endif
  if(uFl.x>0.){vec2 q=(p-uFl.yz)*vec2(ia,1.);float fall=exp(-dot(q,q)*1.3);vec3 fc=mix(vec3(.82,.88,1.),vec3(1.,.8,.48),uFl.w);
   c+=fc*uFl.x*(.22+.78*fall)*(.3+lum)*(1.-d*.5);
@@ -565,7 +572,7 @@ class Live{
    if(!dm){const c=D.createElement('canvas');c.width=c.height=2;const x=c.getContext('2d');x.fillStyle='#808080';x.fillRect(0,0,2,2);dm=c}
    this.tD=tex('uD',dm,1);this.ia=im.naturalWidth/im.naturalHeight;
    try{const w=192,h=Math.max(2,Math.round(192*(dm.height||dm.naturalHeight)/(dm.width||dm.naturalWidth))),k=D.createElement('canvas');k.width=w;k.height=h;const x=k.getContext('2d',{willReadFrequently:true});x.drawImage(dm,0,0,w,h);this.dz={w,h,d:x.getImageData(0,0,w,h).data}}catch(_){this.dz=null}
-   const U=n=>gl.getUniformLocation(pr,n);this.u={};['uRes','uA','uB','uC','uE','uRy','uRyC','uF','uFP','uSk','uFx','uU','uRg','uG','uFl','uT0','uT1','uTs','uM','uMC','uRd','uLC','uL','uGs','uGa','uZm','uZc','uMo','uWk','uCs','uLi','uAr','uAp','uAq','uTk','uPf','uDl','uMz','uLt','uPr','uPm','uPc','uPp'].forEach(n=>this.u[n]=U(n));
+   const U=n=>gl.getUniformLocation(pr,n);this.u={};['uRes','uA','uB','uC','uE','uRy','uRyC','uF','uFP','uSk','uFx','uU','uRg','uG','uFl','uT0','uT1','uTs','uM','uMC','uRd','uLC','uL','uGs','uGa','uZm','uZc','uMo','uWk','uCs','uLi','uAr','uAp','uAq','uTk','uPf','uDl','uMz','uLt','uPr','uPm','uPc','uPp','uSt','uIg'].forEach(n=>this.u[n]=U(n));
    if(cfg.road){this.tR=tex('uR',roadTex(),2)}
    if(cfg.lay){const c1=D.createElement('canvas');c1.width=c1.height=2;this.tB=tex('uBk',c1,3);loadImg(BASE+'art/depth/'+this.key+(tall?'-tb':'-wb')+'.webp').then(bm=>{if(!this.gl)return;gl.activeTexture(gl.TEXTURE3);gl.bindTexture(gl.TEXTURE_2D,this.tB);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,bm)}).catch(()=>{this.tBfail=1})}
    this.static(gl,pr,cfg);
@@ -615,6 +622,8 @@ class Live{
     else{sp=clamp(((r.top+r.height/2)/innerHeight-.5)*1.4,-1.4,1.4)}
     cy+=sp*(MOBILE?2.2:1.3)+SV.v*(MOBILE?1.4:.8);cx+=sp*(MOBILE?.35:.2);
     const push=.5-.5*Math.cos(t*2*Math.PI/46);zoom=1.055+.045*push+this.zx+(MOBILE?.02:0);
+    // the strike throws the camera back a little and it rocks to rest
+    if(this.strikeT!=null){const se=(now()-this.strikeT)/1000;if(se<3){const k=Math.exp(-se*2.4);zoom-=.045*k*Math.cos(se*6.5);cx+=.9*k*Math.sin(se*31)*Math.exp(-se*3);cy+=.6*k*Math.cos(se*27)*Math.exp(-se*3)}}
     if(this.kind==='band'){const pr=clamp(-r.top/Math.max(1,r.height));zoom+=pr*.09;pan=[0,pr*.025]}
     // tall crops can carry their own framing: a little less zoom for air, a small pan toward the subject
     if(c.tallMap&&this.kind==='scene'&&(c.tz||c.tpan)){zoom+=c.tz||0;if(c.tpan){const ca=r.width/Math.max(1,r.height),ia=this.ia||.5625,sx=Math.max(0,.5-.5*(ca<ia?ca/ia:1)/zoom)-.004,sy=Math.max(0,.5-.5*(ca>ia?ia/ca:1)/zoom)-.004;pan=[clamp(c.tpan[0],-sx,sx),clamp(c.tpan[1],-sy,sy)]}}
@@ -654,6 +663,7 @@ class Live{
       else k=e<1.4?(Math.exp(-e*7)+.7*Math.exp(-Math.abs(e-.22)*20)+.4*Math.exp(-Math.abs(e-.5)*16)):0;
       fl=[k*(F.a||.5),F.p[0],F.p[1],F.kind==='bloom'?clamp(e/.6):(F.warm||0)];if(e>(F.kind==='bloom'?6.2:4.2))this.f0=null;
       if(e<.05&&!this.fs){this.fs=1;try{dispatchEvent(new CustomEvent('pdw:flash',{detail:{key:this.key,kind:F.kind}}))}catch(_){}this.visible&&sfx(F.kind==='bloom'?'bloom':'thunder')}if(e>.5)this.fs=0}}
+  if(this.strikeT!=null){const e=(now()-this.strikeT)/1000;if(e<2.2){const k=e<.05?e/.05*1.25:1.25*Math.exp(-(e-.05)*3)+.25*Math.exp(-Math.abs(e-.32)*18);const sp=this.strikeP||[.5,.5],m=c.tallMap;fl=[k*.6,m?(sp[0]-m[0])/m[1]:sp[0],sp[1],1]}}
   gl.uniform4f(u.uFl,...fl);
   // Zeus lifts the bolt before it fires, then lets the arm settle
   if(c.gest){const G=c.gest;let k=0;if(!reduce){const nf=this.nf==null?1e9:this.nf;k=smoothstep(nf-1.9,nf-.15,t);if(this.f0!=null)k=Math.max(k,1-smoothstep(this.f0+1.4,this.f0+4.6,t))}
@@ -676,7 +686,10 @@ class Live{
     if(o.gust!=null&&!c.zm)gl.uniform4f(u.uZm,1,0,o.gust,0);
     if(o.tk&&c.mover==='tink'){const a=[];for(let i=0;i<6;i++){const k=o.tk[i]||[0,0,0];a.push(k[0],k[1],k[2],0)}gl.uniform4fv(u.uTk,new Float32Array(a))}}
   // the road draws itself and the ten worlds light, one by one
-  if(c.road){const m=c.tallMap;const rd=this.road==null?1.1:this.road;gl.uniform4f(u.uRd,rd,this.roadA==null?.45:this.roadA,m?m[0]:0,m?m[1]:1)}
+  if(c.road){const m=c.tallMap;const rd=this.road==null?1.1:this.road;gl.uniform4f(u.uRd,rd,this.roadA==null?.45:this.roadA,m?m[0]:0,m?m[1]:1);
+    const se=this.strikeT==null?99:(now()-this.strikeT)/1000,sp=this.strikeP||[.5,.5],sx=m?(sp[0]-m[0])/m[1]:sp[0];gl.uniform4f(u.uSt,sx,sp[1],se,se<3.6?1:0);
+    const ig=[];let n=0;if(this.ign!=null&&c.lights)c.lights.forEach((w,i)=>{if(!w.ig||n>=6)return;const e=(this.ign-(i-1)*.22)/1.6;ig.push(w.p[0],w.p[1],Math.max(0,e),e>0&&e<2.2?1:0);n++});while(n<6){ig.push(0,0,0,0);n++}
+    gl.uniform4fv(u.uIg,new Float32Array(ig))}
   if(this.lc&&this.ign!=null){const a=[];this.lc.forEach((v,i)=>{const w=c.lights[i];let k=1;if(w.ig){const e=this.ign-(i-1)*.22;k=e<0?0:e<.18?(e/.18)*4.6:e<.7?lerp(4.6,1.5,(e-.18)/.52):1.5}a.push(v[0],v[1],v[2],(w.ig?w.i:v[3])*k)});gl.uniform4fv(u.uLC,new Float32Array(a))}}
  drop(){if(!this.gl&&!this.cv)return;const gl=this.gl;this.gl=null;this.host.classList.remove('live-on');this.img.classList.remove('live-img');if(this.cv){const cv=this.cv;cv.classList.remove('on');setTimeout(()=>cv.remove(),600)}this.cv=null;if(gl)lose(gl)}
 }
@@ -816,11 +829,11 @@ function boot(){
 function intro(l){const tome=$('#tome'),h=$('#hero');const first=html.classList.contains('pdw-intro');
   const title=$('.hero .hl');if(title)split(title);const titleIn=()=>{requestAnimationFrame(()=>title&&title.classList.add('lit'))};
   try{sessionStorage.setItem('pdw-intro','1')}catch(e){}
-  if(!first){if(tome)tome.remove();autoInk(l,80,2000);l.mono=0;setTimeout(titleIn,500);l.ign=0;l.road=0;l.roadA=.9;const T1=now();(function rd(){const e=(now()-T1)/1000;l.road=clamp((e-.9)/2.4)*1.06;l.ign=Math.max(0,e-1.4)*1.6;l.roadA=lerp(1,.6,clamp((e-3.6)/2));if(e<7)requestAnimationFrame(rd)})();return}
+  if(!first){if(tome)tome.remove();autoInk(l,80,2000);{const oR=l.o.onReady;l.o.onReady=()=>{oR&&oR();setTimeout(()=>{l.strikeT=now();l.strikeP=l.inkO},120)}}l.mono=0;setTimeout(titleIn,500);l.ign=0;l.road=0;l.roadA=.9;const T1=now();(function rd(){const e=(now()-T1)/1000;l.road=clamp((e-.9)/2.4)*1.06;l.ign=Math.max(0,e-1.4)*1.6;l.roadA=lerp(1,.6,clamp((e-3.6)/2));if(e<7)requestAnimationFrame(rd)})();return}
   let speed=1,T0=now(),done=false;const at=ms=>T0+ms/speed;
   l.zx=.2;l.mono=1;l.reveal=0;l.ign=0;l.road=0;l.roadA=.95;
   const bkt=tome&&$('.bk-t',tome);if(bkt)setTimeout(()=>{const C2=window.PDWC;if(C2&&C2.draw&&C2.draw(bkt,'quill'))bkt.classList.add('lit','vis')},0);
-  const steps=[[120,()=>tome&&tome.classList.add('open')],[900,()=>{tome&&tome.classList.add('turn');sfx('page')}],[1250,()=>{l.inkStart=now();l.inkDur=2500/speed;sfx('ink')}],
+  const steps=[[120,()=>tome&&tome.classList.add('open')],[900,()=>{tome&&tome.classList.add('turn');sfx('page')}],[1250,()=>{l.inkStart=now();l.inkDur=2500/speed;sfx('ink')}],[2850,()=>{l.strikeT=now();l.strikeP=l.inkO;sfx('thunder')}],
     [2050,()=>tome&&tome.classList.add('fade')],[2500,titleIn],[3300,()=>html.classList.add('pdw-intro-done')],[4300,finish]];
   let si=0;
   function finish(){if(done)return;done=true;const T2=now(),r0=l.road||0,g0=l.ign||0;(function rd(){const e=(now()-T2)/1000;l.road=Math.min(1.06,r0+e*.45);l.ign=g0+e*1.6;l.roadA=lerp(1,.6,clamp((e-2.5)/2));if(e<6)requestAnimationFrame(rd)})();html.classList.remove('pdw-intro');html.classList.add('pdw-intro-done');tome&&tome.remove();l.reveal=1;l.inkStart=null}
